@@ -255,12 +255,48 @@ performance endpoint. This stage classified the 146 records promoted at stage 2,
 judged off-topic and 45 were prioritised for full-text review, of which 44 entered the screening
 pool; the remaining report (growth in anaerobic bottles as a predictor of mortality in
 *Pseudomonas aeruginosa* bloodstream infection) was dropped without a recorded reason and was not
-assessed. Stage 3 did not individually classify the records already in tier 1 before stage 2. Of
-814 unique records carrying a time-to-positivity signal, 144 reached full-text review and 670 were
-deferred without an individual eligibility decision. Of those 670, 142 report a clinical outcome
-in their title or abstract; excluding paediatric and neonatal populations leaves 88 that meet the
-population and outcome criteria on the face of the record and were never assessed. They are listed in the data deposit and reported as a
-limitation in the main text.
+assessed at that stage (it was read at stage 4). Stage 3 did not individually classify the records already in tier 1 before stage 2. The records left without a decision were rescreened at stage 4.
+
+**Stage 4 — rescreen of deferred records (December 2026).** The tier 1 and tier 2 records were
+rebuilt from the screening workbooks, treating records that shared a DOI or a normalised title as
+one report. This gave 780 unique reports with a time-to-positivity signal and a blood-culture
+concept, of which 154 were in the 355-report full-text pool and 626 had received no eligibility
+decision. (Earlier drafts gave these figures as 814, 144 and 670 and described a subset of 88; the
+rules behind those counts were not recorded and no list was saved, so they are superseded by the
+counts here.) A keyword filter kept the 132 deferred reports whose title or abstract contained an
+outcome term (mortalit, death, died, fatal, surviv, prognos, outcome, persisten, clearance, relapse,
+recurren, or treatment, clinical or therapeutic failure) and no paediatric term (neonat, newborn,
+infant, child, pediatric, paediatric, preterm, premature, NICU, adolescen).
+
+The 132 reports were screened on title and abstract against the eligibility criteria by three large
+language models, each working from the same written criteria and without access to the others'
+decisions: Claude Fable 5.2 and Claude Opus 4.8 (Anthropic) and GPT 5.6 (sol) (OpenAI). The latter
+two completed identical structured forms; they agreed on 130 of 132 decisions (Cohen's kappa 0.90
+across include, exclude and unsure) and on all 121 exclusions. No human reviewer screened titles
+and abstracts. Every report marked include or unsure on either form went to full text (11 reports;
+@tbl-rescreen). Full texts were read by Claude Fable 5.2 and the decisions were confirmed by two
+authors (R.E.L., F.P.). Two further reports, found by scanning the titles of the 292 adult deferred
+reports that had no outcome term, were also read. The other 494 deferred reports were not screened
+individually. The screening forms, the merged decisions and the list of all 626 deferred reports are
+in the data deposit (`screening_deferred/`).
+
+| Report | Route | Full-text decision | Reason |
+|:---|:---|:---|:---|
+| Huang 2014, *J Infect* 68:198 | Rescreen | Sensitivity pool only | 106 adults with *A. baumannii* bloodstream infection; mean TTP by in-hospital death (12.31 vs 12.41 h, p = 0.935); no 2×2 table or effect estimate |
+| Marco 2026, *Infect Dis Ther* 15:297 | Rescreen | Excluded | Cohort overlaps Marco2025, already included |
+| Farmakiotis 2015, *Clin Microbiol Infect* 21:79 | Rescreen | Excluded | Exposure is time to reporting of positivity, not instrument TTP; log-rank p value only |
+| Lang 2026, *PLoS Negl Trop Dis* 20:e0014278 | Rescreen | Excluded | Culture positivity time related to SOFA score only, not to mortality |
+| Lu 2026, *Antibiotics* 15:386 | Rescreen | Excluded | Report time and mortality given by study period; TTP not analysed against outcome |
+| Boloko 2025, *South Afr J HIV Med* 26:1664 | Rescreen | Excluded | 16 adults; mycobacterial culture TTP compared by Wilcoxon test on pooled replicates; no extractable effect |
+| Cobo 2021, *Anaerobe* 70:102405 | Rescreen | Excluded | Descriptive series of 10 episodes; no analysis of TTP against outcome |
+| Gürtler 2019, *Diagn Microbiol Infect Dis* 95:25 | Rescreen | Excluded | Exposure is culture medium; TTP and clearance each reported by medium |
+| Kobayashi 2018, *Am J Trop Med Hyg* 99(4 Suppl):597 | Rescreen | Not retrieved | Conference abstract only |
+| Søgaard 2006, *Scand J Infect Dis* 38:187 | Rescreen | Not retrieved | Judged not relevant by the authors |
+| Shafer 1989, *Am Rev Respir Dis* 140:1611 | Rescreen | Not retrieved | Judged not relevant by the authors |
+| Santos-Patarroyo 2025, *Clin Infect Dis* 81:e732 | Title scan | Excluded | Letter; infective endocarditis is not a review outcome |
+| Peuchant 2019, *Eur J Clin Microbiol Infect Dis* 38:1577 | Title scan | Excluded | Letter describing TTP in endocarditis; no review outcome |
+
+: Reports taken to full text in the December 2026 rescreen of deferred records. {#tbl-rescreen}
 
 **Composition of the 355 reports sought for full text.** The two routes overlap, and most of the
 reports that reached full text had no time-to-positivity signal detectable by the keyword rule

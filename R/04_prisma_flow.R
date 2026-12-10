@@ -91,8 +91,8 @@ flow_counts <- list(
   total_studies  = 100,
 
   # --- Not drawn (sensitivity pool; stated in the caption) --------------
-  inclusive_added  = 40,
-  sensitivity_pool = 140
+  inclusive_added  = 41,   # 40 from the inclusive re-screen + 1 (Huang2014) from the December 2026 rescreen
+  sensitivity_pool = 141
 )
 
 # NOTE(author): the extraction workbook reconciles the primary pool as 58

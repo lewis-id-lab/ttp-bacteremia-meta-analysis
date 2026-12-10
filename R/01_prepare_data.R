@@ -15,7 +15,7 @@
 #' @param xlsx_path Path to v4 workbook.
 #' @param include_inclusive_pool If FALSE (default), drops rows whose
 #'   study.notes contain "[INCLUSIVE_ONLY]" — yielding the n=100 strict pool.
-#'   If TRUE, keeps all 140 studies for sensitivity analysis.
+#'   If TRUE, keeps all 141 studies for sensitivity analysis.
 #' @param drop_contaminated_ttp If TRUE, drops rows whose notes contain
 #'   "[CONTAMINATED_TTP]" — TTP used as part of the CRBSI case definition
 #'   rather than a freely measured prognostic variable.
