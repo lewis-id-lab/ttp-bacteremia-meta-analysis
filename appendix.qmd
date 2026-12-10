@@ -3,6 +3,11 @@ title: "Supplementary appendix"
 subtitle: "Blood culture time to positivity and mortality in bacteremia: a systematic review and Bayesian meta-analysis"
 date: today
 format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-title: "Contents"
+    number-sections: false
   docx:
     toc: true
     toc-depth: 2
@@ -28,6 +33,7 @@ suppressPackageStartupMessages({
   library(tidyverse)
   library(brms)
   library(posterior)
+  library(ggdist)
 })
 source("R/01_prepare_data.R")
 source("R/02_fit_models.R")
@@ -51,6 +57,9 @@ bib_keys <- sub("^@[A-Za-z]+\\{([^,]+),.*", "\\1", grep("^@", readLines("referen
 fit_path <- function(name, dir = prim_dir) file.path(dir, paste0(name, ".rds"))
 read_fit <- function(name, dir = prim_dir) readRDS(fit_path(name, dir))
 fmt_n    <- function(x) format(x, big.mark = ",")
+# Posterior summary of the primary pooled model (used by the forest plot and the
+# pooled posterior density in section 4.2). pooled_summary() is from R/02_fit_models.R.
+base_post <- pooled_summary(read_fit("fit_base"))
 # Pipe table with relative column widths (pandoc reads widths from the separator row)
 tab <- function(x, w = NULL, ...) {
   k <- as.character(knitr::kable(x, format = "pipe", ...))
@@ -473,7 +482,112 @@ bind_rows(
 
 The microbiological clearance model rests on 4 effect sizes from 3 studies, so its between-study SD, and therefore its prediction interval, is essentially unconstrained by the data and the interval should not be interpreted.
 
-## 4.2 Convergence across all fitted models
+## 4.2 Primary pool: forest plot and pooled posterior
+
+The forest plot below shows every mortality effect size in the primary pool. Individual rows are the extracted study-level effect sizes (odds ratios with Wald 95% confidence intervals); the bottom row is the Bayesian pooled estimate (posterior median; solid bar, 95% credible interval; dashed bar, 95% prediction interval). This figure is in the appendix rather than the main text because the full set of effect sizes does not render legibly at journal column width.
+
+```{r}
+#| label: fig-forest
+#| fig-height: !expr max(6, (nrow(es_mort) + 1) * 0.2 + 2)
+#| fig-cap: "Forest plot of the odds ratio (OR) for all-cause mortality, short versus long time to positivity (TTP), primary pool. Each row is one effect size with its Wald 95% confidence interval; studies contributing more than one effect size are labelled by subgroup, outcome time point, adjustment status, or outcome definition. The bottom row is the pooled estimate from the Bayesian random-effects model: solid bar, 95% credible interval; dashed bar, 95% prediction interval for a new study. Dashed vertical line, OR = 1."
+arm_names <- c(in_hospital_mortality = "in-hospital", E_coli = "E. coli",
+               `TTP>48h` = "TTP >48 h", preantimicrobial_BC = "pre-antimicrobial cultures",
+               enterobacteriaceae = "Enterobacteriaceae", nonfermenters = "non-fermenters",
+               staphylococci = "staphylococci")
+clean_tp <- function(x) {
+  x <- gsub("_", "-", tolower(x))
+  ifelse(grepl("composite", x), "composite", sub("^during index hospitalization.*", "in-hospital", x))
+}
+def_desc <- function(def) {
+  inside <- ifelse(grepl("\\(", def), sub(".*\\((.*)\\).*", "\\1", def), NA)
+  before <- trimws(sub("\\s*\\(.*", "", def))
+  out <- if (anyNA(inside) || n_distinct(inside) < length(def) || n_distinct(before) == length(def)) before else inside
+  sub("^(.)", "\\L\\1", out, perl = TRUE)
+}
+row_desc <- function(arm, tp, es_source, def) {
+  if (length(arm) == 1) arm
+  else if (n_distinct(tp) == length(tp)) tp
+  else if (n_distinct(es_source) == length(es_source)) if_else(es_source == "reported_adjusted", "adjusted", "unadjusted")
+  else def_desc(def)
+}
+
+forest_data <- es_mort |>
+  left_join(select(attr(es_all, "tbl_study"), study_id, first_author), by = "study_id") |>
+  mutate(arm = if_else(is.na(arm_id) | arm_id == "all", NA_character_,
+                       coalesce(arm_names[arm_id], gsub("_", " ", arm_id))),
+         tp = clean_tp(outcome_timepoint_label)) |>
+  group_by(study_id, arm) |>
+  mutate(desc = row_desc(arm, tp, es_source, outcome_definition)) |>
+  ungroup() |>
+  arrange(yi) |>
+  mutate(
+    lbl = paste0(first_author, " ", pub_year, ifelse(is.na(desc), "", paste0(" (", desc, ")"))),
+    lbl = make.unique(lbl, sep = " "),
+    lbl = factor(lbl, levels = lbl),
+    or = exp(yi),
+    ci_low  = exp(yi - 1.96*sei),
+    ci_high = exp(yi + 1.96*sei),
+    type = "Study"
+  )
+
+forest_pooled <- tibble(
+  lbl = "Pooled estimate",
+  or = base_post$median_OR,
+  ci_low  = base_post$ci_OR[1],
+  ci_high = base_post$ci_OR[2],
+  type = "Pooled"
+)
+forest_pi <- tibble(
+  lbl     = "Pooled estimate",
+  pi_low  = base_post$pi_OR[1],
+  pi_high = base_post$pi_OR[2]
+)
+
+forest_data$lbl <- factor(forest_data$lbl,
+                          levels = c("Pooled estimate", levels(forest_data$lbl)))
+forest_pooled$lbl <- factor(forest_pooled$lbl, levels = levels(forest_data$lbl))
+forest_pi$lbl     <- factor(forest_pi$lbl,     levels = levels(forest_data$lbl))
+
+ggplot(bind_rows(forest_data, forest_pooled),
+       aes(x = or, y = lbl, color = type)) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = jama_ref_line) +
+  geom_point(size = 2.5) +
+  geom_errorbar(aes(xmin = pmax(ci_low, 0.05),
+                    xmax = pmin(ci_high, 50)),
+                width = 0.25, linewidth = 0.7, orientation = "y") +
+  geom_errorbar(data = forest_pi,
+                aes(y = lbl,
+                    xmin = pmax(pi_low,  0.05),
+                    xmax = pmin(pi_high, 50)),
+                width = 0.15, linewidth = 0.7, linetype = "dashed",
+                color = "#1F3447", inherit.aes = FALSE) +
+  scale_color_manual(values = c("Study" = "#7F9DB9", "Pooled" = "#1F3447")) +
+  scale_x_log10(breaks = c(0.1, 0.25, 0.5, 1, 2, 4, 8, 16, 32),
+                limits = c(0.05, 50)) +
+  labs(x = "OR, short vs long TTP (log scale)",
+       y = NULL, color = NULL) +
+  theme_jama(base_size = 9) +
+  theme(legend.position = "bottom",
+        axis.text.y = element_text(size = 7, lineheight = 0.85),
+        panel.grid.major.y = element_line(color = "gray92"),
+        panel.grid.minor = element_blank())
+```
+
+The posterior distribution of the pooled odds ratio is shown below as a density sitting on top of the pooled point estimate and its 95% credible interval.
+
+```{r}
+#| label: fig-posterior-pooled
+#| fig-cap: "Posterior distribution of the pooled odds ratio (OR) for all-cause mortality, short versus long TTP (primary pool). The density (slab) is the full posterior from the Bayesian random-effects model; the point below it is the posterior median and the horizontal bar is the 95% credible interval. The vertical dashed line marks no effect (OR = 1)."
+ggplot(tibble(OR = base_post$OR_draws), aes(x = OR)) +
+  stat_halfeye(fill = "#5B7A99", alpha = 0.6, point_color = "black",
+               interval_color = "black", .width = 0.95) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = jama_ref_line) +
+  scale_x_continuous(limits = c(0.5, 6), breaks = seq(0.5, 6, 0.5)) +
+  labs(x = "Pooled OR (short vs long TTP)", y = "Posterior density") +
+  theme_jama()
+```
+
+## 4.3 Convergence across all fitted models
 
 ```{r}
 #| label: tbl-conv-all
@@ -503,7 +617,7 @@ div_models <- paste(unique(paste0(conv_tbl$Model, " (", tolower(conv_tbl$Pool), 
 
 Across `{r} nrow(conv_tbl)` fitted models the maximum $\hat{R}$ was `{r} sprintf("%.3f", max_rhat)`, the minimum bulk ESS was `{r} fmt_n(min_ess)`, and the minimum tail ESS was `{r} fmt_n(min_tail)`. `{r} if (n_div == 0) "No divergent transitions occurred." else paste0("Divergent transitions occurred in ", n_div, " post-warm-up draws in total, confined to: ", div_models, ". Estimates from models with divergent transitions, which have few effect sizes, should be interpreted cautiously.")`
 
-## 4.3 Primary pool: pooled model
+## 4.4 Primary pool: pooled model
 
 ```{r}
 #| label: tbl-diag
@@ -549,7 +663,7 @@ bayesplot::mcmc_rhat_hist(rhat_prim, binwidth = 0.0005) +
   theme_jama(base_size = 10)
 ```
 
-## 4.4 Posterior predictive check and cross-validation
+## 4.5 Posterior predictive check and cross-validation
 
 ```{r}
 #| label: fig-ppc
@@ -579,7 +693,7 @@ bind_rows(
   tab()
 ```
 
-## 4.5 Sensitivity pool: pooled model
+## 4.6 Sensitivity pool: pooled model
 
 ```{r}
 #| label: fig-trace-sens

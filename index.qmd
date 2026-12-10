@@ -165,11 +165,9 @@ The primary (strict) pool comprised `{r} n_studies` studies, of which `{r} n_mor
 
 ## Primary analysis
 
-Short TTP was associated with higher mortality (pooled OR `{r} fmt_or(base_post)`; @fig-forest, @tbl-overall). The posterior probability that short TTP increases mortality was `{r} sprintf("%.1f%%", base_post$p_harm * 100)`, and heterogeneity was substantial (median $I^2$ = `{r} sprintf("%.0f%%", base_post$median_i2)`).
+Short TTP was associated with higher mortality (pooled OR `{r} fmt_or(base_post)`; @tbl-overall). The posterior probability that short TTP increases mortality was `{r} sprintf("%.1f%%", base_post$p_harm * 100)`, and heterogeneity was substantial (median $I^2$ = `{r} sprintf("%.0f%%", base_post$median_i2)`). A forest plot of all `{r} nrow(es_mort)` mortality effect sizes and the posterior density of the pooled odds ratio are shown in the supplementary appendix ([HTML](appendix-preview.html); [Word](downloads/appendix.docx)).
 
 {{< embed notebooks/mortality-analysis.qmd#tbl-overall >}}
-
-{{< embed notebooks/mortality-analysis.qmd#fig-forest >}}
 
 ## Pathogen class
 
