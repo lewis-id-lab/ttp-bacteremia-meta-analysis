@@ -1,0 +1,8 @@
+# Render with:  quarto render --profile cmi --to cmi-docx
+format:
+  cmi-docx:
+    cmi:
+      article-type: systematic-review   # original-article | research-note | systematic-review | systematic-review-diagnostic | narrative-review | commentary | letter | picture
+      tables: end                       # end | inline
+      figures: end                      # end | inline | separate (legends in text, files exported)
+      supplement: separate              # separate | keep

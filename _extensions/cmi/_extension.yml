@@ -1,0 +1,21 @@
+title: CMI Word manuscript (Clinical Microbiology and Infection)
+author: Russell E. Lewis
+version: 0.1.0
+quarto-required: ">=1.4.0"
+contributes:
+  formats:
+    docx:
+      reference-doc: cmi-reference.docx
+      csl: cmi.csl
+      lang: en-GB
+      toc: false
+      number-sections: false
+      link-citations: false
+      fig-dpi: 300
+      crossref:
+        title-delim: "."
+      filters:
+        - at: pre-quarto
+          path: cmi-pre.lua
+        - at: post-render
+          path: cmi-post.lua
