@@ -152,6 +152,23 @@ prepare_effect_sizes <- function(xlsx_path,
 }
 
 # Convenience: filter for one outcome family
-es_for_outcome <- function(es, outcome) {
-  es |> dplyr::filter(outcome_type == outcome)
+# Outcome definitions extracted as persistent_bacteremia that are not persistent bacteremia.
+# Decisions of 2026-12-10 (see DECISIONS.md): infective endocarditis is outside the review's
+# outcome set, and so are imaging-confirmed vascular infection (Lin2018), failure of line
+# retention (Thorburn2025; its duration-of-positivity row is kept) and the composite of
+# 30-day mortality or secondary foci (Choi2012). These rows stay in the extraction workbook
+# but are not pooled.
+ENDOCARDITIS_DEF_REGEX <- "endocarditis|infective endo|\\bIE\\b|valve"
+OTHER_NON_PB_DEF_REGEX <- "vascular infection|^failure of line retention|mortality_or_secondary_foci"
+NON_PB_DEF_REGEX <- paste(ENDOCARDITIS_DEF_REGEX, OTHER_NON_PB_DEF_REGEX, sep = "|")
+
+es_for_outcome <- function(es, outcome, drop_non_pb = TRUE) {
+  out <- es |> dplyr::filter(outcome_type == outcome)
+  if (drop_non_pb && outcome == "persistent_bacteremia" &&
+      "outcome_definition" %in% names(out)) {
+    not_pb <- grepl(NON_PB_DEF_REGEX, out$outcome_definition,
+                    ignore.case = TRUE, perl = TRUE)
+    out <- out |> dplyr::filter(!not_pb)
+  }
+  out
 }

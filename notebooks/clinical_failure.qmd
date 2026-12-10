@@ -60,7 +60,7 @@ counts |> gt() |>
 
 ```{r}
 #| label: fig-pb
-#| fig-cap: "Forest plot of OR (short vs long TTP) for persistent bacteremia. NB: many studies coded under 'persistent_bacteremia' actually report endocarditis (the Codebook's outcome_type enum lacks 'endocarditis'). Review outcome_definition in each row before interpretation."
+#| fig-cap: "Forest plot of OR (short vs long TTP) for persistent bacteremia. Only effect sizes defined by duration of positive blood cultures are pooled; endocarditis and other non-duration outcomes are excluded."
 
 if (nrow(es_pb) >= 3) {
   fit_pb <- brm(
@@ -101,7 +101,7 @@ if (nrow(es_pb) >= 3) {
 
 ## Subset analysis: persistent bacteremia by outcome definition
 
-The persistent bacteremia pool mixes genuinely different endpoints — true persistent/extended bacteremia, endocarditis/IE diagnoses, and other outcomes (e.g. line removal failure, mortality). We examine whether the definition group moderates the pooled effect.
+Effect sizes extracted as persistent bacteremia whose outcome was infective endocarditis, imaging-confirmed vascular infection, failure of line retention, or a composite of mortality or secondary foci are not pooled: these are outside the review's outcome set, and `es_for_outcome()` drops those rows (decisions of 2026-12-10, `DECISIONS.md`). If every remaining effect size falls in one definition group, the moderator model below is skipped.
 
 ```{r}
 #| fig-cap: "Forest plot of persistent bacteremia OR, faceted by outcome-definition group."
@@ -111,8 +111,7 @@ if (nrow(es_pb) >= 3 && n_distinct(es_pb$def_group) >= 2) {
 
   # -- Meta-regression with def_group moderator --
   es_pb_mr <- es_pb |>
-    mutate(def_group = factor(def_group, levels = c("persistent_bacteremia",
-                                                     "endocarditis_IE", "other")))
+    mutate(def_group = factor(def_group, levels = c("persistent_bacteremia", "other")))
   fit_pb_def <- brm(
     bf(yi | se(sei) ~ 1 + def_group + (1 | study_id)),
     data = es_pb_mr,

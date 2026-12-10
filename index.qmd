@@ -99,7 +99,6 @@ p_gn_gt_gp <- mean(b_gp < 0)
 es_pb  <- es_for_outcome(es_all, "persistent_bacteremia")
 es_clr <- es_for_outcome(es_all, "microbiological_clearance")
 es_rel <- es_for_outcome(es_all, "relapse")
-def_fit <- summary(readRDS("_brms_cache/primary/fit_pb_defgroup.rds"))$fixed
 fmt_n <- function(x) format(x, big.mark = ",")
 
 slope_draws <- function(name, par = "b_cutpoint_c")
@@ -207,7 +206,7 @@ Adding the studies that met only the inclusive criterion increased the number of
 
 Outcomes other than mortality were reported far less often (@tbl-counts). Persistent bacteremia was the most frequently reported, with `{r} nrow(es_pb)` effect sizes from `{r} n_distinct(es_pb$study_id)` studies, followed by microbiological clearance (`{r} nrow(es_clr)` effect sizes, `{r} n_distinct(es_clr$study_id)` studies). No usable effect sizes were available for relapse (`{r} nrow(es_rel)`).
 
-Short TTP was associated with higher odds of persistent bacteremia (pooled OR `{r} fmt_or(post_pb)`; @fig-pb), with substantial heterogeneity (median $I^2$ `{r} sprintf("%.0f%%", post_pb$median_i2)`). Outcome definitions were not uniform: on review of the outcome definitions, 6 effect sizes defined persistent bacteremia by duration of positive cultures, 3 defined it by endocarditis or valve involvement, and 3 used other definitions. In a meta-regression by definition group, endocarditis-based definitions had a log odds ratio `{r} sprintf("%.2f", def_fit["def_groupendocarditis_IE", "Estimate"])` higher than duration-based definitions (95% CrI `{r} sprintf("%.2f to %.2f", def_fit["def_groupendocarditis_IE", "l-95% CI"], def_fit["def_groupendocarditis_IE", "u-95% CI"])`), which is compatible with no difference given the small number of effect sizes per group. The pooled persistent-bacteremia estimate should therefore be interpreted as an association with a heterogeneous composite of outcomes.
+Short TTP was associated with higher odds of persistent bacteremia (pooled OR `{r} fmt_or(post_pb)`; @fig-pb), with substantial heterogeneity (median $I^2$ `{r} sprintf("%.0f%%", post_pb$median_i2)`). The pooled effect sizes all defined persistent bacteremia by the duration of positive blood cultures, with thresholds from 2 to 7 days. Effect sizes extracted under this heading whose outcome was infective endocarditis, imaging-confirmed vascular infection, failure of line retention, or a composite of mortality or secondary foci were not pooled, because these are not review outcomes.
 
 For microbiological clearance, the pooled estimate was too imprecise to interpret (OR `{r} fmt_or(post_clr)`), reflecting only `{r} nrow(es_clr)` effect sizes with very large between-study heterogeneity (median $I^2$ `{r} sprintf("%.0f%%", post_clr$median_i2)`).
 

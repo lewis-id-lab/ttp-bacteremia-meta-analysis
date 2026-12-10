@@ -181,3 +181,21 @@ Unchanged: 355 sought, 53 not retrieved, 302 assessed, 259 excluded, 43 new stri
 **What was seen.** A manuscript-project render writes HTML previews, `.embed.ipynb`, `.out.ipynb`, `index.html`, `index.docx` and `site_libs/` into the project root and then moves them into `_manuscript/`, which is already git-ignored. Copies of these had been committed earlier, so every render showed them as deleted (19 files under `site_libs/` and 15 others), and restoring them with `git restore` only lasted until the next render.
 
 **Decision.** The tracked copies were removed from the index with `git rm --cached` (they stay in git history) and the root-level patterns were added to `.gitignore`. The published site is built from `_manuscript/`, so nothing on GitHub Pages depends on them. `downloads/appendix.docx` and `_freeze/` remain tracked. This reverses no earlier decision, and it changes git only: renders are unaffected.
+
+
+## 2026-12-10: Infective endocarditis ruled out of scope; endocarditis-defined effect sizes removed from the persistent-bacteremia pool
+
+**What was seen.** The codebook's `outcome_type` has no endocarditis value, so endocarditis outcomes were extracted as `persistent_bacteremia`. Three strict-pool effect sizes with usable data were endocarditis diagnoses: Berge2023 (OR 8.10, 1.80 to 36.00), Comba2024 (OR 2.65, 1.26 to 5.63) and Stromdahl2025 (OR 3.59, 2.35 to 5.30). One inclusive-only row (Sivakumar2020, right-sided endocarditis) has 2x2 data. The manuscript pooled the three strict ones with duration-defined persistent bacteremia.
+
+**Decision (R. E. Lewis, 2026-12-10).** Endocarditis is not one of the four protocol outcomes and is out of scope. `es_for_outcome()` in `R/01_prepare_data.R` now drops rows whose `outcome_definition` matches `ENDOCARDITIS_DEF_REGEX` when the outcome is `persistent_bacteremia`. The extraction workbook is unchanged. `notebooks/clinical_failure.qmd` (definition-group factor, caption, prose) and the persistent-bacteremia paragraph of `index.qmd` were edited to match. The change was made by an assistant session without R, so nothing was refitted or rendered.
+
+**Not yet done.** `fit_pb` and `fit_pb_defgroup` must be refitted (both use `file_refit = "on_change"`), and the persistent-bacteremia figures in the abstract, Results and Discussion will change. The `index.qmd` sentence reads the coefficient `def_groupother`; if the refit names it differently the render will stop there. The remaining "other" definitions (Lin2018 vascular infection, Thorburn2025 failure of line retention, Choi2012 mortality or secondary foci) are also not persistent bacteremia in the protocol sense and were left in pending a decision.
+
+**Related, same day.** Rescreening of deferred tier 1-2 records (`screening_deferred/TTP_deferred_records_to_screen.xlsx`): Huang 2014 (A. baumannii, J Infect 68:198) is to be added to the sensitivity pool only; Santos-Patarroyo 2025 (CID 81:e732, a letter) and Peuchant 2019 (EJCMID 38:1577, a letter describing TTP in endocarditis with no eligible outcome) were excluded after full-text reading.
+
+## 2026-12-10: Remaining non-duration outcomes also removed from the persistent-bacteremia pool (addendum to the entry above)
+
+**Decision (R. E. Lewis, 2026-12-10).** Lin2018 (imaging-confirmed vascular infection, OR 4.67), the Thorburn2025 row for failure of line retention (OR 0.65) and Choi2012 (30-day mortality or secondary foci, 2x2 only) are not persistent bacteremia and are no longer pooled. The Thorburn2025 row for prolonged blood culture positivity (>=2 days) is kept. `es_for_outcome()` now uses `NON_PB_DEF_REGEX`, which adds these three definitions to the endocarditis pattern.
+
+**Consequences.** Every pooled persistent-bacteremia effect size is now duration-defined, so the definition-group meta-regression has a single group and is skipped by the notebook. The `def_fit` line and the meta-regression sentence were removed from `index.qmd`; the earlier note about the coefficient `def_groupother` no longer applies. `_brms_cache/primary/fit_pb_defgroup.rds` is now stale and unused. The statement in `index.qmd` that thresholds run from 2 to 7 days was taken from the extraction workbook and should be checked against the refitted data. Nothing was refitted or rendered in this session.
+
