@@ -40,3 +40,6 @@ _freeze/index/figure-*/*-1-..
 /notebooks/*.embed.ipynb
 /notebooks/*.out.ipynb
 /site_libs/
+
+# Local Lua LSP config
+/.luarc.json

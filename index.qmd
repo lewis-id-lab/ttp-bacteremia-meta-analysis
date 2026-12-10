@@ -3,18 +3,37 @@ title: "Blood culture time to positivity and mortality in bacteremia: a systemat
 running-title: "Time to positivity and mortality in bacteremia"
 author:
   - name: "Monica Basso"
+    degrees: ["M.D.", "Ph.D."]
     affiliations:
-      - name: "University of Padova"
-        city: "Padova"
-        country: "Italy"
+      - ref: dmm
+  - name: "Saverio Parisi"
+    degrees: ["M.D.", "Ph.D."]
+    affiliations:
+      - ref: dmm
+      - ref: treviso
+  - name: "Francesco Pangallo"
+    degrees: ["M.D."]
+    affiliations:
+      - ref: treviso
   - name: "Russell E. Lewis"
+    degrees: ["Pharm.D."]
     corresponding: true
+    email: "russelledward.lewis@unipd.it"
+    phone: "+39 345 309 9843"
+    address: "Microbiology Building, Department of Molecular Medicine, Via Gabelli 63, 35121 Padua, Italy"
     affiliations:
-      - name: "University of Padova"
-        department: "Department of Molecular Medicine"
-        city: "Padova"
-        country: "Italy"
-  # Add the second reviewer / methodologist here once confirmed; add email and ORCID for the corresponding author
+      - ref: dmm
+affiliations:
+  - id: dmm
+    department: "Department of Molecular Medicine"
+    name: "University of Padua"
+    city: "Padua"
+    country: "Italy"
+  - id: treviso
+    department: "Infectious Diseases Unit"
+    name: "Ca’ Foncello Hospital, ULSS2 Marca Trevigiana"
+    city: "Treviso"
+    country: "Italy"
 date: today
 keywords: [time to positivity, blood culture, bacteremia, mortality, meta-analysis]
 abstract: |
@@ -211,6 +230,10 @@ In this Bayesian random-effects meta-analysis, short TTP was associated with hig
 **Strengths and limitations.** Strengths include a multi-database search with a May 2026 update, a distinction between strict and inclusive study pools, a Bayesian framework that yields prediction intervals and direct probability statements, and a fully reproducible code base. Limitations are substantial. Study selection did not follow the dual independent human screening specified in the protocol: records were screened by an automated keyword rule set with large language model adjudication of records lacking a detected TTP signal, and full texts were assessed by a language model agent, with independent agent verification of the extractions. Agreement between the automated screen and human judgement was not quantified, so the effect of this approach on sensitivity is unknown. Of 814 unique records carrying an explicit TTP signal, 144 were taken to full text and the remaining 670 were deferred during relevance triage without an individual eligibility decision. On later inspection 142 of those 670 report a clinical outcome, and excluding paediatric and neonatal populations leaves 88 that meet the population and outcome criteria on their title and abstract. These 88 records were not assessed: they were neither screened at the time nor retrieved and adjudicated subsequently, so whether any of them is eligible is unknown, and the included studies should be read as a sample of the eligible literature rather than a complete enumeration of it. The 88 records are listed in the data deposit so that readers and future updates can assess them. Most included studies were retrospective cohorts and risk of bias was rated moderate or worse in most (`{r} rob[["moderate"]] + rob[["high"]] + rob[["critical"]]` of `{r} sum(rob)` studies). Several studies contributed multiple effect sizes, which we handled with study-level random intercepts but which do not remove all dependence. The TTP threshold, outcome timing, and adjustment sets were not standardized, and adjustment status varied across estimates. Blood culture system, bottle type, transport delay, and prior antibiotic exposure affect TTP and were incompletely reported, so residual confounding by measurement conditions is likely. The funnel plot was asymmetric and Egger's test indicated small-study effects (@fig-funnel, @tbl-egger). Trim-and-fill reduced the pooled estimate to OR `{r} sprintf("%.2f", exp(tf$beta[1]))`, so the primary estimate may overstate the association, although asymmetry can also arise from heterogeneity and cutpoint optimization, and these tests do not account for multiple effect sizes per study. Finally, the meta-analysis is based on aggregate data, which prevents examination of TTP as a continuous predictor within patients.
 
 **Implications.** Short TTP is associated with higher mortality on average, but heterogeneity, the dependence on cutpoint, and probable confounding limit its use as a stand-alone prognostic tool. These results support using TTP as one contextual signal, particularly in Gram-negative bacteremia, alongside clinical severity and pathogen identification. Individual-patient-data analyses with standardized TTP measurement, and prospective validation of pathogen-specific thresholds, are needed before TTP can be used to guide treatment decisions.
+
+# Authors' contributions {.unnumbered}
+
+M.B.: Formal analysis, Writing – original draft, Writing – review & editing. F.P. and R.E.L.: Investigation (study screening), Validation (verification of data extraction), Formal analysis, Writing – review & editing. S.P.: Writing – review & editing.
 
 # Funding {.unnumbered}
 
