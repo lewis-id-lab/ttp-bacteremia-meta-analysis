@@ -6,40 +6,28 @@ Source: index.qmd
 
 | Item | Count | Limit | Status |
 |---|---|---|---|
-| Main text words | 2647 | 3500 | OK |
-| Abstract words | 264 | 300 | OK |
+| Main text words | 3141 | 3500 | OK |
+| Abstract words | 292 | 300 | OK |
 | References | 8 | none stated | – |
 | Tables / figures | 6 / 7 | none stated | – |
 
 Word count covers the main text from the first to the last body section, excluding abstract, tables, figures, captions, citations and back matter.
 
-## Needs your attention (8)
+## Needs your attention (4)
 
-- Missing section 'Authors' contributions'. Paragraph before the references using the CRediT taxonomy.
-- Abstract sections should be: Background; Objectives; Methods; Results; Conclusions. Found: Background; Methods; Results; Conclusions. Missing: Objectives.
-- Abstract Methods should carry the labelled sub-items: Data sources, Study eligibility criteria, Participants, Interventions, Assessment of risk of bias, Methods of data synthesis. Not found: Data sources, Study eligibility criteria, Participants, Interventions, Assessment of risk of bias, Methods of data synthesis.
-- Corresponding author is missing: email, phone, postal address (affiliation `address` and `postal-code`).
 - Caption of `fig-pathogen-posteriors` starts with a hard-coded number ('Figure 1. Po...'); Quarto numbers it automatically, so the label will appear twice.
-- 10 unresolved author notes/placeholders remain in the text:
-    - [insert run dates and per-database record counts]
-    - [confirm the role of the Elicit semantic search tool and PubMed enrichment in this step, and reconcile Alva...]
-    - [confirm whether extraction was independently verified]
+- 3 unresolved author notes/placeholders remain in the text:
+    - [confirm against the PubMed search history before submission]
     - [confirm]
-    - [Confirm with all co-authors.]
-    - [Confirm.]
-    - [None to declare / add acknowledgments.]
     - [Insert repository and DOI, for example an OSF project, once deposited.]
-    - [State the model name and version, how authors reviewed outputs, and who is responsible for the final data....]
-    - [PROSPERO registration number to be inserted]
 - British spelling is required. Possible American spellings (-ize endings are accepted and not flagged):
-    - acknowledgments → acknowledgements (1×)
-    - analyzed → analysed (1×)
-    - bacteremia → bacteraemia (27×)
-    - candidemia → candidaemia (1×)
+    - bacteremia → bacteraemia (25×)
+    - candidemia → candidaemia (2×)
 - 1 reference titles look Title Cased; Vancouver style uses sentence case (remove the protecting braces in the .bib or fix by hand).
 
-## Applied automatically (9)
+## Applied automatically (10)
 
+- Heading 'Authors’ contributions' renamed to 'Authors' contributions'.
 - Conflict of interest, funding, acknowledgement and data sections grouped under 'Transparency declaration'.
 - Heading 'Conflicts of interest' renamed to 'Conflict of interest disclosure'.
 - Heading 'Acknowledgments' renamed to 'Acknowledgements'.
@@ -47,13 +35,15 @@ Word count covers the main text from the first to the last body section, excludi
 - Heading 'Use of artificial intelligence' renamed to 'Declaration of generative AI and AI-assisted technologies in the manuscript preparation process'.
 - 7 figures moved after the references, one per page (CMI wants each figure uploaded as a separate file as well; set `cmi: figures: separate` to export them).
 - 6 tables moved after the references, one per page.
-- Supplementary material (9 tables/figures) removed from the main file. CMI wants it as a separate PDF titled 'Online Supplement to: <title and authors>' with a table of contents, cited in the text as 'web-only Supplementary Table S1'.
+- Supplementary material (0 tables/figures) removed from the main file. CMI wants it as a separate PDF titled 'Online Supplement to: <title and authors>' with a table of contents, cited in the text as 'web-only Supplementary Table S1'.
 - 5 links to project notebooks converted to plain text (not reachable from Word; cite as supplementary material instead).
 - Title page built from the YAML header (article type, title, authors, affiliations, corresponding author).
 - Double spacing, wide margins, continuous line numbers, page numbers, Vancouver numbered references with DOIs (first 6 authors, then et al.).
 
-## Passed (0)
+## Passed (2)
 
+- Abstract has the required sections (Background; Objectives; Methods; Results; Conclusions).
+- Corresponding author details complete.
 
 ## Not checked by this tool
 
