@@ -90,7 +90,7 @@ study_label <- function(id, author, year) {
 | Records | 6,014 records identified across the five sources; 1,409 duplicates removed automatically in Covidence (none manually); 4,605 records entered screening. A further 1,351 of those were subsequently identified as duplicate records that Covidence had not detected, leaving 3,254 unique records (table 2) |
 | De-duplication | Covidence (automatic), supplemented after export by exact matching on normalised title |
 | Selection route | Covidence was used for de-duplication only; no title and abstract screening was recorded in it. Screening was performed by the staged automated procedure described in section 1.8, which identified 355 reports sought for full-text review. Every one of those 355 reports is present in the database export, so no record reached full text from a source other than the five databases. |
-| Baseline studies | The 57 studies carried forward from the earlier (thesis) review were identified by that review and were not re-screened here. Two of them (Alvarez 2012 and Peri 2026) were identified by hand-searching at that time. |
+| Baseline studies | The 57 studies carried forward were identified in a preliminary identification of eligible studies, undertaken to establish the feasibility of this meta-analysis, and were not re-screened here. Two of them (Alvarez 2012 and Peri 2026) were identified by hand-searching at that time. |
 
 : Search parameters. {#tbl-search-params}
 
@@ -239,7 +239,7 @@ time to progression, or the total testing process. Records were assigned to five
 | 4 | Time-to-positivity signal only, no blood-culture concept | 118 |
 | 5 | Neither concept | 1,097 |
 
-: Keyword tier assignment of the 4,183 records remaining after matching against the earlier review. Counts are of records as exported; because tiering used whatever title and abstract each record carried, duplicate records of the same report could be tiered differently, and a report was treated as carrying a signal if any of its records did. On that basis the 1,017 tier-1 records correspond to 794 unique reports, and tiers 1 and 2 together to 814. {#tbl-tiers}
+: Keyword tier assignment of the 4,183 records remaining after matching against the preliminary feasibility screen. Counts are of records as exported; because tiering used whatever title and abstract each record carried, duplicate records of the same report could be tiered differently, and a report was treated as carrying a signal if any of its records did. On that basis the 1,017 tier-1 records correspond to 794 unique reports, and tiers 1 and 2 together to 814. {#tbl-tiers}
 
 **Stage 2 — large language model adjudication of tier 3.** Tier-3 records carry blood-culture
 content but no detected time-to-positivity signal, which may still be discussed in the body of the
@@ -265,7 +265,7 @@ decision. (Earlier drafts gave these figures as 814, 144 and 670 and described a
 rules behind those counts were not recorded and no list was saved, so they are superseded by the
 counts here.) A keyword filter kept the 132 deferred reports whose title or abstract contained an
 outcome term (mortalit, death, died, fatal, surviv, prognos, outcome, persisten, clearance, relapse,
-recurren, or treatment, clinical or therapeutic failure) and no paediatric term (neonat, newborn,
+recurren, or treatment, clinical or therapeutic failure) and no pediatric term (neonat, newborn,
 infant, child, pediatric, paediatric, preterm, premature, NICU, adolescen).
 
 The 132 reports were screened on title and abstract against the eligibility criteria by three large
@@ -286,7 +286,7 @@ in the data deposit (`screening_deferred/`).
 | Marco 2026, *Infect Dis Ther* 15:297 | Rescreen | Excluded | Cohort overlaps Marco2025, already included |
 | Farmakiotis 2015, *Clin Microbiol Infect* 21:79 | Rescreen | Excluded | Exposure is time to reporting of positivity, not instrument TTP; log-rank p value only |
 | Lang 2026, *PLoS Negl Trop Dis* 20:e0014278 | Rescreen | Excluded | Culture positivity time related to SOFA score only, not to mortality |
-| Lu 2026, *Antibiotics* 15:386 | Rescreen | Excluded | Report time and mortality given by study period; TTP not analysed against outcome |
+| Lu 2026, *Antibiotics* 15:386 | Rescreen | Excluded | Report time and mortality given by study period; TTP not analyzed against outcome |
 | Boloko 2025, *South Afr J HIV Med* 26:1664 | Rescreen | Excluded | 16 adults; mycobacterial culture TTP compared by Wilcoxon test on pooled replicates; no extractable effect |
 | Cobo 2021, *Anaerobe* 70:102405 | Rescreen | Excluded | Descriptive series of 10 episodes; no analysis of TTP against outcome |
 | Gürtler 2019, *Diagn Microbiol Infect Dis* 95:25 | Rescreen | Excluded | Exposure is culture medium; TTP and clearance each reported by medium |
@@ -306,7 +306,7 @@ set:
 |:---------------------------------------------------------------|--------:|
 | Time-to-positivity signal together with a blood-culture concept (tiers 1–2) | 144 |
 | Tiered, but no time-to-positivity signal together with a blood-culture concept (tiers 3–5) | 142 |
-| Never tiered: matched a study in the earlier review, or flagged for manual checking | 69 |
+| Never tiered: matched a study from the preliminary feasibility screen, or flagged for manual checking | 69 |
 | **Total** | **355** |
 
 : The 355 reports sought for full text, by what the keyword rule set had identified. The 142 tiered without a signal comprise 125 in tier 3, 5 in tier 4 and 12 in tier 5. By retrieval route the same 355 comprise 311 surfaced only by the semantic ranking, 32 only by keyword tiering and relevance triage, and 12 by both. {#tbl-selection-route}
@@ -525,7 +525,7 @@ The forest plot below shows every mortality effect size in the primary pool. Ind
 ```{r}
 #| label: fig-forest
 #| fig-height: !expr max(6, (nrow(es_mort) + 1) * 0.2 + 2)
-#| fig-cap: "Forest plot of the odds ratio (OR) for all-cause mortality, short versus long time to positivity (TTP), primary pool. Each row is one effect size with its Wald 95% confidence interval; studies contributing more than one effect size are labelled by subgroup, outcome time point, adjustment status, or outcome definition. The bottom row is the pooled estimate from the Bayesian random-effects model: solid bar, 95% credible interval; dashed bar, 95% prediction interval for a new study. Dashed vertical line, OR = 1."
+#| fig-cap: "Forest plot of the odds ratio (OR) for all-cause mortality, short versus long time to positivity (TTP), primary pool. Each row is one effect size with its Wald 95% confidence interval; studies contributing more than one effect size are labeled by subgroup, outcome time point, adjustment status, or outcome definition. The bottom row is the pooled estimate from the Bayesian random-effects model: solid bar, 95% credible interval; dashed bar, 95% prediction interval for a new study. Dashed vertical line, OR = 1."
 arm_names <- c(in_hospital_mortality = "in-hospital", E_coli = "E. coli",
                `TTP>48h` = "TTP >48 h", preantimicrobial_BC = "pre-antimicrobial cultures",
                enterobacteriaceae = "Enterobacteriaceae", nonfermenters = "non-fermenters",

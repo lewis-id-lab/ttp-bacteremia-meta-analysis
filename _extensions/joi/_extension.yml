@@ -1,0 +1,20 @@
+title: Journal of Infection Word manuscript
+author: Russell E. Lewis
+version: 0.1.0
+quarto-required: ">=1.4.0"
+contributes:
+  formats:
+    docx:
+      reference-doc: joi-reference.docx
+      csl: joi.csl
+      toc: false
+      number-sections: false
+      link-citations: false
+      fig-dpi: 300
+      crossref:
+        title-delim: "."
+      filters:
+        - at: pre-quarto
+          path: joi-pre.lua
+        - at: post-render
+          path: joi-post.lua

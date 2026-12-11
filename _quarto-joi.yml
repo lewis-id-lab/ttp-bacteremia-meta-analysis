@@ -1,0 +1,9 @@
+# Journal of Infection submission profile.
+# Render with:  quarto render --profile joi --to joi-docx
+format:
+  joi-docx:
+    joi:
+      article-type: review       # original-article | review | letter
+      tables: end                # end | inline
+      figures: separate          # separate | end | inline
+      supplement: separate       # separate | keep

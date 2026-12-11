@@ -1,0 +1,45 @@
+[1m[34m[1/6] notebooks/mortality-analysis.qmd[39m[22m
+[1m[34m[2/6] notebooks/subgroups.qmd[39m[22m
+[1m[34m[3/6] notebooks/clinical_failure.qmd[39m[22m
+[1m[34m[4/6] notebooks/rob.qmd[39m[22m
+[1m[34m[5/6] notebooks/methods.qmd[39m[22m
+[1m[34m[6/6] index.qmd[39m[22m
+[31m
+
+processing file: index.qmd
+[39m1/3        
+2/3 [setup]
+3/3        
+[31moutput file: index.knit.md
+
+[39m[31mThere were 50 or more warnings (use warnings() to see the first 50)
+[39m
+[joi-docx] Review: 3464 words, 18 references, 6 tables, 6 figures. 2 items need attention; see index-joi-report.md
+
+[1m[34mCreating MECA Bundle[39m[22m
+[1m[34mRunning script 'R/post_render_html_figures.R'[39m[22m
+
+Output created: _manuscript/index.docx
+
+
+Submission files in joi-submission/:
+Compliance_report.md
+Figure_1.png
+Figure_2.png
+Figure_3.png
+Figure_4.png
+Figure_5.png
+Figure_6.png
+Highlights.docx
+Manuscript.docx
+Manuscript_test_preview.pdf
+Supplementary_material.docx
+build_appendix.log
+submit_joi.log
+
+## Needs your attention (2)
+
+- 1 unresolved author notes/placeholders remain in the text:
+    - [Insert repository and DOI, for example an OSF project, once deposited.]
+- 2 reference titles look Title Cased; Vancouver style uses sentence case (remove the protecting braces in the .bib or fix by hand).
+

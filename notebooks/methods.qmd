@@ -27,7 +27,7 @@ Together these routes sent 355 reports to full-text review. Every one of the 355
 |:---------------------------------------------------------------|--------:|
 | Time-to-positivity signal together with a blood-culture concept (tiers 1–2) | 144 |
 | Tiered, but no time-to-positivity signal together with a blood-culture concept (tiers 3–5) | 142 |
-| Never tiered: matched a study in the earlier review, or flagged for manual checking | 69 |
+| Never tiered: matched a study from the preliminary feasibility screen, or flagged for manual checking | 69 |
 | **Total sought for full-text review** | **355** |
 
 : The 355 reports sought for full text, by what the keyword rule set had identified in the title and abstract. The 142 tiered without a signal comprise 125 in tier 3, 5 in tier 4 and 12 in tier 5. By retrieval route the same 355 comprise 311 surfaced only by the semantic ranking, 32 only by keyword tiering and relevance triage, and 12 by both. {#tbl-selection-route}
@@ -36,7 +36,7 @@ Relevance triage classified only the records promoted at the abstract stage; it 
 
 Because tiering used whatever title and abstract each record carried, duplicate records of the same report could be tiered differently; a report is treated here as carrying a signal if any of its records did, which makes 814 unique reports across tiers 1 and 2.
 
-CINAHL, ClinicalTrials.gov, WHO ICTRP, medRxiv, bioRxiv, forward citation tracking, and reference-list searching were specified in the protocol but not carried out for the update. The 57 baseline studies came from an earlier (thesis) review; two of them were found by hand-searching.
+CINAHL, ClinicalTrials.gov, WHO ICTRP, medRxiv, bioRxiv, forward citation tracking, and reference-list searching were specified in the protocol but not carried out for the update. The 57 baseline studies came from a preliminary identification of eligible studies undertaken to establish the feasibility of this meta-analysis; two of them were found by hand-searching.
 
 The search strings are in the supplementary appendix (section 1).
 

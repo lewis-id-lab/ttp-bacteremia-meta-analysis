@@ -1,0 +1,183 @@
+[31m
+
+processing file: appendix.qmd
+[39m1/59                       
+2/59 [setup]               
+3/59                       
+4/59 [tbl-studies]         
+5/59                       
+6/59 [tbl-studies-summary] 
+7/59                       
+8/59 [tbl-es-mortality]    
+9/59                       
+10/59 [tbl-model-list]      
+11/59                       
+12/59 [tbl-pooled-fit]      
+13/59                       
+14/59 [fig-forest]          
+15/59                       
+16/59 [fig-posterior-pooled]
+17/59                       
+18/59 [tbl-conv-all]        
+19/59                       
+20/59 [tbl-diag]            
+21/59                       
+22/59 [fig-trace]           
+23/59                       
+24/59 [fig-rank]            
+25/59                       
+26/59 [fig-rhat]            
+27/59                       
+28/59 [fig-ppc]             
+29/59                       
+30/59 [tbl-loo]             
+31/59                       
+32/59 [fig-trace-sens]      
+33/59                       
+34/59 [fig-rank-sens]       
+35/59                       
+36/59 [fig-rhat-sens]       
+37/59                       
+38/59 [tbl-sens-pool]       
+39/59                       
+40/59 [fig-sens-pool]       
+41/59                       
+42/59 [tbl-es-source]       
+43/59                       
+44/59 [tbl-es-contrast]     
+45/59                       
+46/59 [tbl-cutpoint]        
+47/59                       
+48/59 [tbl-mods]            
+49/59                       
+50/59 [tbl-pubbias]         
+51/59                       
+52/59 [tbl-prior-sens]      
+53/59                       
+54/59 [tbl-subset-sens]     
+55/59                       
+56/59 [session]             
+57/59                       
+58/59 [tbl-packages]        
+59/59                       
+[31moutput file: appendix.knit.md
+
+[39m[1mpandoc [22m
+  to: html
+  output-file: appendix.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  toc-depth: 2
+  number-sections: false
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: false
+  date-format: long
+  lang: en
+  engines:
+    - path: /Applications/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  title: Supplementary appendix
+  subtitle: 'Blood culture time to positivity and mortality in bacteremia: a systematic review and Bayesian meta-analysis'
+  date: today
+  bibliography:
+    - references.bib
+    - packages.bib
+  csl: asm.csl
+  toc-title: Contents
+  
+[31m
+
+processing file: appendix.qmd
+[39m1/59                       
+2/59 [setup]               
+3/59                       
+4/59 [tbl-studies]         
+5/59                       
+6/59 [tbl-studies-summary] 
+7/59                       
+8/59 [tbl-es-mortality]    
+9/59                       
+10/59 [tbl-model-list]      
+11/59                       
+12/59 [tbl-pooled-fit]      
+13/59                       
+14/59 [fig-forest]          
+15/59                       
+16/59 [fig-posterior-pooled]
+17/59                       
+18/59 [tbl-conv-all]        
+19/59                       
+20/59 [tbl-diag]            
+21/59                       
+22/59 [fig-trace]           
+23/59                       
+24/59 [fig-rank]            
+25/59                       
+26/59 [fig-rhat]            
+27/59                       
+28/59 [fig-ppc]             
+29/59                       
+30/59 [tbl-loo]             
+31/59                       
+32/59 [fig-trace-sens]      
+33/59                       
+34/59 [fig-rank-sens]       
+35/59                       
+36/59 [fig-rhat-sens]       
+37/59                       
+38/59 [tbl-sens-pool]       
+39/59                       
+40/59 [fig-sens-pool]       
+41/59                       
+42/59 [tbl-es-source]       
+43/59                       
+44/59 [tbl-es-contrast]     
+45/59                       
+46/59 [tbl-cutpoint]        
+47/59                       
+48/59 [tbl-mods]            
+49/59                       
+50/59 [tbl-pubbias]         
+51/59                       
+52/59 [tbl-prior-sens]      
+53/59                       
+54/59 [tbl-subset-sens]     
+55/59                       
+56/59 [session]             
+57/59                       
+58/59 [tbl-packages]        
+59/59                       
+[31moutput file: appendix.knit.md
+
+[39m[1mpandoc [22m
+  to: docx
+  output-file: appendix.docx
+  default-image-extension: png
+  toc: true
+  toc-depth: 2
+  number-sections: false
+  reference-doc: appendix-reference.docx
+  variables: {}
+  
+[1mmetadata[22m
+  engines:
+    - path: /Applications/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  title: Supplementary appendix
+  subtitle: 'Blood culture time to positivity and mortality in bacteremia: a systematic review and Bayesian meta-analysis'
+  date: today
+  bibliography:
+    - references.bib
+    - packages.bib
+  csl: asm.csl
+  link-citations: false
+  
+Output created: appendix.html
+
+Wrote downloads/appendix.docx
+Wrote appendix-preview.html to project root and _manuscript/
