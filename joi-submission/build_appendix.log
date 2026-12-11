@@ -176,8 +176,11 @@ processing file: appendix.qmd
     - packages.bib
   csl: asm.csl
   link-citations: false
+  toc-title: Contents
   
 Output created: appendix.html
 
+Filled the table of contents with 35 headings
 Wrote downloads/appendix.docx
+Word could not refresh the contents; page numbers will fill in when the file is opened in Word
 Wrote appendix-preview.html to project root and _manuscript/

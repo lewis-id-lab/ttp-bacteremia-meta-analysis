@@ -10,6 +10,7 @@ format:
     number-sections: false
   docx:
     toc: true
+    toc-title: "Contents"
     toc-depth: 2
     number-sections: false
     fig-dpi: 300
