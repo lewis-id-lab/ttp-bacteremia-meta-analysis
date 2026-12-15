@@ -38,7 +38,7 @@ es_all   <- prepare_effect_sizes(file.path(project_root, "data/TTP_MetaAnalysis_
                                  drop_contaminated_ttp  = TRUE)
 es_mort  <- es_for_outcome(es_all, "mortality")
 
-# -------- SENSITIVITY POOL: strict + inclusive (n=140) -----------------------
+# -------- SENSITIVITY POOL: strict + inclusive ------------------------------
 es_all_inc  <- prepare_effect_sizes(file.path(project_root, "data/TTP_MetaAnalysis_Extraction_Complete_v4.xlsx"),
                                     include_inclusive_pool = TRUE,
                                     drop_contaminated_ttp  = TRUE)
@@ -88,12 +88,12 @@ cat(sprintf("- Between-study heterogeneity: I² = %.0f%%, τ = %.2f  \n", base_p
 :::
 
 ::: {.callout-tip}
-## Sensitivity result (n=140)
+## Sensitivity result (strict plus inclusive pool)
 
 ```{r exec-or-sens}
 #| results: asis
-cat(sprintf("Including the 40 inclusive-pool studies: **OR = %.2f** (95%% CrI: %.2f–%.2f), P(harm) = %.1f%%, I² = %.0f%%.  \n",
-            inc_post$median_OR, inc_post$ci_OR[1], inc_post$ci_OR[2],
+cat(sprintf("Adding the %d studies that met only the inclusive criterion: **OR = %.2f** (95%% CrI: %.2f–%.2f), P(harm) = %.1f%%, I² = %.0f%%.  \n",
+            n_studies_i - n_studies, inc_post$median_OR, inc_post$ci_OR[1], inc_post$ci_OR[2],
             inc_post$p_harm * 100, inc_post$median_i2))
 ```
 :::
@@ -102,7 +102,7 @@ cat(sprintf("Including the 40 inclusive-pool studies: **OR = %.2f** (95%% CrI: %
 
 Bloodstream infections are associated with significant morbidity and mortality. Time-to-positivity (TTP) — the interval between blood culture incubation start and detection of bacterial growth — has been proposed as a prognostic marker. Faster growth (shorter TTP) reflects higher bacterial burden or pathogen virulence, hypothesised to predict worse clinical outcomes.
 
-This is the v4 update of a previously-published meta-analysis that included 57 studies (Feb 2026). The database has been expanded with 43 newly-extracted studies meeting the original strict eligibility criterion (quantitative TTP↔outcome association), yielding the n=100 primary pool. An additional 40 studies meeting an inclusive criterion (TTP + outcome both reported in the cohort, even without a formal model) form the n=140 sensitivity pool.
+The primary pool was assembled from 57 studies identified in a preliminary feasibility screen and 43 reports from the May 2026 search that met the strict criterion (a quantitative association between TTP and a review outcome). Verification of these 100 studies against their source reports removed 32 and moved 15 to the sensitivity pool, leaving `{r} n_studies` in the primary pool. The sensitivity pool (`{r} n_studies_i` studies) adds the studies that met only the inclusive criterion (TTP and an outcome reported in the same cohort, even without an extractable effect estimate).
 
 # Methods
 
@@ -430,12 +430,17 @@ if (!is.null(fits$fit_gram_pos) && !is.null(fits$fit_gram_neg)) {
 
 ```{r}
 #| label: fig-cutpoint
-#| fig-cap: "TTP cutpoint meta-regression. The line is the Bayesian posterior median predicted OR by cutpoint; ribbon is the 95% CrI. Dark points are observed 2×2-derived effect sizes (size ∝ precision)."
+#| fig-cap: "TTP cutpoint meta-regression. The line is the Bayesian posterior median predicted OR by cutpoint and the ribbon is the 95% CrI, drawn over the range of observed cutpoints only. Points are the observed 2×2-derived effect sizes (size ∝ precision). The OR axis is on a log scale so that every effect size is shown."
 
 if (!is.null(fits$fit_cutpoint)) {
   draws <- as_draws_df(fits$fit_cutpoint)
   med_cp <- median(es_mort$ttp_cutpoint_hours[es_mort$es_source == "two_by_two"], na.rm = TRUE)
-  range_cp <- seq(6, 96, by = 1)
+  obs_df <- es_mort |>
+    filter(es_source == "two_by_two", !is.na(ttp_cutpoint_hours)) |>
+    mutate(or = exp(yi), w = 1/sei)
+
+  # Predict only over the observed cutpoints: the model says nothing beyond them
+  range_cp <- seq(min(obs_df$ttp_cutpoint_hours), max(obs_df$ttp_cutpoint_hours), length.out = 100)
   pred_df <- map_dfr(range_cp, function(cp) {
     centered <- cp - med_cp
     logOR <- draws$b_Intercept + draws$b_cutpoint_c * centered
@@ -444,10 +449,6 @@ if (!is.null(fits$fit_cutpoint)) {
            lo = quantile(exp(logOR), 0.025),
            hi = quantile(exp(logOR), 0.975))
   })
-
-  obs_df <- es_mort |>
-    filter(es_source == "two_by_two", !is.na(ttp_cutpoint_hours)) |>
-    mutate(or = exp(yi), w = 1/sei)
 
   slope_p_neg <- mean(draws$b_cutpoint_c < 0) * 100
   slope_med <- median(draws$b_cutpoint_c)
@@ -460,12 +461,12 @@ if (!is.null(fits$fit_cutpoint)) {
                aes(x = ttp_cutpoint_hours, y = or, size = w),
                alpha = 0.55, color = "#1F3447", inherit.aes = FALSE) +
     scale_size_continuous(range = c(2, 7), guide = "none") +
-    scale_y_continuous(limits = c(0, max(5, max(pred_df$hi, na.rm = TRUE))),
-                       breaks = seq(0, 10, 0.5)) +
+    # Log scale with no limits, so no effect size is dropped (ORs run from about 0.5 to 24)
+    scale_y_log10(breaks = c(0.25, 0.5, 1, 2, 5, 10, 25)) +
     labs(title = sprintf("TTP cutpoint meta-regression (slope = %.3f log-OR/h, P<0 = %.1f%%)",
                          slope_med, slope_p_neg),
          x = "TTP cutpoint (hours)",
-         y = "Predicted OR (short vs long TTP)") +
+         y = "OR (short vs long TTP), log scale") +
     theme_jama()
 }
 ```
@@ -500,7 +501,9 @@ roc_cuts_gneg  <- es_gneg_cut |>
   filter(ttp_cutpoint_basis == "ROC_derived") |>
   pull(ttp_cutpoint_hours) |> unique() |> sort()
 
-pred_gneg <- map_dfr(seq(2, 30, by = 0.5), function(cp) {
+# Predict only over the observed cutpoints: the model says nothing beyond them
+pred_gneg <- map_dfr(seq(min(es_gneg_cut$ttp_cutpoint_hours), max(es_gneg_cut$ttp_cutpoint_hours),
+                         length.out = 100), function(cp) {
   logOR <- draws_gneg_cut$b_Intercept +
            draws_gneg_cut$b_cutpoint_c * (cp - med_cp_gneg)
   tibble(cutpoint  = cp,
@@ -518,7 +521,7 @@ obs_gneg_cp <- es_gneg_cut |> mutate(or = exp(yi), w = 1 / sei)
 
 ggplot(pred_gneg, aes(x = cutpoint, y = median_OR)) +
   annotate("rect", xmin = min(roc_cuts_gneg), xmax = max(roc_cuts_gneg),
-           ymin = -Inf, ymax = Inf, fill = "#E3E9EF", alpha = 0.6) +
+           ymin = 0, ymax = Inf, fill = "#E3E9EF", alpha = 0.6) +
   annotate("text", x = mean(range(roc_cuts_gneg)), y = 13,
            label = "ROC-derived range\n(8–18 h)", size = 3,
            color = "#3F5A75", fontface = "italic") +
@@ -529,9 +532,9 @@ ggplot(pred_gneg, aes(x = cutpoint, y = median_OR)) +
              aes(x = ttp_cutpoint_hours, y = or, size = w),
              alpha = 0.6, color = "#1F3447", inherit.aes = FALSE) +
   scale_size_continuous(range = c(2, 8), guide = "none") +
-  scale_y_continuous(limits = c(0.4, 16), trans = "log10",
-                     breaks = c(0.5, 1, 2, 3, 4, 6, 8, 12, 16)) +
-  scale_x_continuous(breaks = seq(0, 30, 4)) +
+  # Log scale with no limits, so no effect size is dropped
+  scale_y_log10(breaks = c(0.5, 1, 2, 4, 8, 16, 24)) +
+  scale_x_continuous(breaks = seq(0, 36, 4)) +
   labs(x = "TTP cutpoint (hours)",
        y = "OR for mortality (short vs long TTP, log scale)") +
   theme_jama() +
@@ -595,7 +598,9 @@ roc_cuts_gpos  <- es_gpos_cut |>
   filter(ttp_cutpoint_basis == "ROC_derived", ttp_cutpoint_hours < 30) |>
   pull(ttp_cutpoint_hours) |> unique() |> sort()
 
-pred_gpos_cp <- map_dfr(seq(6, 30, by = 0.5), function(cp) {
+# Predict only over the observed cutpoints: the model says nothing beyond them
+pred_gpos_cp <- map_dfr(seq(min(es_gpos_cut$ttp_cutpoint_hours), max(es_gpos_cut$ttp_cutpoint_hours),
+                            length.out = 100), function(cp) {
   logOR <- draws_gpos_cut$b_Intercept +
            draws_gpos_cut$b_cutpoint_c * (cp - med_cp_gpos)
   tibble(cutpoint = cp, model = "Gram-positive",
@@ -609,13 +614,13 @@ pred_gpos_cp <- map_dfr(seq(6, 30, by = 0.5), function(cp) {
 #| label: fig-gpos-cutpoint
 #| fig-cap: "TTP cutpoint meta-regression for Gram-positive bacteremia. The line is the posterior median predicted OR by cutpoint; the ribbon is the 95% CrI. Points are observed 2×2-derived effect sizes (size ∝ precision). The shaded band marks the range of ROC-derived cutpoints."
 
+# Every effect size in the model is plotted
 obs_gpos_cp <- es_gpos_cut |>
-  filter(ttp_cutpoint_hours <= 30) |>
   mutate(or = exp(yi), w = 1 / sei)
 
 ggplot(pred_gpos_cp, aes(x = cutpoint, y = median_OR)) +
   annotate("rect", xmin = min(roc_cuts_gpos), xmax = max(roc_cuts_gpos),
-           ymin = -Inf, ymax = Inf, fill = "#E3E9EF", alpha = 0.65) +
+           ymin = 0, ymax = Inf, fill = "#E3E9EF", alpha = 0.65) +
   annotate("text", x = mean(range(roc_cuts_gpos)), y = 12,
            label = "ROC-derived range\n(9–13 h)", size = 3,
            color = "#6B7680", fontface = "italic") +
@@ -626,9 +631,9 @@ ggplot(pred_gpos_cp, aes(x = cutpoint, y = median_OR)) +
              aes(x = ttp_cutpoint_hours, y = or, size = w),
              alpha = 0.65, color = "#7F9DB9", inherit.aes = FALSE) +
   scale_size_continuous(range = c(2, 8), guide = "none") +
-  scale_y_continuous(limits = c(0.3, 14), trans = "log10",
-                     breaks = c(0.5, 1, 2, 3, 4, 6, 8, 12)) +
-  scale_x_continuous(breaks = seq(0, 30, 4), limits = c(6, 30)) +
+  # Log scale and no axis limits, so no effect size is dropped
+  scale_y_log10(breaks = c(0.25, 0.5, 1, 2, 4, 8, 12)) +
+  scale_x_continuous(breaks = seq(0, 36, 4)) +
   labs(x = "TTP cutpoint (hours)",
        y = "OR for mortality (short vs long TTP, log scale)") +
   theme_jama() +
@@ -778,10 +783,11 @@ make_or_panel <- function(curve_data, col, title_label) {
     geom_hline(yintercept = 1, linetype = "dashed",
                color = "gray40", linewidth = 0.6) +
     scale_x_continuous(breaks = c(4, 8, 12, 16, 20, 24, 30, 36),
-                       limits = c(1.5, 37),
                        name   = "Time to positivity (hours)") +
-    scale_y_continuous(limits = c(0, 8.5), breaks = 0:8,
+    scale_y_continuous(breaks = 0:8,
                        name   = "OR for mortality vs TTP = 24 h") +
+    # coord_cartesian zooms without dropping rows, so the curve runs to the panel edge
+    coord_cartesian(xlim = c(1.5, 37), ylim = c(0, 8.5)) +
     labs(title = title_label) +
     theme_jama(base_size = 10) +
     theme(panel.grid.minor = element_blank(),
@@ -807,11 +813,11 @@ make_prob_panel <- function(abs_data, obs_pts, col, anchor,
              size = 2.6, color = "gray25", hjust = 1, vjust = 1,
              lineheight = 1.35) +
     scale_x_continuous(breaks = c(4, 8, 12, 16, 20, 24, 30, 36),
-                       limits = c(1.5, 37),
                        name   = "Time to positivity (hours)") +
-    scale_y_continuous(limits = c(0, 65), breaks = seq(0, 60, 10),
+    scale_y_continuous(breaks = seq(0, 60, 10),
                        labels = function(x) paste0(x, "%"),
                        name   = "Predicted mortality probability") +
+    coord_cartesian(xlim = c(1.5, 37), ylim = c(0, 65)) +
     labs(title = title_label) +
     theme_jama(base_size = 10) +
     theme(panel.grid.minor = element_blank(),
@@ -868,10 +874,10 @@ bind_rows(curve_gneg, curve_gpos) |>
   scale_fill_manual( values = c("Gram-negative" = "#1F3447",
                                 "Gram-positive" = "#7F9DB9")) +
   scale_x_continuous(breaks = c(2, 4, 6, 8, 10, 12, 15, 18, 24, 30, 36),
-                     limits = c(1.5, 37),
                      name   = "Time to positivity (hours)") +
-  scale_y_continuous(limits = c(0, 8.5), breaks = 0:8,
+  scale_y_continuous(breaks = 0:8,
                      name   = "Odds ratio for mortality vs TTP = 24 h") +
+  coord_cartesian(xlim = c(1.5, 37), ylim = c(0, 8.5)) +
   labs(color = NULL, fill = NULL) +
   theme_jama(base_size = 11) +
   theme(panel.grid.minor = element_blank(),
@@ -1033,7 +1039,7 @@ Egger's test has known limitations when between-study heterogeneity is high (as 
 
 # Sensitivity analyses
 
-## Including the inclusive-pool studies (n=140)
+## Including the inclusive-pool studies
 
 ```{r}
 #| label: fig-sens-inc
@@ -1160,7 +1166,7 @@ if (!is.null(fits$fit_es_source)) {
 
 ```{r}
 #| label: fig-trace-sens
-#| fig-cap: "Trace plots for key parameters of the sensitivity (n=140) model."
+#| fig-cap: "Trace plots for key parameters of the sensitivity-pool model."
 #| fig-height: 6
 bayesplot::mcmc_trace(
   fits_inc$fit_base,
@@ -1175,7 +1181,7 @@ bayesplot::mcmc_trace(
 
 ```{r}
 #| label: fig-rank-sens
-#| fig-cap: "Rank histograms for key parameters of the sensitivity (n=140) model."
+#| fig-cap: "Rank histograms for key parameters of the sensitivity-pool model."
 #| fig-height: 4
 bayesplot::mcmc_rank_overlay(
   fits_inc$fit_base,
@@ -1186,7 +1192,7 @@ bayesplot::mcmc_rank_overlay(
 
 ```{r}
 #| label: fig-rhat-sens
-#| fig-cap: "R̂ dot plot for all parameters of the sensitivity (n=140) model. All values should fall below 1.01 (dashed line)."
+#| fig-cap: "R̂ dot plot for all parameters of the sensitivity-pool model. All values should fall below 1.01 (dashed line)."
 #| fig-height: 5
 rhat_vals_sens <- posterior::summarise_draws(fits_inc$fit_base, rhat = posterior::rhat) |>
   filter(!grepl("^lp__|^lprior", variable)) |>
