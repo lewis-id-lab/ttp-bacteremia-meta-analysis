@@ -1,0 +1,448 @@
+START Mon Dec 14 18:40:58 CET 2026
+data-stamp 088dd557d6ad
+== PRISMA
+Warning message:
+In PRISMA2020::PRISMA_flowdiagram(PRISMA2020::PRISMA_data(prisma_rows()),  :
+  3.5
+== quarto render Mon Dec 14 18:41:00 CET 2026
+[1m[34m[1/6] notebooks/mortality-analysis.qmd[39m[22m
+[31m
+
+processing file: mortality-analysis.qmd
+[39m1/81                          
+2/81 [setup]                  
+3/81                          
+4/81 [summaries]              
+5/81                          
+6/81 [exec-summary]           
+7/81                          
+8/81 [exec-or]                
+9/81                          
+10/81 [exec-or-sens]           
+11/81                          
+12/81 [tbl-overall]            
+13/81                          
+14/81 [fig-forest]             
+15/81                          
+16/81 [fig-posterior]          
+17/81                          
+18/81 [tbl-diag]               
+19/81                          
+20/81 [fig-trace]              
+21/81                          
+22/81 [fig-rank]               
+23/81                          
+24/81 [fig-rhat]               
+25/81                          
+26/81 [fig-subgroup]           
+27/81                          
+28/81 [tbl-subgroup]           
+29/81                          
+30/81 [fig-pathogen-posteriors]
+31/81                          
+32/81 [fig-cutpoint]           
+33/81                          
+34/81 [gneg-cutpoint-setup]    
+35/81                          
+36/81 [fig-gneg-cutpoint]      
+37/81                          
+38/81 [tbl-gneg-cutpoint]      
+39/81                          
+40/81 [gpos-cutpoint-setup]    
+41/81                          
+42/81 [fig-gpos-cutpoint]      
+43/81                          
+44/81 [tbl-gpos-cutpoint]      
+45/81                          
+46/81 [continuous-dr-setup]    
+47/81                          
+48/81 [fig-dr-overlay]         
+49/81                          
+50/81 [fig-dr-fourpanel]       
+51/81                          
+52/81 [tbl-dr-summary]         
+53/81                          
+54/81 [pub-bias-setup]         
+55/81                          
+56/81 [fig-funnel]             
+57/81                          
+58/81 [tbl-egger]              
+59/81                          
+60/81 [fig-sens-inc]           
+61/81                          
+62/81 [tbl-es-source-counts]   
+63/81                          
+64/81 [tbl-es-source-pooled]   
+65/81                          
+66/81 [fig-es-source-density]  
+67/81                          
+68/81 [tbl-es-source-contrasts]
+69/81                          
+70/81 [fig-trace-sens]         
+71/81                          
+72/81 [fig-rank-sens]          
+73/81                          
+74/81 [fig-rhat-sens]          
+75/81                          
+76/81 [tbl-mods]               
+77/81                          
+78/81 [rob-summary]            
+79/81                          
+80/81 [session-info]           
+81/81                          
+[31moutput file: mortality-analysis.knit.md
+
+[39m[1m[34m[2/6] notebooks/subgroups.qmd[39m[22m
+[31m
+
+processing file: subgroups.qmd
+[39m1/21                               
+2/21 [setup]                       
+3/21                               
+4/21 [summaries]                   
+5/21                               
+6/21 [tbl-pathogen-counts]         
+7/21                               
+8/21 [tbl-pathogen-pooled]         
+9/21                               
+10/21 [fig-pathogen-density]        
+11/21                               
+12/21 [fig-pathogen-forest]         
+13/21                               
+14/21 [tbl-infection-source-counts] 
+15/21                               
+16/21 [tbl-infection-source-pooled] 
+17/21                               
+18/21 [fig-infection-source-density]
+19/21                               
+20/21 [tbl-infection-source-metareg]
+21/21                               
+[31moutput file: subgroups.knit.md
+
+[39m[1m[34m[3/6] notebooks/clinical_failure.qmd[39m[22m
+[31m
+
+processing file: clinical_failure.qmd
+[39m1/15               
+2/15 [setup]       
+3/15               
+4/15 [tbl-counts]  
+5/15               
+6/15 [fig-pb]      
+7/15               
+8/15 [fig-pb-bydef]
+9/15               
+10/15 [clr]         
+11/15               
+12/15 [rel]         
+13/15               
+14/15 [tbl-defs]    
+15/15               
+[31moutput file: clinical_failure.knit.md
+
+[39m[1m[34m[4/6] notebooks/rob.qmd[39m[22m
+[31m
+
+processing file: rob.qmd
+[39m1/13                  
+2/13 [setup]          
+3/13                  
+4/13 [rob-long]       
+5/13                  
+6/13 [fig-rob-traffic]
+7/13                  
+8/13 [fig-rob-bars]   
+9/13                  
+10/13 [tbl-rob]        
+11/13                  
+12/13 [rob-weighted]   
+13/13                  
+[31moutput file: rob.knit.md
+
+[39m[1m[34m[5/6] notebooks/methods.qmd[39m[22m
+[1m[34m[6/6] index.qmd[39m[22m
+[31m
+
+processing file: index.qmd
+[39m1/3        
+[31mLoading required namespace: rstan
+[39m2/3 [setup]
+3/3        
+[31moutput file: index.knit.md
+
+[39m[31mThere were 50 or more warnings (use warnings() to see the first 50)
+[39m[31m
+
+processing file: index.qmd
+[39m1/3        
+[31mLoading required namespace: rstan
+[39m2/3 [setup]
+3/3        
+[31moutput file: index.knit.md
+
+[39m[31mThere were 50 or more warnings (use warnings() to see the first 50)
+[39m[31m
+
+processing file: index.qmd
+[39m1/3        
+[31mLoading required namespace: rstan
+[39m2/3 [setup]
+3/3        
+[31moutput file: index.knit.md
+
+[39m[31mThere were 50 or more warnings (use warnings() to see the first 50)
+[39m[1m[34m
+Rendering PDF[39m[22m
+[1m[34mrunning lualatex - 1[39m[22m
+  This is LuaHBTeX, Version 1.22.0 (TeX Live 2025) 
+   restricted system commands enabled.
+  
+[1m[34mrunning lualatex - 2[39m[22m
+  This is LuaHBTeX, Version 1.22.0 (TeX Live 2025) 
+   restricted system commands enabled.
+  
+
+
+[1m[34mCreating MECA Bundle[39m[22m
+[1m[34mRunning script 'R/post_render_html_figures.R'[39m[22m
+post-render: copied 4 of 4 missing HTML figure(s) from freeze
+
+Output created: _manuscript/index.html
+
+== appendix Mon Dec 14 18:44:52 CET 2026
+[31m
+
+processing file: appendix.qmd
+[39m1/59                       
+2/59 [setup]               
+3/59                       
+[31marm_id: 34 blank outcome rows, 0 still blank after repair
+[39m[31mPool: 135 studies (inclusive_pool=TRUE, drop_contaminated=TRUE)
+[39m4/59 [tbl-studies]         
+5/59                       
+6/59 [tbl-studies-summary] 
+7/59                       
+8/59 [tbl-es-mortality]    
+9/59                       
+10/59 [tbl-model-list]      
+11/59                       
+12/59 [tbl-pooled-fit]      
+13/59                       
+14/59 [fig-forest]          
+15/59                       
+16/59 [fig-posterior-pooled]
+17/59                       
+18/59 [tbl-conv-all]        
+19/59                       
+20/59 [tbl-diag]            
+21/59                       
+22/59 [fig-trace]           
+23/59                       
+24/59 [fig-rank]            
+25/59                       
+26/59 [fig-rhat]            
+27/59                       
+28/59 [fig-ppc]             
+29/59                       
+30/59 [tbl-loo]             
+31/59                       
+32/59 [fig-trace-sens]      
+33/59                       
+34/59 [fig-rank-sens]       
+35/59                       
+36/59 [fig-rhat-sens]       
+37/59                       
+38/59 [tbl-sens-pool]       
+39/59                       
+40/59 [fig-sens-pool]       
+41/59                       
+42/59 [tbl-es-source]       
+43/59                       
+44/59 [tbl-es-contrast]     
+45/59                       
+46/59 [tbl-cutpoint]        
+47/59                       
+48/59 [tbl-mods]            
+49/59                       
+50/59 [tbl-pubbias]         
+51/59                       
+52/59 [tbl-prior-sens]      
+53/59                       
+54/59 [tbl-subset-sens]     
+55/59                       
+56/59 [session]             
+57/59                       
+58/59 [tbl-packages]        
+59/59                       
+[31moutput file: appendix.knit.md
+
+[39m[31mThere were 50 or more warnings (use warnings() to see the first 50)
+[39m[1mpandoc [22m
+  to: html
+  output-file: appendix.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  toc-depth: 2
+  number-sections: false
+  variables: {}
+  
+[1mmetadata[22m
+  document-css: false
+  link-citations: false
+  date-format: long
+  lang: en
+  engines:
+    - path: /Applications/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  title: Supplementary appendix
+  subtitle: 'Blood culture time to positivity and mortality in bacteremia: a systematic review and Bayesian meta-analysis'
+  date: today
+  bibliography:
+    - references.bib
+    - packages.bib
+  csl: asm.csl
+  toc-title: Contents
+  
+[31m
+
+processing file: appendix.qmd
+[39m1/59                       
+2/59 [setup]               
+3/59                       
+[31marm_id: 34 blank outcome rows, 0 still blank after repair
+[39m[31mPool: 135 studies (inclusive_pool=TRUE, drop_contaminated=TRUE)
+[39m4/59 [tbl-studies]         
+5/59                       
+6/59 [tbl-studies-summary] 
+7/59                       
+8/59 [tbl-es-mortality]    
+9/59                       
+10/59 [tbl-model-list]      
+11/59                       
+12/59 [tbl-pooled-fit]      
+13/59                       
+14/59 [fig-forest]          
+15/59                       
+16/59 [fig-posterior-pooled]
+17/59                       
+18/59 [tbl-conv-all]        
+19/59                       
+20/59 [tbl-diag]            
+21/59                       
+22/59 [fig-trace]           
+23/59                       
+24/59 [fig-rank]            
+25/59                       
+26/59 [fig-rhat]            
+27/59                       
+28/59 [fig-ppc]             
+29/59                       
+30/59 [tbl-loo]             
+31/59                       
+32/59 [fig-trace-sens]      
+33/59                       
+34/59 [fig-rank-sens]       
+35/59                       
+36/59 [fig-rhat-sens]       
+37/59                       
+38/59 [tbl-sens-pool]       
+39/59                       
+40/59 [fig-sens-pool]       
+41/59                       
+42/59 [tbl-es-source]       
+43/59                       
+44/59 [tbl-es-contrast]     
+45/59                       
+46/59 [tbl-cutpoint]        
+47/59                       
+48/59 [tbl-mods]            
+49/59                       
+50/59 [tbl-pubbias]         
+51/59                       
+52/59 [tbl-prior-sens]      
+53/59                       
+54/59 [tbl-subset-sens]     
+55/59                       
+56/59 [session]             
+57/59                       
+58/59 [tbl-packages]        
+59/59                       
+[31moutput file: appendix.knit.md
+
+[39m[31mThere were 50 or more warnings (use warnings() to see the first 50)
+[39m[1mpandoc [22m
+  to: docx
+  output-file: appendix.docx
+  default-image-extension: png
+  toc: true
+  toc-depth: 2
+  number-sections: false
+  reference-doc: appendix-reference.docx
+  variables: {}
+  
+[1mmetadata[22m
+  engines:
+    - path: /Applications/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  title: Supplementary appendix
+  subtitle: 'Blood culture time to positivity and mortality in bacteremia: a systematic review and Bayesian meta-analysis'
+  date: today
+  bibliography:
+    - references.bib
+    - packages.bib
+  csl: asm.csl
+  link-citations: false
+  toc-title: Contents
+  
+Output created: appendix.html
+
+Filled the table of contents with 36 headings
+Wrote downloads/appendix.docx
+Page numbers in the contents fill in when the file is opened in Word (answer Yes to the prompt to update fields, then save).
+Wrote appendix-preview.html to project root and _manuscript/
+== submission Mon Dec 14 18:46:18 CET 2026
+[1m[34m[1/6] notebooks/mortality-analysis.qmd[39m[22m
+[1m[34m[2/6] notebooks/subgroups.qmd[39m[22m
+[1m[34m[3/6] notebooks/clinical_failure.qmd[39m[22m
+[1m[34m[4/6] notebooks/rob.qmd[39m[22m
+[1m[34m[5/6] notebooks/methods.qmd[39m[22m
+[1m[34m[6/6] index.qmd[39m[22m
+
+[joi-docx] Review: 4624 words, 22 references, 5 tables, 5 figures. 1 items need attention; see index-joi-report.md
+
+[1m[34mCreating MECA Bundle[39m[22m
+[1m[34mRunning script 'R/post_render_html_figures.R'[39m[22m
+
+Output created: _manuscript/index.docx
+
+
+Submission files in joi-submission/:
+Compliance_report.md
+Figure_1.png
+Figure_2.png
+Figure_3.png
+Figure_4.png
+Figure_5.png
+Figure_6.png
+Highlights.docx
+Manuscript.docx
+Manuscript_test_preview.pdf
+Supplementary_material.docx
+build_appendix.log
+check_fit.R
+check_pools.R
+refit_1214b.log
+run_rebuild.log
+run_rebuild.sh
+run_refit.log
+run_refit.sh
+submit_joi.log
+
+## Needs your attention (1)
+
+- 1 unresolved author notes/placeholders remain in the text:
+    - [Insert repository and DOI, for example an OSF project, once deposited.]
+
+ALL DONE Mon Dec 14 18:46:21 CET 2026
