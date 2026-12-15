@@ -77,6 +77,12 @@ study_label <- function(id, author, year) {
 }
 ```
 
+# Overview
+
+This appendix accompanies the main manuscript and gives the search strategy (section 1), details of the included studies (section 2), model specification (section 3), model fit, diagnostics, and convergence (section 4), sensitivity analyses (section 5), reproducibility and the software and R packages used (sections 6 and 7), and the PRISMA 2020 checklist (section 8). All numbers are generated from the extraction workbook (`data/TTP_MetaAnalysis_Extraction_Complete_v4.xlsx`) and the cached `brms` fits in the project repository.
+
+The **primary pool** comprises `{r} attr(es_all, "n_studies")` studies meeting the strict eligibility criterion (a quantitative association between TTP and a clinical outcome); `{r} n_distinct(es_mort$study_id)` of these reported mortality, contributing `{r} nrow(es_mort)` effect sizes. The **sensitivity pool** adds studies that met only the inclusive criterion (TTP and a clinical outcome both reported in the same cohort, not necessarily cross-tabulated); it comprises `{r} attr(prepare_effect_sizes(xlsx, include_inclusive_pool = TRUE, drop_contaminated_ttp = TRUE), "n_studies")` studies in total, `{r} n_distinct(es_inc$study_id)` of which contribute `{r} nrow(es_inc)` mortality effect sizes.
+
 # 1. Search strategy
 
 ## 1.1 Search parameters
@@ -85,13 +91,13 @@ study_label <- function(id, author, year) {
 |:-----------------------|:---------------------------------------------------------------|
 | Sources searched | MEDLINE (PubMed), Embase (Elsevier), Scopus (Elsevier), Web of Science Core Collection (Clarivate) and Cochrane CENTRAL (Wiley Cochrane Library) |
 | Search date | All sources were searched on May 22, 2026, from database inception |
-| Date and language limits | None at the search level |
-| Filters | No methodological or publication-type filter was applied to the Embase, Scopus, Web of Science or CENTRAL strategies. See section 1.3 for the PubMed strategy. |
+| Date and language limits | None at the search level. Reports not published in English were excluded when full texts were retrieved |
+| Filters | No methodological or publication-type filter was applied in any source. The PubMed strategy excluded animal-only records (`NOT (animals[MeSH Terms] NOT humans[MeSH Terms])`; section 1.3). |
 | Concept blocks | The Embase, Scopus and Web of Science strategies combined a time-to-positivity block with one or more clinical-outcome blocks (shock, mortality, sepsis, prognosis, outcome assessment). The protocol specified no outcome block, so adding one was a deviation that may have reduced sensitivity. The wording of each block differs between sources, as shown below. |
 | Records | 6,014 records identified across the five sources; 1,409 duplicates removed automatically in Covidence (none manually); 4,605 records entered screening. A further 1,351 of those were subsequently identified as duplicate records that Covidence had not detected, leaving 3,254 unique records (table 2) |
-| De-duplication | Covidence (automatic), supplemented after export by exact matching on normalised title |
+| De-duplication | Covidence (automatic), supplemented after export by exact matching on normalized title |
 | Selection route | Covidence was used for de-duplication only; no title and abstract screening was recorded in it. Screening was performed by the staged automated procedure described in section 1.8, which identified 355 reports sought for full-text review. Every one of those 355 reports is present in the database export, so no record reached full text from a source other than the five databases. |
-| Baseline studies | The 57 studies carried forward were identified in a preliminary identification of eligible studies, undertaken to establish the feasibility of this meta-analysis, and were not re-screened here. Two of them (Alvarez 2012 and Peri 2026) were identified by hand-searching at that time. |
+| Baseline studies | The 57 studies carried forward came from a preliminary screen done before registration to establish the feasibility of this meta-analysis. It combined the studies included in the previous meta-analysis (Hsieh 2022) with studies found by a semantic search in Elicit (elicit.com). Two further studies (Alvarez 2012 and Peri 2026) were identified by hand-searching at that time. The 57 were not re-screened in the update. |
 
 : Search parameters. {#tbl-search-params}
 
@@ -110,36 +116,15 @@ study_label <- function(id, author, year) {
 
 : Records retrieved per source, from the Covidence import records. {#tbl-search-counts}
 
-The strategies below are reproduced as they were run.
+The strategies below are reproduced as they were run. In Embase, Web of Science and CENTRAL each block was entered as a separate search row and the rows were combined with AND; the brackets show that grouping.
 
 ## 1.3 PubMed (MEDLINE)
 
-\[**Unresolved — confirm against the PubMed search history before submission.**\] Two different
-PubMed strategies are recorded in the project and they are not interchangeable. The strategy
-reproduced below as (a) is the one previously reported as executed. The strategy reproduced as
-(b) was designed on May 12, 2026 after a documented relative-recall exercise, and the record
-favours (b) as the strategy actually run on May 22: (b) was counted at 1,245 hits on May 12,
-Covidence imported 1,250 PubMed records on May 22, and re-running (b) today with those date
-limits returns 1,266 and 1,272 respectively — a constant offset consistent with retrospective
-MEDLINE indexing, with an increment between the two dates of +6 against the +5 recorded. Strategy
-(a) returns 55 records at the search date. Resolve which was run, retain that one here, and
-delete the other.
+The strategy combined a population block with a time-to-positivity block and no outcome block, as
+specified in the protocol. It was finalized on May 12, 2026 after a relative-recall exercise
+(1,245 records on that date) and run on May 22, 2026, when 1,250 records were imported into
+Covidence.
 
-**(a) Three-block strategy, as previously reported**
-
-```
-(((("time to positivity") OR ("time to culture positivity")) OR ("time to blood culture positivity"))
- AND
- (("Shock, Septic"[Mesh]) OR ("Mortality"[Mesh]) OR ("Sepsis"[Mesh]))
- AND
- (("Prognosis"[Mesh]) OR ("Outcome Assessment, Health Care"[Mesh]))
-)
-```
-
-The second and third blocks carry no free-text equivalents, so any record not yet MeSH-indexed
-under those headings is unreachable; this disproportionately removes recently published papers.
-
-**(b) Two-block strategy (population AND exposure, no outcome block), consistent with the protocol**
 
 ```
 (
@@ -175,17 +160,16 @@ AND
 NOT (animals[MeSH Terms] NOT humans[MeSH Terms])
 ```
 
-Strategy (b) applies a human filter, so the "no methodological filter" statement in table 1 would
-need qualifying if (b) is confirmed. Measured against the 125 included studies that are indexed in
-PubMed, strategy (b) retrieves 121 (97%) and strategy (a) retrieves 38 (30%); because four terms in
-(b) were added after inspecting earlier misses, its recall is not an entirely independent estimate.
+Measured against the 125 studies included at that time that are indexed in PubMed, the strategy
+retrieves 121 (97%). Four of its terms were added after inspecting earlier misses, so this is not
+an entirely independent estimate of recall.
 
 ## 1.4 Embase
 
 ```
-'time to positivity' OR 'time to culture positivity' OR 'time to blood culture positivity'
+('time to positivity' OR 'time to culture positivity' OR 'time to blood culture positivity')
  AND
- 'outcome'/exp OR 'outcome assessment'/exp OR 'prognosis'/exp OR 'patient outcomes'/exp
+ ('outcome'/exp OR 'outcome assessment'/exp OR 'prognosis'/exp OR 'patient outcomes'/exp)
 ```
 
 ## 1.5 Scopus
@@ -201,24 +185,24 @@ TITLE-ABS-KEY ( "time to positivity" OR "time to blood culture positivity"
 ## 1.6 Web of Science Core Collection
 
 ```
-"time to positivity" OR "time to blood culture positivity" OR "time to culture positivity"
+("time to positivity" OR "time to blood culture positivity" OR "time to culture positivity")
  AND
- outcome OR outcome assessment OR prognosis OR patient outcome
+ (outcome OR outcome assessment OR prognosis OR patient outcome)
  AND
- mortality OR mortality rate OR mortality risk OR sepsis OR severe sepsis OR septic shock
-   OR persistent bacteremia
+ (mortality OR mortality rate OR mortality risk OR sepsis OR severe sepsis OR septic shock
+   OR persistent bacteremia)
 ```
 
 ## 1.7 Cochrane CENTRAL
 
 ```
-("time to positivity") OR ("time to blood culture positivity") OR ("time to culture positivity")
+(("time to positivity") OR ("time to blood culture positivity") OR ("time to culture positivity"))
  AND
  ((outcome) OR (outcome assessment) OR (patient outcome) OR (prognosis) OR (mortality)
-  OR (sepsis) OR (severe sepsis) OR (septic shock)) OR (persistent bacteremia))
+  OR (sepsis) OR (severe sepsis) OR (septic shock) OR (persistent bacteremia))
 ```
 
-## 1.8 Screening and prioritisation methods
+## 1.8 Screening and prioritization methods
 
 Title and abstract screening was performed by a staged automated procedure. Covidence was used
 for de-duplication only; no screening decisions were recorded in it.
@@ -240,11 +224,11 @@ time to progression, or the total testing process. Records were assigned to five
 | 4 | Time-to-positivity signal only, no blood-culture concept | 118 |
 | 5 | Neither concept | 1,097 |
 
-: Keyword tier assignment of the 4,183 records remaining after matching against the preliminary feasibility screen. Counts are of records as exported; because tiering used whatever title and abstract each record carried, duplicate records of the same report could be tiered differently, and a report was treated as carrying a signal if any of its records did. On that basis the 1,017 tier-1 records correspond to 794 unique reports, and tiers 1 and 2 together to 814. {#tbl-tiers}
+: Keyword tier assignment of the 4,183 records remaining after matching against the preliminary feasibility screen. Counts are of records as exported; because tiering used whatever title and abstract each record carried, duplicate records of the same report could be tiered differently, and a report was treated as carrying a signal if any of its records did. After records sharing a DOI or a normalized title were merged, tiers 1 and 2 together correspond to 780 unique reports (stage 4). {#tbl-tiers}
 
 **Stage 2 — large language model adjudication of tier 3.** Tier-3 records carry blood-culture
 content but no detected time-to-positivity signal, which may still be discussed in the body of the
-paper. For tier-3 records with a retrievable PubMed abstract, a large language model read the
+paper. For tier-3 records with a retrievable PubMed abstract, a large language model (Claude Opus 4.7, Anthropic) read the
 abstract and judged whether time to positivity was discussed. 299 records were assessed; 146 were
 reclassified as carrying a signal and 153 were confirmed off-topic. Each decision is stored with a
 written rationale and is provided in the data deposit.
@@ -253,18 +237,18 @@ written rationale and is provided in the data deposit.
 relevance to the review question, separating studies in which time to positivity is a clinical
 predictor from blood-culture system, bottle and media comparisons in which it is a laboratory
 performance endpoint. This stage classified the 146 records promoted at stage 2, of which 101 were
-judged off-topic and 45 were prioritised for full-text review, of which 44 entered the screening
+judged off-topic and 45 were prioritized for full-text review, of which 44 entered the screening
 pool; the remaining report (growth in anaerobic bottles as a predictor of mortality in
 *Pseudomonas aeruginosa* bloodstream infection) was dropped without a recorded reason and was not
 assessed at that stage (it was read at stage 4). Stage 3 did not individually classify the records already in tier 1 before stage 2. The records left without a decision were rescreened at stage 4.
 
 **Stage 4 — rescreen of deferred records (December 2026).** The tier 1 and tier 2 records were
-rebuilt from the screening workbooks, treating records that shared a DOI or a normalised title as
+rebuilt from the screening workbooks, treating records that shared a DOI or a normalized title as
 one report. This gave 780 unique reports with a time-to-positivity signal and a blood-culture
-concept, of which 154 were in the 355-report full-text pool and 626 had received no eligibility
-decision. (Earlier drafts gave these figures as 814, 144 and 670 and described a subset of 88; the
-rules behind those counts were not recorded and no list was saved, so they are superseded by the
-counts here.) A keyword filter kept the 132 deferred reports whose title or abstract contained an
+concept, of which 626 were not among the 355 reports sent to full text and had received no
+eligibility decision. (The count of 144 tier 1–2 reports in @tbl-selection-route was made when the
+full-text pool was assembled, before records were merged in this way, so the two counts do not sum
+exactly.) A keyword filter kept the 132 deferred reports whose title or abstract contained an
 outcome term (mortalit, death, died, fatal, surviv, prognos, outcome, persisten, clearance, relapse,
 recurren, or treatment, clinical or therapeutic failure) and no pediatric term (neonat, newborn,
 infant, child, pediatric, paediatric, preterm, premature, NICU, adolescen).
@@ -299,6 +283,156 @@ in the data deposit (`screening_deferred/`).
 
 : Reports taken to full text in the December 2026 rescreen of deferred records. {#tbl-rescreen}
 
+**Stage 5 — verification of the included studies (December 2026).** Before submission the
+included studies were checked for duplicate reports, overlapping cohorts and eligibility of the
+exposure, and the reported effect estimates were checked against the source reports (stage 7).
+Eight were removed or reclassified (@tbl-removed). The counts in the remainder of this
+appendix and in the main text are those after this step.
+
+| Report | Action | Reason |
+|:--|:--|:--------|
+| Hsieh 2022, *BMC Infect Dis* 22:142 | Removed | Systematic review and meta-analysis; its pooled estimate had been entered as a primary effect size |
+| Minejima 2019, *Clin Infect Dis* | Removed | Exposure is duration of bacteremia (1–2, 3–6 or ≥7 days of positive cultures), not time to positivity |
+| Zhang 2020, Research Square preprint | Removed | Preprint of Zhang 2021 (same cohort of 509 patients, same adjusted estimate) |
+| Ji 2020 | Removed | Compares hospital admissions with and without bloodstream infection; time to positivity is not reported. The extracted odds ratio (8.14) was for bloodstream infection |
+| Cheng 2022, *BMC Pediatr* 22:568 | Removed | Pediatric cohort (1 month to 18 years); one of its two extracted estimates was for septic shock |
+| Santos-Patarroyo 2025 (cohort report) | Removed | *S. aureus* infective endocarditis cohort relating TTP to vegetation size; no review outcome analyzed against TTP |
+| Edwards 2025, *Eur J Clin Microbiol Infect Dis* 44:1197 | Companion report | Same Queensland 2000–2019 cohort as Laupland 2024; contributes no effect size |
+| Laupland 2022, *Diagn Microbiol Infect Dis* 104:115772 | Gram-positive models only | *S. aureus* subset of the Laupland 2024 cohort; the whole-cohort estimate is used in the overall model |
+
+: Included studies removed or reclassified at verification. {#tbl-removed}
+
+**Stage 6 — human verification of rejected records (December 2026).** Two authors (R.E.L., F.P.)
+independently assessed random samples of the records that the automated procedure had rejected.
+Each worked from a worksheet that showed the bibliographic record (and the PDF for full texts) but
+not the model's decision or reason, and neither saw the other's decisions. Samples were drawn with
+a fixed random seed.
+
+*Full-text exclusions.* A stratified random sample of 60 was drawn from the 254 reports excluded
+at full text (the five duplicate-file exclusions were left out): 25 of 104 excluded for ineligible
+design, 15 of 65 for no TTP, 13 of 54 for no quantitative association and 7 of 29 for no clinical
+outcome. One row was void because the worksheet showed the wrong title; that report was read
+separately (below). Of the other 59, R.E.L. could not assess 7 and F.P. could not assess 4; four reports were assessed by neither. Neither
+author judged any report to meet the strict criterion. R.E.L. judged 9 and F.P. 3 to meet the
+inclusive criterion only; all 9 had been excluded for lacking a quantitative association and were
+already in the sensitivity pool after the inclusive re-screen. The two authors made the same
+decision for 46 of the 52 reports that both assessed (88.5%; Cohen's kappa 0.45); all six
+disagreements were reports that one author placed in the inclusive pool and the other excluded.
+
+The void row was Ben-Ami 2008, excluded in May 2026 as reporting no clinical outcome. Its full text
+states that in-hospital mortality (35 of 64) was similar in patients with TTP below and above 30 h
+and that TTP did not correlate with the duration of candidemia, without counts by TTP group or an
+estimate. It therefore meets the inclusive criterion and was added to the sensitivity pool with no
+effect size. Because the "no clinical outcome" exclusions had not been re-screened for the
+inclusive pool, both authors then independently checked all 22 remaining reports in that category.
+Both excluded all 22.
+
+*Records rejected on title and abstract.* A simple random sample of 250 was drawn from the 2,255
+unique records in tiers 3 to 5 that had not reached full-text review. An abstract was present in
+the export for 998 of the 2,255 records (102 of the 250 sampled); the others were judged, by the
+keyword rules and by the authors, on the title alone. R.E.L. marked 241 exclude, 6 unsure and 3
+full text; F.P. marked 237, 10 and 3. Decisions were identical for 242 of 250 (96.8%; kappa 0.62).
+Fifteen records were taken forward by at least one author. Two had already been read and excluded
+at stage 4. Of the other 13, eleven were ineligible on reading the PubMed abstract or the full text
+(no TTP exposure, laboratory or simulated-culture study, diagnostic use of differential time to
+positivity, or an outcome that is not a review outcome), and two had no abstract and were not
+retrieved (a 1988 report on *Mycobacterium avium-intracellulare* bacteremia and a 2012 meeting
+abstract). No eligible study was identified.
+
+**Stage 7 — check of reported effect estimates (December 2026).** Every effect size that had been
+entered from a reported odds ratio, hazard ratio or risk ratio, and not from a 2×2 table, was
+checked against the source report for the contrast, the scale and the outcome it described (26
+studies). The PDFs were read by a large language model (Claude Fable 5.2, Anthropic), which
+recorded what each paper reports and a proposed action; one author (R.E.L.) reviewed and confirmed
+the list. The source report was not found for one study (Tsai 2025), whose estimate was
+reclassified from its extraction note. Seven studies were unchanged. The changes are listed in
+@tbl-estcheck.
+
+| Study | Problem found | Action |
+|:--|:--------|:------|
+| Ji 2020 | Odds ratio is for bloodstream infection versus none; TTP not reported | Study removed |
+| Cheng 2022 | Pediatric cohort; one estimate was for septic shock | Study removed |
+| Santos-Patarroyo 2025 | Endocarditis cohort; the extracted coefficient relates vegetation length to TTP | Study removed |
+| Zouggari 2022 | Hazard ratio 0.24 was for TTP ≥30 h versus <30 h | Inverted to 4.17 (1.19 to 14.3) |
+| Rolo 2022 | Extracted value (2.67) was the odds ratio for severe neutropenia | Replaced by the 2×2 table for TTP ≤16 h (80/195 versus 26/133, from reported percentages); adjusted OR 2.27 (1.21 to 4.25) |
+| Willmann 2013 | A per-hour hazard ratio was pooled in addition to the 2×2 table for TTP ≤18 h | Per-hour row not pooled |
+| Hamilton 2021, Recio 2020, Chavez 2022, Taur 2010, Tsai 2025, Paquette 2021 | Estimate is per hour of TTP | Not pooled |
+| Balaji 2024 | Estimate is per 1-day decrease in TTP | Not pooled |
+| Barr 2022 | Estimate is for an ordinal score combining microscopy, culture TTP and PCR cycle threshold in *M. tuberculosis* bloodstream infection | Effect size removed |
+| Peri 2026 | TTP modeled as the outcome; persistence defined by a molecular assay | Effect size removed |
+| Thorburn 2025 | Exposure is days of positive cultures | Effect size removed |
+| Hou 2023 | Unadjusted and adjusted estimates of one contrast both pooled | Adjusted row not pooled |
+| Wong 2016 (two reports; sensitivity pool) | Estimates are for the antibiotic comparison | Effect sizes removed |
+
+: Changes made after checking reported effect estimates against the source reports. {#tbl-estcheck}
+
+The effect sizes derived from 2×2 tables were then checked in the same way: the 47 mortality
+effect sizes in the primary pool and the 2×2 rows used for persistent bacteremia, microbiological
+clearance, the Gram-positive stratum and the sensitivity pool. Source PDFs were read for all but
+two studies, for which the counts were confirmed from the PubMed abstract (Liao 2009, Savithri
+2011), and three sensitivity-pool studies that were reclassified from their extraction notes (Xu
+2026, Zhang 2017, Zhang 2024). Of the 47 mortality effect sizes, 29 were unchanged, 7 had their
+counts corrected and 11 were removed (@tbl-2x2check).
+
+| Study | Problem found | Action |
+|:--|:--------|:------|
+| Ok 2013 (mortality) | Groups are persistent and non-persistent bacteremia | Not pooled |
+| Kahn 2021 (two estimates) | Groups are endocarditis and no endocarditis | Not pooled |
+| Rojas 2013 | Groups are persistent and transient bacteremia | Not pooled |
+| Turkeltaub 2024 | Groups are *S. aureus* and *E. coli*; the exposure is an estimated bacterial load | Not pooled |
+| Irigoyen-von-Sierakowski 2024 (mortality and clearance) | Groups are catheter-related and other bacteremia, defined by differential TTP | Not pooled |
+| Fenoll 2022 | Outcome is sepsis | Not pooled |
+| Chen 2018 (one of three estimates) | Composite outcome (complicated bacteremia) | Not pooled |
+| Jayabalakrishnan 2022 (one of two estimates) | Outcome is septic shock | Not pooled |
+| Pérez-Rodríguez 2024 | Composite of 30-day mortality or 90-day recurrence | Not pooled |
+| Keighley 2023 | Compares TTP of 1 day with 5 days only; the model estimate is per day | Not pooled |
+| Zhang 2021 | Denominators wrong (25/105 versus 48/404) | 25/63 versus 48/252 |
+| Bläckberg 2022 | Denominators wrong (17/95 versus 11/191) | 17/93 versus 11/193 |
+| Bläckberg 2023 | Denominators wrong (16/95 versus 14/192) | 16/71 versus 14/216 |
+| Álvarez 2012 | Counts wrong (19/81 versus 20/160) | 23/98 versus 16/128 |
+| Peralta 2007 | Denominators were those of the lowest TTP quartile (19/114 versus 10/345) | 19/144 versus 10/315 (TTP <10.25 h) |
+| Deguchi 2024 | Denominators wrong (27/145 versus 13/40) | 27/172 versus 13/49 (TTP <24 h) |
+| Chen 2023 | Compared TTP <9 h with >15 h only (3/8 versus 1/31) | 7/24 versus 5/77 (TTP <11 h), from the group sizes and mortality rates in its figure 2 |
+| Kim 2010 | Counts correct (TTP ≤12 h); row carried the label and odds ratio of the >48 h category | Label corrected; reported odds ratio removed |
+| Ok 2013 (persistent bacteremia) | Table entered by outcome group (9/31 versus 22/36); the reported odds ratio was for metastatic infection | 9/12 versus 22/55 (TTP <11.8 h) |
+| Laupland 2022 (Gram-positive models) | Groups are single and multiple positive culture sets | Replaced by the *S. aureus* rows of Laupland 2024 (834/3614 versus 1789/12,015) |
+| Melling 2019 (clearance, two estimates) | Proportion of cultures positive by 48 h; no outcome by TTP group | Not pooled |
+| Steuber 2021, Xu 2026, Zhang 2017, Zhang 2024 (sensitivity pool) | Groups are a detection method, organism or resistance phenotype used as a surrogate for TTP | Not pooled |
+
+: Changes made after checking 2×2-derived effect sizes against the source reports. {#tbl-2x2check}
+
+**Stage 8 — studies without a pooled effect size (December 2026).** After stage 7, 53 of the 93
+studies then in the primary pool contributed no effect size to any pooled model. Each was
+classified from its extraction record, and with the source PDF in hand for 33 of them; the classification
+was proposed by the language model and confirmed by one author (R.E.L.).
+
+- *Effect size added (4).* Martínez 2006 (11/40 versus 9/145, TTP ≤7 h), Hsu 2014 (22/54 versus
+  13/33, first TTP <12 h, in a cohort of persistent *S. aureus* bacteremia), Michelson 2021 (three
+  species-specific tables: 6/18 versus 3/36, 20/53 versus 16/82 and 11/26 versus 10/29) and
+  Martín-Gutiérrez 2017 (hazard ratio 2.10 for TTP <12 h versus 12–27 h; confidence interval 1.01
+  to 4.36 computed from the reported standard error).
+- *Kept in the primary pool without a pooled effect size (10).* Estimates per hour or per day of
+  TTP: Hamilton 2021, Paquette 2021, Tsai 2025, Chavez 2022, Recio 2020, Taur 2010, Balaji 2024,
+  Keighley 2023 and Nadeem 2021. Non-linear model only: Ljungquist 2025.
+- *Moved to the sensitivity pool (15).* An association between TTP and a review outcome is
+  reported without an extractable effect estimate (medians, p-values, survival curves or ROC
+  analysis only): Maillart 2012, Krus 2021, Ishikawa 2025, Oldberg 2021, Aldemir 2026, He 2024,
+  Sunnerhagen 2026, Rojas 2013, Peralta 2006, Fenoll 2022, Lambregts 2017, Comba 2024, Gavronski
+  2020, Çubuk 2026 and Ning 2016.
+- *Removed (24).* Outcome is infective endocarditis only, or mortality is not analyzed by TTP:
+  Deas 2025, Simos 2022, Berge 2023, Strömdahl 2025, Tonizzo 2026, Kahn 2021 and Pérez-Rodríguez
+  2024. Other outcome or exposure that is not a review outcome or not TTP: Lin 2018, Kassis 2009,
+  Osaki 2020, Jerwood 2012, Lambregts 2019, Melling 2019, Peri 2026, Thorburn 2025,
+  Irigoyen-von-Sierakowski 2024, Choi 2012, Turkeltaub 2024, Huang 2013 and Yang 2024.
+  *Mycobacterium tuberculosis* bloodstream infection: Barr 2022 and Sossen 2026. Pediatric cohort:
+  Thornley 2024. Duplicate report: Martín-Gutiérrez 2016.
+
+One study that did contribute an effect size was also removed at this stage: Savithri 2011, a
+cohort of 54 intensive care patients with coagulase-negative staphylococci in blood cultures, in
+which bloodstream infection was not established.
+
+This left 53 studies in the primary pool and 110 in the sensitivity pool.
+
 **Composition of the 355 reports sought for full text.** The two routes overlap, and most of the
 reports that reached full text had no time-to-positivity signal detectable by the keyword rule
 set:
@@ -312,20 +446,25 @@ set:
 
 : The 355 reports sought for full text, by what the keyword rule set had identified. The 142 tiered without a signal comprise 125 in tier 3, 5 in tier 4 and 12 in tier 5. By retrieval route the same 355 comprise 311 surfaced only by the semantic ranking, 32 only by keyword tiering and relevance triage, and 12 by both. {#tbl-selection-route}
 
-**Prioritisation with a semantic search tool.** An AI-assisted semantic search tool (Elicit,
+**Prioritization with a semantic search tool.** An AI-assisted semantic search tool (Elicit,
 elicit.com) was used in parallel to rank the same literature against a natural-language statement
 of the review question. All 355 reports that the combined routes sent to full-text review are
-present in the database export (333 matched on DOI and the remaining 22 on normalised title), so
+present in the database export (333 matched on DOI and the remaining 22 on normalized title), so
 the tool identified no record that the five database searches had not already retrieved. It did,
 however, perform most of the selection: of the 355 reports sent to full text, only 144 carried a
-time-to-positivity signal that the keyword rule set had identified (@tbl-selection-route). It is therefore reported as a prioritisation aid and is not shown
-as an information source in the study-flow diagram in the main text. The question entered was whether time to positivity predicts the risk of antibiotic
+time-to-positivity signal that the keyword rule set had identified (@tbl-selection-route). It therefore acted as a selection tool and not as an
+information source, which is why it is not shown as a source in the study-flow diagram in the main
+text. The question entered was whether time to positivity predicts the risk of antibiotic
 failure in adults with blood-culture-confirmed bloodstream infection, with persistent bacteremia,
 relapse or recurrence, microbiological clearance, and all-cause mortality as outcomes.
 
 **Full-text assessment.** The 302 reports assessed at full text were evaluated by a large language
-model agent working from the full-text PDFs against the written eligibility criteria, with a
-decision and a specific reason recorded for every report. The complete record is provided in the
+model agent (Claude Opus 4.7, Anthropic) working from the full-text PDFs against the written
+eligibility criteria, with a decision and a specific reason recorded for every report. Two authors
+(R.E.L., F.P.) reviewed the 43 included reports and their extracted data against the source PDFs.
+This review, and a field-by-field verification by a second agent, did not detect the errors later
+found when every effect size was checked against its source report (stages 7 and 8 of section
+1.8). The 259 exclusions were checked by a human reviewer only in the samples described in stage 6. The complete record is provided in the
 data deposit. No dual independent human screening was performed and inter-rater agreement was not
 assessed.
 
@@ -344,11 +483,18 @@ CINAHL Complete (EBSCOhost), ClinicalTrials.gov, WHO ICTRP, medRxiv and bioRxiv 
   OR "persistent bacteremia")
 ```
 
-# Overview
+## 1.10 Eligibility criteria
 
-This appendix accompanies the main manuscript and gives the search strategy (section 1), details of the included studies (section 2), model specification (section 3), model fit, diagnostics, and convergence (section 4), sensitivity analyses (section 5), reproducibility and the software and R packages used (sections 6 and 7), and the PRISMA 2020 checklist (section 8). All numbers are generated from the extraction workbook (`data/TTP_MetaAnalysis_Extraction_Complete_v4.xlsx`) and the cached `brms` fits in the project repository.
+**Strict criterion (primary pool).** A study was eligible if all of the following held:
 
-The **primary pool** comprises `{r} attr(es_all, "n_studies")` studies meeting the strict eligibility criterion (a quantitative association between TTP and a clinical outcome); `{r} n_distinct(es_mort$study_id)` of these reported mortality, contributing `{r} nrow(es_mort)` effect sizes. The **sensitivity pool** adds studies that met only the inclusive criterion (TTP and a clinical outcome both reported in the same cohort, not necessarily cross-tabulated); it comprises `{r} nrow(tbl_study)` studies in total, `{r} n_distinct(es_inc$study_id)` of which contribute `{r} nrow(es_inc)` mortality effect sizes.
+1. Population: adults with bacteremia, candidemia, or another bloodstream infection confirmed by blood culture.
+2. Exposure: time to blood culture positivity measured by an automated continuous-monitoring system.
+3. Outcome: at least one of mortality, persistent bacteremia, microbiological clearance, or relapse.
+4. A quantitative association between TTP and the outcome: a 2×2 table by TTP category, an odds, hazard or risk ratio with a confidence interval, or a per-hour coefficient with its standard error.
+
+**Inclusive criterion (sensitivity pool).** As above, except that criterion 4 was relaxed: TTP and a clinical outcome had to be reported in the same cohort, but not necessarily cross-tabulated.
+
+**Exclusions under both criteria.** Narrative reviews, case reports or series of fewer than 10 patients, editorials, conference abstracts, and study protocols; studies in which TTP was not measured (for example, duration of bacteremia in days, time to antibiotic, or transport time); studies that used TTP only as part of a catheter-related bloodstream infection case definition; populations without bloodstream infection; and reports whose full text was not in English.
 
 # 2. Included studies
 
@@ -388,6 +534,9 @@ studies_tbl <- tbl_study |>
   left_join(cut_sum, by = "study_id") |>
   mutate(Pool = if_else(grepl("[INCLUSIVE_ONLY]", coalesce(notes, ""), fixed = TRUE),
                         "Inclusive", "Primary")) |>
+  # studies removed after inclusion (flags in tbl_study$notes; table in section 1.8, stage 5)
+  filter(!grepl("[EXCLUDED:", coalesce(notes, ""), fixed = TRUE),
+         !grepl("[COMPANION_OF:", coalesce(notes, ""), fixed = TRUE)) |>
   arrange(factor(Pool, c("Primary", "Inclusive")), first_author, pub_year)
 
 studies_tbl |>
@@ -431,10 +580,10 @@ bind_rows(
 
 ```{r}
 #| label: tbl-es-mortality
-#| tbl-cap: "Mortality effect sizes in the primary pool (short versus long TTP). Source: 2x2, computed from event counts; Rep-adj and Rep-unadj, back-calculated from a reported adjusted or unadjusted OR, HR, or RR with 95% CI. Time is the outcome time point in days. OR is exp(yi) with a Wald 95% CI."
+#| tbl-cap: "Mortality effect sizes in the primary pool (short versus long TTP). Source: 2x2, computed from event counts; Rep-adj and Rep-unadj, back-calculated from a reported adjusted or unadjusted OR, HR, or RR with 95% CI. Time is the outcome time point in days. OR is exp(yi) with a Wald 95% CI. Laupland 2022 is the *S. aureus* subset of the Laupland 2024 cohort and enters the Gram-positive models only, not the overall model."
 src_abbr <- c(two_by_two = "2x2", reported_adjusted = "Rep-adj", reported_unadjusted = "Rep-unadj",
               continuous_per_hour = "Per-hour")
-es_mort |>
+es_strata(es_mort) |>
   left_join(select(tbl_study, study_id, first_author), by = "study_id") |>
   arrange(first_author, pub_year, study_id, arm_id) |>
   transmute(
@@ -466,15 +615,11 @@ model_desc <- tribble(
   "fit_cutpoint_le24",   "TTP cutpoint meta-regression restricted to cutpoints of 24 h or less",
   "fit_gneg_cutpoint",   "TTP cutpoint meta-regression, Gram-negative effect sizes",
   "fit_gpos_cutpoint",   "TTP cutpoint meta-regression, Gram-positive effect sizes",
-  "fit_gpos_cutpoint_sens", "Gram-positive cutpoint meta-regression excluding Minejima 2019 (72 h)",
   "fit_2x2",             "Pooled effect, 2x2-derived effect sizes only",
   "fit_reported",        "Pooled effect, reported (back-calculated) effect sizes only",
   "fit_es_source",       "Effect-size source meta-regression (2x2 as reference)",
   "fit_adjustment",      "Adjusted vs unadjusted reported estimates",
-  "fit_year",            "Publication year meta-regression (centered at median)",
-  "fit_pb",              "Pooled effect, persistent bacteremia",
-  "fit_pb_defgroup",     "Persistent bacteremia by outcome-definition group",
-  "fit_clr",             "Pooled effect, microbiological clearance")
+  "fit_year",            "Publication year meta-regression (centered at median)")
 prim_files <- sub("\\.rds$", "", list.files(prim_dir, pattern = "\\.rds$"))
 model_desc |>
   filter(name %in% prim_files) |>
@@ -502,7 +647,7 @@ pooled_row <- function(name, label, dir = prim_dir) {
          PI = sprintf("%.2f to %.2f", p$pi_OR[1], p$pi_OR[2]),
          tau = sprintf("%.2f", p$median_tau),
          I2 = sprintf("%.0f%%", p$median_i2),
-         `P(OR > 1)` = sprintf("%.1f%%", 100 * p$p_harm))
+         `P(OR > 1)` = fmt_prob(p$p_harm))
 }
 bind_rows(
   pooled_row("fit_base",     "Mortality, all (primary)"),
@@ -511,13 +656,11 @@ bind_rows(
   pooled_row("fit_fungal",   "Mortality, fungal"),
   pooled_row("fit_2x2",      "Mortality, 2x2 only"),
   pooled_row("fit_reported", "Mortality, reported only"),
-  pooled_row("fit_pb",       "Persistent bacteremia"),
-  pooled_row("fit_clr",      "Microbiological clearance"),
   pooled_row("fit_base",     "Mortality, all (sensitivity pool)", sens_dir)
 ) |> tab()
 ```
 
-The microbiological clearance model rests on 4 effect sizes from 3 studies, so its between-study SD, and therefore its prediction interval, is essentially unconstrained by the data and the interval should not be interpreted.
+Persistent bacteremia and microbiological clearance were not pooled, because after the checks described in section 1.8 fewer than three effect sizes remained for each.
 
 ## 4.2 Primary pool: forest plot and pooled posterior
 
@@ -824,7 +967,7 @@ contr <- function(pat, label) {
   b <- d_src[[grep(pat, names(d_src), value = TRUE)[1]]]
   tibble(Contrast = label, `Difference in log-OR` = sprintf("%+.3f", median(b)),
          `95% CrI` = sprintf("%+.3f to %+.3f", quantile(b, .025), quantile(b, .975)),
-         `P(difference > 0)` = sprintf("%.1f%%", 100 * mean(b > 0)))
+         `P(difference > 0)` = fmt_prob(mean(b > 0)))
 }
 bind_rows(contr("reported_adjusted", "Reported (adjusted) vs 2x2"),
           contr("reported_unadjusted", "Reported (unadjusted) vs 2x2")) |>
@@ -842,14 +985,13 @@ slope_row <- function(name, label) {
   tibble(Model = label, k = nrow(f$data), Studies = n_distinct(f$data$study_id),
          `Slope per hour` = sprintf("%.3f", median(b)),
          `95% CrI` = sprintf("%.3f to %.3f", quantile(b, .025), quantile(b, .975)),
-         `P(slope < 0)` = sprintf("%.1f%%", 100 * mean(b < 0)))
+         `P(slope < 0)` = fmt_prob(mean(b < 0)))
 }
 bind_rows(
   slope_row("fit_cutpoint",            "All cutpoints"),
   slope_row("fit_cutpoint_le24",       "Cutpoints of 24 h or less"),
   slope_row("fit_gneg_cutpoint",       "Gram-negative"),
-  slope_row("fit_gpos_cutpoint",       "Gram-positive"),
-  slope_row("fit_gpos_cutpoint_sens",  "Gram-positive, excluding Minejima 2019 (72 h)")) |>
+  slope_row("fit_gpos_cutpoint",       "Gram-positive")) |>
   tab()
 ```
 
@@ -916,7 +1058,7 @@ sens_row <- function(fit, label) {
          PI = sprintf("%.2f to %.2f", p$pi_OR[1], p$pi_OR[2]),
          tau = sprintf("%.2f", p$median_tau),
          I2 = sprintf("%.0f%%", p$median_i2),
-         `P(OR > 1)` = sprintf("%.1f%%", 100 * p$p_harm))
+         `P(OR > 1)` = fmt_prob(p$p_harm))
 }
 prior_tbl <- bind_rows(
   sens_row(fit_prim, "Primary priors"),
@@ -929,7 +1071,7 @@ Across the five prior specifications the pooled odds ratio ranged from `{r} spri
 
 ## 5.7 Risk of bias and adjustment
 
-The primary model was refitted, with the primary priors, to three subsets of the mortality effect sizes: studies rated at low overall risk of bias (QUIPS); studies at low or moderate risk of bias (excluding those rated high or critical); and effect sizes back-calculated from adjusted reported estimates only.
+The primary model was refitted, with the primary priors, to three subsets of the mortality effect sizes: studies rated at low overall risk of bias (QUIPS); studies at low or moderate risk of bias (excluding those rated high); and effect sizes back-calculated from adjusted reported estimates only.
 
 ```{r}
 #| label: tbl-subset-sens
@@ -1014,30 +1156,30 @@ Location refers to the main manuscript (MS) section or to this appendix (App.). 
 | Rationale | 3 | Describe the rationale for the review in the context of existing knowledge. | MS, Introduction, paragraphs 1–2 |
 | Objectives | 4 | Provide an explicit statement of the objective(s) or question(s) the review addresses. | MS, Introduction, paragraph 3 |
 | **METHODS** | | | |
-| Eligibility criteria | 5 | Specify the inclusion and exclusion criteria for the review and how studies were grouped for the syntheses. | Methods notebook, Eligibility criteria (strict and inclusive pools, standing exclusions); App. section 2 \[not stated in the MS Methods; add a summary sentence\] |
+| Eligibility criteria | 5 | Specify the inclusion and exclusion criteria for the review and how studies were grouped for the syntheses. | MS, Search strategy and study selection; App. section 1.10 |
 | Information sources | 6 | Specify all databases, registers, websites, organisations, reference lists and other sources searched or consulted, with the date when each was last searched or consulted. | MS, Search strategy and study selection; App. sections 1.1, 1.2, 1.9 |
-| Search strategy | 7 | Present the full search strategies for all databases, registers and websites, including any filters and limits used. | App. sections 1.3–1.7 \[PubMed strategy as run to be confirmed\] |
+| Search strategy | 7 | Present the full search strategies for all databases, registers and websites, including any filters and limits used. | App. sections 1.3–1.7 |
 | Selection process | 8 | Specify the methods used to decide whether a study met the inclusion criteria, including how many reviewers screened each record and each report, whether they worked independently, and automation tools used. | MS, Search strategy and study selection; App. section 1.8 |
-| Data collection process | 9 | Specify the methods used to collect data from reports, including how many reviewers collected data, whether they worked independently, processes for confirming data, and automation tools used. | MS, Data extraction and risk of bias; Use of artificial intelligence |
-| Data items | 10a | List and define all outcomes for which data were sought, including whether all results compatible with each outcome domain were sought and the methods used to decide which results to collect. | MS, Data extraction and risk of bias; Methods notebook, Eligibility criteria and Data extraction; App. section 2.3 |
-| | 10b | List and define all other variables for which data were sought and describe assumptions made about missing or unclear information. | Methods notebook, Data extraction; App. section 2.1 |
+| Data collection process | 9 | Specify the methods used to collect data from reports, including how many reviewers collected data, whether they worked independently, processes for confirming data, and automation tools used. | MS, Search strategy and study selection, Data extraction and risk of bias, Use of artificial intelligence; App. section 1.8 (stages 7 and 8) |
+| Data items | 10a | List and define all outcomes for which data were sought, including whether all results compatible with each outcome domain were sought and the methods used to decide which results to collect. | MS, Search strategy and study selection, Data extraction and risk of bias; App. sections 1.10 and 2.3 |
+| | 10b | List and define all other variables for which data were sought and describe assumptions made about missing or unclear information. | MS, Data extraction and risk of bias; App. section 2.1 |
 | Study risk of bias assessment | 11 | Specify the methods used to assess risk of bias in the included studies, including the tool(s) used, how many reviewers assessed each study and whether they worked independently. | MS, Data extraction and risk of bias (QUIPS) |
-| Effect measures | 12 | Specify for each outcome the effect measure(s) used in the synthesis or presentation of results. | MS, Statistical analysis (odds ratio, short vs long TTP); Methods notebook, Effect-size computation |
-| Synthesis methods | 13a | Describe the processes used to decide which studies were eligible for each synthesis. | MS, Statistical analysis; Methods notebook, Effect-size computation; App. section 3 (table of fitted models) |
-| | 13b | Describe any methods required to prepare the data for presentation or synthesis, such as handling of missing summary statistics or data conversions. | Methods notebook, Effect-size computation (zero-cell correction, back-calculation of SE from CI) |
+| Effect measures | 12 | Specify for each outcome the effect measure(s) used in the synthesis or presentation of results. | MS, Statistical analysis (odds ratio, short vs long TTP) |
+| Synthesis methods | 13a | Describe the processes used to decide which studies were eligible for each synthesis. | MS, Statistical analysis; App. section 3 (table of fitted models) |
+| | 13b | Describe any methods required to prepare the data for presentation or synthesis, such as handling of missing summary statistics or data conversions. | MS, Statistical analysis (zero-cell correction, back-calculation of SE from CI, pooling of hazard and risk ratios with odds ratios) |
 | | 13c | Describe any methods used to tabulate or visually display results of individual studies and syntheses. | MS, Primary analysis (forest plot); App. sections 2.1, 2.3 |
 | | 13d | Describe any methods used to synthesize results and provide a rationale for the choice(s). If meta-analysis was performed, describe the model(s), method(s) to identify the presence and extent of statistical heterogeneity, and software package(s) used. | MS, Statistical analysis; App. sections 3, 4, 7 |
 | | 13e | Describe any methods used to explore possible causes of heterogeneity among study results. | MS, Statistical analysis; App. sections 5.3, 5.4 |
 | | 13f | Describe any sensitivity analyses conducted to assess robustness of the synthesized results. | MS, Statistical analysis; App. sections 5.1, 5.2, 5.6, 5.7 |
-| Reporting bias assessment | 14 | Describe any methods used to assess risk of bias due to missing results in a synthesis (arising from reporting biases). | MS, Publication bias; App. section 5.5 \[methods not described in the MS Methods\] |
-| Certainty assessment | 15 | Describe any methods used to assess certainty (or confidence) in the body of evidence for an outcome. | Not done \[no GRADE or equivalent assessment\] |
+| Reporting bias assessment | 14 | Describe any methods used to assess risk of bias due to missing results in a synthesis (arising from reporting biases). | MS, Statistical analysis, Publication bias; App. section 5.5 |
+| Certainty assessment | 15 | Describe any methods used to assess certainty (or confidence) in the body of evidence for an outcome. | Not done; stated in MS, Statistical analysis and Strengths and limitations |
 | **RESULTS** | | | |
 | Study selection | 16a | Describe the results of the search and selection process, from the number of records identified in the search to the number of studies included in the review, ideally using a flow diagram. | MS, Search strategy and study selection, PRISMA flow diagram; App. sections 1.2, 1.8 |
 | | 16b | Cite studies that might appear to meet the inclusion criteria, but which were excluded, and explain why they were excluded. | Not reported \[full-text exclusion reasons are in the data deposit; consider a table of near-miss exclusions\] |
 | Study characteristics | 17 | Cite each included study and present its characteristics. | App. sections 2.1, 2.2 |
-| Risk of bias in studies | 18 | Present assessments of risk of bias for each included study. | MS, Study selection and characteristics; App. section 2.1 (overall rating); RoB notebook (domain ratings) |
+| Risk of bias in studies | 18 | Present assessments of risk of bias for each included study. | MS, Study selection and characteristics; App. section 2.1 (overall rating) |
 | Results of individual studies | 19 | For all outcomes, present, for each study: (a) summary statistics for each group (where appropriate) and (b) an effect estimate and its precision, ideally using structured tables or plots. | MS, forest plot; App. section 2.3 |
-| Results of syntheses | 20a | For each synthesis, briefly summarise the characteristics and risk of bias among contributing studies. | MS, Study selection and characteristics; App. section 2.2 |
+| Results of syntheses | 20a | For each synthesis, briefly summarize the characteristics and risk of bias among contributing studies. | MS, Study selection and characteristics; App. section 2.2 |
 | | 20b | Present results of all statistical syntheses conducted. If meta-analysis was done, present for each the summary estimate and its precision and measures of statistical heterogeneity. | MS, Primary analysis, Pathogen class, TTP cutpoint, Clinical failure outcomes; App. section 4.1 |
 | | 20c | Present results of all investigations of possible causes of heterogeneity among study results. | MS, Pathogen class, TTP cutpoint; App. sections 5.3, 5.4 |
 | | 20d | Present results of all sensitivity analyses conducted to assess the robustness of the synthesized results. | MS, Sensitivity analyses; App. sections 5.1, 5.2, 5.6, 5.7 |
@@ -1049,8 +1191,8 @@ Location refers to the main manuscript (MS) section or to this appendix (App.). 
 | | 23c | Discuss any limitations of the review processes used. | MS, Discussion, Strengths and limitations |
 | | 23d | Discuss implications of the results for practice, policy, and future research. | MS, Discussion, Implications |
 | **OTHER INFORMATION** | | | |
-| Registration and protocol | 24a | Provide registration information for the review, including register name and registration number, or state that the review was not registered. | MS, Protocol and registration (PROSPERO CRD420261398553) \[confirm registration status; the MS says "prepared for registration"\] |
-| | 24b | Indicate where the review protocol can be accessed, or state that a protocol was not prepared. | MS, Protocol and registration \[add access route\] |
+| Registration and protocol | 24a | Provide registration information for the review, including register name and registration number, or state that the review was not registered. | MS, Protocol and registration (PROSPERO CRD420261398553); registered May 18, 2026 |
+| | 24b | Indicate where the review protocol can be accessed, or state that a protocol was not prepared. | MS, Protocol and registration; PROSPERO record CRD420261398553 |
 | | 24c | Describe and explain any amendments to information provided at registration or in the protocol. | MS, Search strategy and study selection, Strengths and limitations; App. sections 1.1, 1.9 |
 | Support | 25 | Describe sources of financial or non-financial support for the review, and the role of the funders or sponsors in the review. | MS, Funding |
 | Competing interests | 26 | Declare any competing interests of review authors. | MS, Conflicts of interest |

@@ -39,6 +39,27 @@ prepare_effect_sizes <- function(xlsx_path,
   tbl_ttp        <- readxl::read_excel(xlsx_path, sheet = "tbl_ttp")
   tbl_outcomes   <- readxl::read_excel(xlsx_path, sheet = "tbl_outcomes")
 
+  # ---- Repair missing arm_id ----
+  # Outcome (and TTP) rows with a blank arm_id cannot be joined to tbl_population / tbl_ttp, which
+  # silently left their pathogen class and cutpoint missing. Where a study has exactly one
+  # population arm, a blank arm_id can only mean that arm.
+  single_arm <- tbl_population |>
+    group_by(study_id) |>
+    filter(n() == 1) |>
+    ungroup() |>
+    select(study_id, .only_arm = arm_id)
+  fill_arm <- function(tbl) {
+    tbl |>
+      left_join(single_arm, by = "study_id") |>
+      mutate(arm_id = coalesce(as.character(arm_id), as.character(.only_arm))) |>
+      select(-.only_arm)
+  }
+  n_blank_arm <- sum(is.na(tbl_outcomes$arm_id))
+  tbl_outcomes <- fill_arm(tbl_outcomes)
+  tbl_ttp      <- fill_arm(tbl_ttp)
+  message(sprintf("arm_id: %d blank outcome rows, %d still blank after repair",
+                  n_blank_arm, sum(is.na(tbl_outcomes$arm_id))))
+
   # ---- Filter to chosen analysis pool ----
   inclusive_ids <- tbl_study |>
     filter(str_detect(coalesce(notes, ""), fixed("[INCLUSIVE_ONLY]"))) |>
@@ -48,6 +69,20 @@ prepare_effect_sizes <- function(xlsx_path,
     filter(str_detect(coalesce(notes, ""), fixed("[CONTAMINATED_TTP]"))) |>
     pull(study_id)
 
+  # Studies removed or reclassified after inclusion (2026-12-11, see DECISIONS.md).
+  # Flags in tbl_study$notes:
+  #   [EXCLUDED: reason]          not eligible; dropped from every pool
+  #   [COMPANION_OF: study_id]    second report of a cohort that is already included and
+  #                               contributes no effect size; dropped from the study count
+  #   [STRATUM_ONLY_OF: study_id] subset of an included cohort; counted as a study, but its
+  #                               effect sizes enter pathogen-stratified models only, so that
+  #                               no patient is counted twice in a model (see es_for_outcome)
+  flag_m  <- str_match(coalesce(tbl_study$notes, ""), "\\[(EXCLUDED|COMPANION_OF): *([^\\]]*)\\]")
+  removed <- tibble(study_id = tbl_study$study_id, flag = flag_m[, 2], detail = flag_m[, 3]) |>
+    filter(!is.na(flag))
+  stratum_only_ids <- tbl_study$study_id[
+    str_detect(coalesce(tbl_study$notes, ""), fixed("[STRATUM_ONLY_OF:"))]
+
   if (!include_inclusive_pool) {
     keep_ids <- setdiff(tbl_study$study_id, inclusive_ids)
   } else {
@@ -56,6 +91,7 @@ prepare_effect_sizes <- function(xlsx_path,
   if (drop_contaminated_ttp) {
     keep_ids <- setdiff(keep_ids, contaminated_ids)
   }
+  keep_ids <- setdiff(keep_ids, removed$study_id)
 
   tbl_study      <- tbl_study      |> filter(study_id %in% keep_ids)
   tbl_population <- tbl_population |> filter(study_id %in% keep_ids)
@@ -72,14 +108,25 @@ prepare_effect_sizes <- function(xlsx_path,
   #   (c) Else if or_per_hour + CI reported (continuous) → per-hour log-OR; not pooled with (a)/(b) directly
   #   (d) Else if beta_per_hour + se_beta → continuous
 
+  # Outcome rows flagged [NOT_POOLED: reason] in their notes stay in the workbook but give no
+  # effect size (estimate is not for TTP, not for a review outcome, or duplicates another row).
   tbl_es <- tbl_outcomes |>
-    left_join(select(tbl_population, study_id, arm_id, pathogen_class,
+    filter(!str_detect(coalesce(as.character(notes), ""), fixed("[NOT_POOLED"))) |>
+    # An outcome arm that has no row of its own in tbl_population (e.g. an arm named after the
+    # outcome) takes the population and TTP data of the study's only arm, if it has just one.
+    left_join(single_arm, by = "study_id") |>
+    mutate(.arm_join = if_else(
+      paste(study_id, arm_id) %in% paste(tbl_population$study_id, tbl_population$arm_id),
+      as.character(arm_id), coalesce(as.character(.only_arm), as.character(arm_id)))) |>
+    select(-.only_arm) |>
+    left_join(select(tbl_population, study_id, .arm_join = arm_id, pathogen_class,
                      pathogen_species, infection_source, pct_appropriate_empiric,
                      blood_culture_system, source_control),
-              by = c("study_id", "arm_id")) |>
-    left_join(select(tbl_ttp, study_id, arm_id, ttp_reporting, ttp_cutpoint_hours,
+              by = c("study_id", ".arm_join")) |>
+    left_join(select(tbl_ttp, study_id, .arm_join = arm_id, ttp_reporting, ttp_cutpoint_hours,
                      ttp_cutpoint_basis),
-              by = c("study_id", "arm_id")) |>
+              by = c("study_id", ".arm_join")) |>
+    select(-.arm_join) |>
     left_join(select(tbl_study, study_id, pub_year, study_design, rob_overall),
               by = "study_id")
 
@@ -142,7 +189,10 @@ prepare_effect_sizes <- function(xlsx_path,
     relocate(es_id, study_id, arm_id, outcome_type, outcome_timepoint_days,
              yi, vi, sei, es_source)
 
+  out$stratum_only <- out$study_id %in% stratum_only_ids
+
   attr(out, "n_studies") <- length(keep_ids)
+  attr(out, "removed") <- removed
   attr(out, "tbl_study") <- tbl_study
   attr(out, "tbl_population") <- tbl_population
   attr(out, "tbl_ttp") <- tbl_ttp
@@ -170,5 +220,28 @@ es_for_outcome <- function(es, outcome, drop_non_pb = TRUE) {
                     ignore.case = TRUE, perl = TRUE)
     out <- out |> dplyr::filter(!not_pb)
   }
+  # Effect sizes from a subset of an included cohort are held back from the pooled set and
+  # carried in an attribute; es_strata() adds them back for pathogen-stratified models.
+  if (!"stratum_only" %in% names(out)) out$stratum_only <- FALSE
+  # Estimates per hour (or other unit) of TTP are not on the scale of a short-versus-long
+  # contrast and are not pooled with them; they are carried in the "per_unit" attribute.
+  per_unit <- out |> dplyr::filter(es_source == "continuous_per_hour")
+  out  <- out |> dplyr::filter(es_source != "continuous_per_hour")
+  held <- out |> dplyr::filter(stratum_only)
+  out  <- out |> dplyr::filter(!stratum_only)
+  attr(out, "stratum_only") <- held
+  attr(out, "per_unit") <- per_unit
   out
 }
+
+# Data for pathogen-stratified models: the pooled set plus the effect sizes held back as
+# subsets of an included cohort (e.g. the S. aureus subset of a population-based cohort).
+# Must be called on the direct result of es_for_outcome().
+es_strata <- function(es) {
+  held <- attr(es, "stratum_only")
+  if (is.null(held)) stop("es_strata() needs the direct result of es_for_outcome()")
+  dplyr::bind_rows(es, held)
+}
+
+# Posterior probability as text; a probability that rounds to 100% is reported as ">99.9%".
+fmt_prob <- function(p) ifelse(p > 0.999, ">99.9%", sprintf("%.1f%%", p * 100))

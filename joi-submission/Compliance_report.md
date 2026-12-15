@@ -6,30 +6,28 @@ Source: index.qmd
 
 | Item | Count | Limit | Status |
 |---|---|---|---|
-| Main text words | 3464 | none stated | – |
-| Abstract words | 246 | 250 | OK |
-| References | 18 | none stated | – |
-| Tables / figures | 6 / 6 | none stated | – |
+| Main text words | 5068 | none stated | – |
+| Abstract words | 245 | 250 | OK |
+| References | 22 | none stated | – |
+| Tables / figures | 5 / 5 | none stated | – |
 
 Word count covers the main text from the first to the last body section, excluding abstract, tables, figures, captions, citations and back matter.
 
-## Needs your attention (2)
+## Needs your attention (1)
 
 - 1 unresolved author notes/placeholders remain in the text:
     - [Insert repository and DOI, for example an OSF project, once deposited.]
-- 2 reference titles look Title Cased; Vancouver style uses sentence case (remove the protecting braces in the .bib or fix by hand).
 
-## Applied automatically (10)
+## Applied automatically (9)
 
 - Heading 'Conflicts of interest' renamed to 'Declaration of competing interest'.
 - Heading 'Authors’ contributions' renamed to 'Author contributions'.
 - Heading 'Data and code availability' renamed to 'Data availability'.
 - Heading 'Use of artificial intelligence' renamed to 'Declaration of generative AI and AI-assisted technologies in the manuscript preparation process'.
 - Heading 'Acknowledgments' renamed to 'Acknowledgements'.
-- 6 of 6 figure files copied to 'index-figures/' for separate upload; legends listed after the references.
-- 6 tables moved after the references, one per page.
+- 5 of 5 figure files copied to 'index-figures/' for separate upload; legends listed after the references.
+- 5 tables moved after the references, one per page.
 - Supplementary material (0 tables/figures) removed from the main file. Submit it as separate supplementary files, each with a concise caption and cited in the text; they are published exactly as received.
-- 4 links to project notebooks converted to plain text (not reachable from Word; cite as supplementary material instead).
 - Highlights written to 'index-highlights.docx' for separate upload.
 - Title page built from the YAML header (title, authors, lettered affiliations, corresponding author with address, e-mail and telephone, running title); Summary and keywords on the next page.
 - Single-column layout with double spacing, continuous line numbers and page numbers (the guide sets no spacing rule; this is for reviewers). Numbered references in square brackets with DOIs (first 6 authors, then et al.).

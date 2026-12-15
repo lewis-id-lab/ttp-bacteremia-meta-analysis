@@ -32,7 +32,7 @@ source(file.path(project_root, "R/01_prepare_data.R"))
 source(file.path(project_root, "R/theme_jama.R"))
 source(file.path(project_root, "R/02_fit_models.R"))
 
-# -------- PRIMARY POOL: strict (n=100) ---------------------------------------
+# -------- PRIMARY POOL: strict ---------------------------------------
 es_all   <- prepare_effect_sizes(file.path(project_root, "data/TTP_MetaAnalysis_Extraction_Complete_v4.xlsx"),
                                  include_inclusive_pool = FALSE,
                                  drop_contaminated_ttp  = TRUE)
@@ -146,7 +146,7 @@ tibble(
     sprintf("%.2f", base_post$median_OR),
     sprintf("[%.2f, %.2f]", base_post$ci_OR[1], base_post$ci_OR[2]),
     sprintf("[%.2f, %.2f]", base_post$pi_OR[1], base_post$pi_OR[2]),
-    sprintf("%.1f%%", base_post$p_harm * 100),
+    fmt_prob(base_post$p_harm),
     sprintf("%.2f", base_post$median_tau),
     sprintf("%.0f%%", base_post$median_i2)
   )
@@ -335,7 +335,7 @@ if (!is.null(fits$fit_gram_pos) && !is.null(fits$fit_gram_neg)) {
   gpos_post <- pooled_summary(fits$fit_gram_pos)
   gneg_post <- pooled_summary(fits$fit_gram_neg)
 
-  sub_df <- es_mort |>
+  sub_df <- es_strata(es_mort) |>
     filter(pathogen_class %in% c("gram_positive", "gram_negative")) |>
     mutate(or = exp(yi),
            ci_low = exp(yi - 1.96*sei),
@@ -375,14 +375,13 @@ if (!is.null(fits$fit_gram_pos) && !is.null(fits$fit_gram_neg)) {
   gneg_post <- pooled_summary(fits$fit_gram_neg)
   tibble(
     Subgroup = c("Gram-positive", "Gram-negative"),
-    `N effect sizes` = c(nrow(filter(es_mort, pathogen_class == "gram_positive")),
-                         nrow(filter(es_mort, pathogen_class == "gram_negative"))),
+    `N effect sizes` = c(nrow(filter(es_strata(es_mort), pathogen_class == "gram_positive")),
+                         nrow(filter(es_strata(es_mort), pathogen_class == "gram_negative"))),
     `Median OR` = sprintf("%.2f", c(gpos_post$median_OR, gneg_post$median_OR)),
     `95% CrI`   = sprintf("[%.2f, %.2f]",
                           c(gpos_post$ci_OR[1], gneg_post$ci_OR[1]),
                           c(gpos_post$ci_OR[2], gneg_post$ci_OR[2])),
-    `P(short TTP harmful)` = sprintf("%.1f%%",
-                                     c(gpos_post$p_harm, gneg_post$p_harm) * 100)
+    `P(short TTP harmful)` = fmt_prob(c(gpos_post$p_harm, gneg_post$p_harm))
   ) |> gt()
 }
 ```
@@ -391,7 +390,7 @@ if (!is.null(fits$fit_gram_pos) && !is.null(fits$fit_gram_neg)) {
 
 ```{r}
 #| label: fig-pathogen-posteriors
-#| fig-cap: "Posterior distributions of the pooled odds ratio (OR) for all-cause mortality comparing short versus long time-to-positivity (TTP), stratified by pathogen class. Each density represents the full posterior from a Bayesian random-effects meta-analysis (72 mortality effect sizes; 100 studies). The filled point marks the posterior median; the horizontal bar spans the 95% credible interval (CrI). The vertical dashed line indicates OR = 1 (no effect). 'Short' and 'long' TTP were defined by individual studies using study-specific thresholds (median cutpoint 12 h; range 2–72 h). Outcome was predominantly 30-day mortality. Overall: OR = 2.05 (95% CrI 1.66–2.57); Gram-negative: OR = 2.67 (95% CrI 1.75–4.11); Gram-positive: OR = 1.47 (95% CrI 0.83–2.50). OR > 1 indicates higher mortality with shorter TTP."
+#| fig-cap: "Posterior distributions of the pooled odds ratio (OR) for all-cause mortality comparing short versus long time-to-positivity (TTP), stratified by pathogen class. Each density represents the full posterior from a Bayesian random-effects meta-analysis. The filled point marks the posterior median; the horizontal bar spans the 95% credible interval (CrI). The vertical dashed line indicates OR = 1 (no effect). 'Short' and 'long' TTP were defined by individual studies using study-specific thresholds. Outcome was predominantly 30-day mortality. OR > 1 indicates higher mortality with shorter TTP."
 #| fig-height: 5
 if (!is.null(fits$fit_gram_pos) && !is.null(fits$fit_gram_neg)) {
   gpos_post <- pooled_summary(fits$fit_gram_pos)
@@ -550,7 +549,7 @@ bind_rows(
     `95% CrI`   = sprintf("[%.3f, %.3f]",
                            quantile(d_gneg$b_cutpoint_c, 0.025),
                            quantile(d_gneg$b_cutpoint_c, 0.975)),
-    `P(direction)` = sprintf("%.1f%%", mean(d_gneg$b_cutpoint_c > 0) * 100)
+    `P(direction)` = fmt_prob(mean(d_gneg$b_cutpoint_c > 0))
   ),
   map_dfr(c(8, 10, 13, 18), function(cp) {
     logOR <- d_gneg$b_Intercept + d_gneg$b_cutpoint_c * (cp - med_cp_gneg)
@@ -560,7 +559,7 @@ bind_rows(
       `95% CrI`      = sprintf("[%.2f, %.2f]",
                                 quantile(exp(logOR), 0.025),
                                 quantile(exp(logOR), 0.975)),
-      `P(direction)` = sprintf("%.1f%%", mean(exp(logOR) > 1) * 100)
+      `P(direction)` = fmt_prob(mean(exp(logOR) > 1))
     )
   })
 ) |> gt()
@@ -571,13 +570,9 @@ bind_rows(
 ```{r}
 #| label: gpos-cutpoint-setup
 #| include: false
-es_gpos_mort <- es_mort |> filter(pathogen_class == "gram_positive")
+es_gpos_mort <- es_strata(es_mort) |> filter(pathogen_class == "gram_positive")
 es_gpos_cut  <- es_gpos_mort |>
   filter(es_source == "two_by_two", !is.na(ttp_cutpoint_hours)) |>
-  mutate(cutpoint_c = ttp_cutpoint_hours - median(ttp_cutpoint_hours))
-
-es_gpos_cut_sens <- es_gpos_cut |>
-  filter(study_id != "Minejima2019") |>
   mutate(cutpoint_c = ttp_cutpoint_hours - median(ttp_cutpoint_hours))
 
 gpos_cut_path <- "_brms_cache/primary/fit_gpos_cutpoint"
@@ -594,24 +589,8 @@ fit_gpos_cut  <- brm(
   silent = 2, refresh = 0
 )
 
-gpos_cut_sens_path <- "_brms_cache/primary/fit_gpos_cutpoint_sens"
-fit_gpos_cut_sens  <- brm(
-  formula    = bf(yi | se(sei) ~ 1 + cutpoint_c + (1 | study_id)),
-  data       = es_gpos_cut_sens,
-  prior      = c(prior(normal(0, 1),   class = "Intercept"),
-                 prior(cauchy(0, 0.5), class = "sd"),
-                 prior(normal(0, 0.5), class = "b")),
-  chains = 4, iter = 4000, warmup = 1000,
-  cores  = parallel::detectCores(), backend = "cmdstanr",
-  control = list(adapt_delta = 0.99, max_treedepth = 12),
-  seed = 5294, file = gpos_cut_sens_path, file_refit = "on_change",
-  silent = 2, refresh = 0
-)
-
 draws_gpos_cut <- as_draws_df(fit_gpos_cut)
-d_sens_gpos    <- as_draws_df(fit_gpos_cut_sens)
 med_cp_gpos    <- median(es_gpos_cut$ttp_cutpoint_hours)
-med_cp_sens_gpos <- median(es_gpos_cut_sens$ttp_cutpoint_hours)
 roc_cuts_gpos  <- es_gpos_cut |>
   filter(ttp_cutpoint_basis == "ROC_derived", ttp_cutpoint_hours < 30) |>
   pull(ttp_cutpoint_hours) |> unique() |> sort()
@@ -619,15 +598,7 @@ roc_cuts_gpos  <- es_gpos_cut |>
 pred_gpos_cp <- map_dfr(seq(6, 30, by = 0.5), function(cp) {
   logOR <- draws_gpos_cut$b_Intercept +
            draws_gpos_cut$b_cutpoint_c * (cp - med_cp_gpos)
-  tibble(cutpoint = cp, model = "Full (8–72 h)",
-         median_OR = median(exp(logOR)),
-         lo = quantile(exp(logOR), 0.025),
-         hi = quantile(exp(logOR), 0.975))
-})
-pred_gpos_sens_cp <- map_dfr(seq(6, 30, by = 0.5), function(cp) {
-  logOR <- d_sens_gpos$b_Intercept +
-           d_sens_gpos$b_cutpoint_c * (cp - med_cp_sens_gpos)
-  tibble(cutpoint = cp, model = "Sensitivity (excl. Minejima2019)",
+  tibble(cutpoint = cp, model = "Gram-positive",
          median_OR = median(exp(logOR)),
          lo = quantile(exp(logOR), 0.025),
          hi = quantile(exp(logOR), 0.975))
@@ -636,7 +607,7 @@ pred_gpos_sens_cp <- map_dfr(seq(6, 30, by = 0.5), function(cp) {
 
 ```{r}
 #| label: fig-gpos-cutpoint
-#| fig-cap: "TTP cutpoint dose-response for Gram-positive bacteremia. Solid curve = full model (8–72 h); dashed gray = sensitivity excluding Minejima2019 (72 h), which uses a biologically distinct definition of prolonged bacteremia. Light points are 2×2-derived effect sizes. Shaded zone = range of ROC-derived cutpoints from Gram-positive studies (9–13 h). The negative slope in the full model is driven almost entirely by Minejima2019; after exclusion the slope becomes uncertain (P[slope < 0] = 75%)."
+#| fig-cap: "TTP cutpoint meta-regression for Gram-positive bacteremia. The line is the posterior median predicted OR by cutpoint; the ribbon is the 95% CrI. Points are observed 2×2-derived effect sizes (size ∝ precision). The shaded band marks the range of ROC-derived cutpoints."
 
 obs_gpos_cp <- es_gpos_cut |>
   filter(ttp_cutpoint_hours <= 30) |>
@@ -650,19 +621,10 @@ ggplot(pred_gpos_cp, aes(x = cutpoint, y = median_OR)) +
            color = "#6B7680", fontface = "italic") +
   geom_ribbon(aes(ymin = lo, ymax = hi), fill = "#1F3447", alpha = 0.15, color = NA) +
   geom_line(color = "#1F3447", linewidth = 1.3) +
-  geom_ribbon(data = pred_gpos_sens_cp,
-              aes(ymin = lo, ymax = hi), fill = "#A9BBCB", alpha = 0.12, color = NA) +
-  geom_line(data = pred_gpos_sens_cp,
-            color = "gray40", linewidth = 0.9, linetype = "dashed") +
   geom_hline(yintercept = 1, linetype = "dashed", color = jama_ref_line) +
   geom_point(data = obs_gpos_cp,
              aes(x = ttp_cutpoint_hours, y = or, size = w),
              alpha = 0.65, color = "#7F9DB9", inherit.aes = FALSE) +
-  # Flag truncated 72h outlier
-  annotate("point", x = 30, y = exp(-1.06), size = 4, color = "gray50", shape = 17) +
-  annotate("text", x = 29.5, y = 0.5,
-           label = "Minejima2019\n(72 h, off scale)", size = 2.6,
-           color = "gray40", hjust = 1) +
   scale_size_continuous(range = c(2, 8), guide = "none") +
   scale_y_continuous(limits = c(0.3, 14), trans = "log10",
                      breaks = c(0.5, 1, 2, 3, 4, 6, 8, 12)) +
@@ -675,25 +637,15 @@ ggplot(pred_gpos_cp, aes(x = cutpoint, y = median_OR)) +
 
 ```{r}
 #| label: tbl-gpos-cutpoint
-#| tbl-cap: "Gram-positive cutpoint meta-regression: slope comparison between full model and sensitivity analysis excluding Minejima2019 (72 h)."
+#| tbl-cap: "Gram-positive cutpoint meta-regression slope."
 tibble(
-  Model       = c("Full (8–72 h)", "Sensitivity (excl. Minejima2019)"),
-  `N studies` = c(n_distinct(es_gpos_cut$study_id),
-                  n_distinct(es_gpos_cut_sens$study_id)),
-  `Slope (log-OR/h)` = c(
-    sprintf("%.3f [%.3f, %.3f]",
+  Model       = "Gram-positive",
+  `N studies` = n_distinct(es_gpos_cut$study_id),
+  `Slope (log-OR/h)` = sprintf("%.3f [%.3f, %.3f]",
             median(draws_gpos_cut$b_cutpoint_c),
             quantile(draws_gpos_cut$b_cutpoint_c, 0.025),
             quantile(draws_gpos_cut$b_cutpoint_c, 0.975)),
-    sprintf("%.3f [%.3f, %.3f]",
-            median(d_sens_gpos$b_cutpoint_c),
-            quantile(d_sens_gpos$b_cutpoint_c, 0.025),
-            quantile(d_sens_gpos$b_cutpoint_c, 0.975))
-  ),
-  `P(slope < 0)` = c(
-    sprintf("%.1f%%", mean(draws_gpos_cut$b_cutpoint_c  < 0) * 100),
-    sprintf("%.1f%%", mean(d_sens_gpos$b_cutpoint_c < 0) * 100)
-  )
+  `P(slope < 0)` = fmt_prob(mean(draws_gpos_cut$b_cutpoint_c < 0))
 ) |> gt()
 ```
 
@@ -739,7 +691,7 @@ build_dose_df <- function(es_cut, ttp_fn) {
 dose_df_gneg <- build_dose_df(
   es_gneg_cut |> filter(study_id != "Prinsloo2023"), ttp_fn_gneg)
 dose_df_gpos <- build_dose_df(
-  es_gpos_cut |> filter(study_id != "Minejima2019"), ttp_fn_gpos)
+  es_gpos_cut, ttp_fn_gpos)
 
 build_dose_long <- function(dose_df) {
   bind_rows(
@@ -897,7 +849,7 @@ p_prob_gpos <- make_prob_panel(
 ```{r}
 #| label: fig-dr-overlay
 #| fig-height: 5
-#| fig-cap: "Continuous TTP dose-response for mortality: Gram-negative (dark navy) vs Gram-positive (light blue-grey) bacteremia. OR expressed relative to TTP = 24 h (dashed reference line). Shaded bands are 95% confidence intervals on the dose-response slope. Each doubling of TTP was associated with a 56% reduction in mortality odds in Gram-negative bacteremia (OR per 2× TTP = 0.44, 95% CI 0.38–0.51) and a 36% reduction in Gram-positive bacteremia (OR per 2× TTP = 0.64, 95% CI 0.51–0.80). Model: simulation-assisted mixed-effects logistic regression; representative TTP estimated from truncated log-normal distributions. Gram-negative: Prinsloo2023 excluded (anomalous group composition at 24 h cutpoint). Gram-positive: Minejima2019 excluded (72 h cutpoint reflects persistent bacteremia, a biologically distinct signal)."
+#| fig-cap: "Continuous TTP dose-response for mortality: Gram-negative (dark navy) vs Gram-positive (light blue-grey) bacteremia. OR expressed relative to TTP = 24 h (dashed reference line). Shaded bands are 95% confidence intervals on the dose-response slope. Each doubling of TTP was associated with a 56% reduction in mortality odds in Gram-negative bacteremia (OR per 2× TTP = 0.44, 95% CI 0.38–0.51) and a 36% reduction in Gram-positive bacteremia (OR per 2× TTP = 0.64, 95% CI 0.51–0.80). Model: simulation-assisted mixed-effects logistic regression; representative TTP estimated from truncated log-normal distributions. Gram-negative: Prinsloo2023 excluded (anomalous group composition at 24 h cutpoint)."
 
 bind_rows(curve_gneg, curve_gpos) |>
   ggplot(aes(x = ttp, y = median_OR, color = gram, fill = gram)) +
@@ -1066,7 +1018,7 @@ tibble(
   Value = c(
     sprintf("%.2f", egger$zval),
     sprintf("%.0f", egger$ddf),
-    format.pval(egger$pval, digits = 2, eps = 1e-4),
+    if (egger$pval < 1e-4) "<0.0001" else formatC(egger$pval, format = "f", digits = 4),
     sprintf("%.3f", egger$est),
     sprintf("[%.3f, %.3f]", egger$ci.lb, egger$ci.ub),
     sprintf("%.2f", exp(egger$est))
@@ -1262,7 +1214,7 @@ mod_row <- function(fit, name, scale = 1, p_dir = "<") {
     `95% CrI`  = sprintf("[%.3f, %.3f]",
                          quantile(b, 0.025) * scale,
                          quantile(b, 0.975) * scale),
-    `P(direction)` = sprintf("%.1f%%", pdir * 100)
+    `P(direction)` = fmt_prob(pdir)
   )
 }
 
@@ -1299,3 +1251,5 @@ All analyses are reproducible from this Quarto project:
 #| code-fold: true
 sessionInfo()
 ```
+
+<!-- data-stamp: 6c0c7e9a12b8 -->

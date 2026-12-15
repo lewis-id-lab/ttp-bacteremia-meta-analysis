@@ -46,7 +46,7 @@ counts <- tibble(
 
 In the v1 analysis (n=57 studies, Feb 2026), the clinical failure analysis was deemed *not feasible*: only 4 studies had usable data, with severe directionality contradictions and one extreme outlier (OR≈1115 in Melling 2019). The v4 update adds 43 new strict-pool studies, several of which report persistent bacteremia, microbiological clearance, or relapse outcomes. This page revisits feasibility.
 
-## Available data (strict pool, n=100 studies)
+## Available data (strict pool)
 
 ```{r}
 #| label: tbl-counts
@@ -233,3 +233,5 @@ bind_rows(
   head(30) |> gt() |>
   tab_options(table.font.size = px(11))
 ```
+
+<!-- data-stamp: 6c0c7e9a12b8 -->

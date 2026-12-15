@@ -4,7 +4,9 @@ processing file: appendix.qmd
 [39m1/59                       
 2/59 [setup]               
 3/59                       
-4/59 [tbl-studies]         
+[31marm_id: 34 blank outcome rows, 0 still blank after repair
+[39m[31mPool: 137 studies (inclusive_pool=TRUE, drop_contaminated=TRUE)
+[39m4/59 [tbl-studies]         
 5/59                       
 6/59 [tbl-studies-summary] 
 7/59                       
@@ -62,6 +64,7 @@ processing file: appendix.qmd
 59/59                       
 [31moutput file: appendix.knit.md
 
+[39m[31mThere were 50 or more warnings (use warnings() to see the first 50)
 [39m[1mpandoc [22m
   to: html
   output-file: appendix.html
@@ -97,7 +100,9 @@ processing file: appendix.qmd
 [39m1/59                       
 2/59 [setup]               
 3/59                       
-4/59 [tbl-studies]         
+[31marm_id: 34 blank outcome rows, 0 still blank after repair
+[39m[31mPool: 137 studies (inclusive_pool=TRUE, drop_contaminated=TRUE)
+[39m4/59 [tbl-studies]         
 5/59                       
 6/59 [tbl-studies-summary] 
 7/59                       
@@ -155,6 +160,7 @@ processing file: appendix.qmd
 59/59                       
 [31moutput file: appendix.knit.md
 
+[39m[31mThere were 50 or more warnings (use warnings() to see the first 50)
 [39m[1mpandoc [22m
   to: docx
   output-file: appendix.docx
@@ -182,5 +188,6 @@ Output created: appendix.html
 
 Filled the table of contents with 35 headings
 Wrote downloads/appendix.docx
-Word could not refresh the contents; page numbers will fill in when the file is opened in Word
+Page numbers in the contents fill in when the file is opened in Word (answer Yes to the prompt to update fields, then save).
 Wrote appendix-preview.html to project root and _manuscript/
+COPIED

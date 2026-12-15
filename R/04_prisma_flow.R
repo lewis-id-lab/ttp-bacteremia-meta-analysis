@@ -88,11 +88,12 @@ flow_counts <- list(
 
   # --- Included ---------------------------------------------------------
   new_studies    = 43,
-  total_studies  = 100,
+  removed_post   = 47,    # 7 removed at verification + 25 removed (incl. Savithri2011) and 15 moved to the sensitivity pool on 2026-12-15 (studies without an eligible effect size). First seven: 2026-12-11 (Hsieh2022, Minejima2019, Zhang2020; Edwards2025 companion report), 2026-12-14 (Ji2020, Cheng2022, SantosPatarroyo2025)
+  total_studies  = 53,
 
   # --- Not drawn (sensitivity pool; stated in the caption) --------------
-  inclusive_added  = 41,   # 40 from the inclusive re-screen + 1 (Huang2014) from the December 2026 rescreen
-  sensitivity_pool = 141
+  inclusive_added  = 57,   # 42 + 15 reclassified on 2026-12-15;   # 40 from the inclusive re-screen + Huang2014 (December 2026 rescreen) + BenAmi2008 (December 2026 verification)
+  sensitivity_pool = 110
 )
 
 # NOTE(author): the extraction workbook reconciles the primary pool as 58
@@ -112,7 +113,7 @@ check_counts <- function(n = flow_counts) {
     n$new_studies      == n$assessed - n$excluded_ft,
     n$excluded_ft      == n$ex_design + n$ex_no_ttp + n$ex_no_assoc +
                           n$ex_no_outcome + n$ex_duplicate + n$ex_not_bsi,
-    n$total_studies    == n$new_studies + n$previous_studies,
+    n$total_studies    == n$new_studies + n$previous_studies - n$removed_post,
     n$sensitivity_pool == n$total_studies + n$inclusive_added
   )
   invisible(TRUE)

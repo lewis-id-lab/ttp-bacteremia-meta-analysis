@@ -61,8 +61,9 @@ fit_all_models <- function(es_mort, cache_dir = "_brms_cache") {
   )
 
   # 2-3. Pathogen subgroups
-  es_gpos <- es_mort |> filter(pathogen_class == "gram_positive")
-  es_gneg <- es_mort |> filter(pathogen_class == "gram_negative")
+  # es_strata() adds effect sizes that are subsets of an included cohort (R/01_prepare_data.R)
+  es_gpos <- es_strata(es_mort) |> filter(pathogen_class == "gram_positive")
+  es_gneg <- es_strata(es_mort) |> filter(pathogen_class == "gram_negative")
   if (nrow(es_gpos) >= 3)
     fits$fit_gram_pos <- fit_one(
       es_gpos,
@@ -85,7 +86,7 @@ fit_all_models <- function(es_mort, cache_dir = "_brms_cache") {
       name = "fit_fungal", cache_dir = cache_dir)
 
   # 4. Pathogen meta-regression
-  es_metareg <- es_mort |>
+  es_metareg <- es_strata(es_mort) |>
     filter(pathogen_class %in% c("gram_positive", "gram_negative")) |>
     mutate(pathogen_class = factor(pathogen_class))
   fits$fit_metareg <- fit_one(

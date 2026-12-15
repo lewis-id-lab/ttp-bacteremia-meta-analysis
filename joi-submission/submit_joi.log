@@ -8,13 +8,14 @@
 
 processing file: index.qmd
 [39m1/3        
-2/3 [setup]
+[31mLoading required namespace: rstan
+[39m2/3 [setup]
 3/3        
 [31moutput file: index.knit.md
 
 [39m[31mThere were 50 or more warnings (use warnings() to see the first 50)
 [39m
-[joi-docx] Review: 3464 words, 18 references, 6 tables, 6 figures. 2 items need attention; see index-joi-report.md
+[joi-docx] Review: 4227 words, 21 references, 5 tables, 6 figures. 1 items need attention; see index-joi-report.md
 
 [1m[34mCreating MECA Bundle[39m[22m
 [1m[34mRunning script 'R/post_render_html_figures.R'[39m[22m
@@ -35,11 +36,15 @@ Manuscript.docx
 Manuscript_test_preview.pdf
 Supplementary_material.docx
 build_appendix.log
+check_pools.R
+run_rebuild.log
+run_rebuild.sh
+run_refit.log
+run_refit.sh
 submit_joi.log
 
-## Needs your attention (2)
+## Needs your attention (1)
 
 - 1 unresolved author notes/placeholders remain in the text:
     - [Insert repository and DOI, for example an OSF project, once deposited.]
-- 2 reference titles look Title Cased; Vancouver style uses sentence case (remove the protecting braces in the .bib or fix by hand).
 

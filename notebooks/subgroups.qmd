@@ -93,7 +93,7 @@ make_row <- function(label, n, post) {
 
 bind_rows(
   make_row("Gram-negative", sum(es_mort$pathogen_class == "gram_negative", na.rm = TRUE), post_gneg),
-  make_row("Gram-positive", sum(es_mort$pathogen_class == "gram_positive", na.rm = TRUE), post_gpos),
+  make_row("Gram-positive", sum(es_strata(es_mort)$pathogen_class == "gram_positive", na.rm = TRUE), post_gpos),
   make_row("Fungal",        sum(es_mort$pathogen_class == "fungal",        na.rm = TRUE), post_fung)
 ) |>
   gt() |>
@@ -145,7 +145,7 @@ pathogen_colours <- c(
   fungal        = "#5B7A99"
 )
 
-study_df <- es_mort |>
+study_df <- es_strata(es_mort) |>
   filter(pathogen_class %in% pathogen_classes) |>
   mutate(
     or      = exp(yi),
@@ -326,3 +326,5 @@ if (n_distinct(es_src_bin$is_mixed) == 2 && nrow(es_src_bin) >= 8) {
   cat("Insufficient data for binary meta-regression after excluding unknowns.")
 }
 ```
+
+<!-- data-stamp: 6c0c7e9a12b8 -->

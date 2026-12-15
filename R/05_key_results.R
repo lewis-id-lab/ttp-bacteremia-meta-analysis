@@ -18,7 +18,6 @@ if (!exists("pooled_summary", mode = "function")) source("R/02_fit_models.R")
   base <- post("fit_base")
   gneg <- post("fit_gram_neg")
   gpos <- post("fit_gram_pos")
-  pb   <- post("fit_pb")
 
   rma_mort <- metafor::rma(yi = yi, sei = sei, data = es_mort, method = "REML")
   tf <- metafor::trimfill(rma_mort)
@@ -36,7 +35,6 @@ if (!exists("pooled_summary", mode = "function")) source("R/02_fit_models.R")
     base_pi        = sprintf("%.2f to %.2f", base$pi_OR[1], base$pi_OR[2]),
     gneg           = or_cri(gneg),
     gpos           = or_cri(gpos),
-    pb             = or_cri(pb),
     tf             = sprintf("%.2f (95%% CI, %.2f to %.2f)",
                              exp(tf$beta[1]), exp(tf$ci.lb), exp(tf$ci.ub))
   )

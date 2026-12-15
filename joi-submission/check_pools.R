@@ -1,0 +1,16 @@
+suppressMessages({source("R/01_prepare_data.R")})
+x <- "data/TTP_MetaAnalysis_Extraction_Complete_v4.xlsx"
+es <- prepare_effect_sizes(x); m <- es_for_outcome(es, "mortality")
+cat("primary n_studies:", attr(es, "n_studies"), "\n")
+print(as.data.frame(attr(es, "removed")))
+cat("mortality ES:", nrow(m), "studies:", dplyr::n_distinct(m$study_id), "\n")
+cat("held back:", attr(m, "stratum_only")$study_id, "\n")
+cat("GP ES (strata):", sum(es_strata(m)$pathogen_class == "gram_positive", na.rm = TRUE),
+    " GP ES (pooled set):", sum(m$pathogen_class == "gram_positive", na.rm = TRUE), "\n")
+cat("any removed left:", any(c("Hsieh2022","Minejima2019","Zhang2020","Edwards2025") %in% es$study_id), "\n")
+pb <- es_for_outcome(es, "persistent_bacteremia"); cat("PB ES:", nrow(pb), paste(pb$study_id, collapse = ", "), "\n")
+inc <- suppressMessages(prepare_effect_sizes(x, include_inclusive_pool = TRUE)); mi <- es_for_outcome(inc, "mortality")
+cat("sensitivity n_studies:", attr(inc, "n_studies"), " mortality ES:", nrow(mi), "studies:", dplyr::n_distinct(mi$study_id), "\n")
+cat("mortality ES without pathogen class:", sum(is.na(m$pathogen_class)), " without cutpoint:", sum(is.na(m$ttp_cutpoint_hours)), "\n")
+print(table(es_strata(m)$pathogen_class, useNA = "ifany"))
+cat("blank-arm mortality studies now classified:\n"); print(as.data.frame(es_strata(m)[es_strata(m)$study_id %in% c("Blackberg2022","Blackberg2023","Laupland2022","Laupland2024"), c("study_id","arm_id","pathogen_class","ttp_cutpoint_hours")]))

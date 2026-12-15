@@ -211,3 +211,197 @@ Unchanged: 355 sought, 53 not retrieved, 302 assessed, 259 excluded, 43 new stri
 
 **Not verified.** Nothing was rendered or refitted in this session. The PRISMA figure was not redrawn and its boxes still show the May 2026 flow; the rescreen is described in the text and caption only. The QUIPS ratings entered for Huang2014 are an automated first rating. No human screened titles and abstracts. The 494 deferred reports outside the keyword filter were not screened. The AI declaration still needs the tool and version used for the May 2026 screening and extraction; the Methods currently name Claude Fable 5.2 for the May 2026 abstract adjudication, which should be checked against the tool actually used then.
 
+
+
+## 2026-12-11 — Verification of included studies: removals and overlapping cohorts
+
+Decided by R.E.L. after a pre-submission review of the Journal of Infection draft.
+
+- **Hsieh2022 removed.** It is a systematic review and meta-analysis; its pooled OR (2.98) had been
+  entered as a primary mortality effect size, double-counting its component studies.
+- **Minejima2019 removed.** Checked against the PDF: patients are grouped by duration of bacteremia
+  (short 1-2 d, n = 555; intermediate 3-6 d; prolonged >= 7 d), not by time to positivity. The "72 h
+  cutpoint" row was a duration contrast. Removed from mortality and persistent-bacteremia pools;
+  the Gram-positive cutpoint sensitivity analysis that excluded it was deleted as redundant.
+- **Zhang2020 removed.** Research Square preprint (rs-42504) of Zhang2021; same 509 patients, same
+  adjusted OR (2.64, 1.28-5.44).
+- **Edwards2025 reclassified as a companion report of Laupland2024.** Same Queensland 2000-2019
+  cohort (its Methods state the selection criteria are identical); no effect size. Not counted as a study.
+- **Laupland2022 used in Gram-positive models only.** It is the S. aureus subset of the Laupland2024
+  cohort. The overall model uses Laupland2024 only.
+- **Blackberg2022 and Blackberg2023 kept.** Different organisms (S. pyogenes, S. dysgalactiae), so
+  the cohorts do not overlap.
+
+Implementation: flags `[EXCLUDED: ...]`, `[COMPANION_OF: ...]`, `[STRATUM_ONLY_OF: ...]` in
+`tbl_study$notes`, handled in `R/01_prepare_data.R` (`prepare_effect_sizes()`, `es_for_outcome()`,
+`es_strata()`). Primary pool 100 -> 96 studies; sensitivity pool 141 -> 137.
+
+
+## 2026-12-11 — Methods statements settled (author answers)
+
+Answers given by R.E.L. in the session of 2026-12-11:
+
+- **PubMed strategy run on 2026-05-22:** the two-block strategy (population AND time to positivity,
+  no outcome block, animal-only records excluded). The three-block MeSH strategy was removed from the appendix.
+- **Full-text assessment of the 302 reports:** by a language model agent; two authors (R.E.L., F.P.)
+  checked the 43 included reports and their extractions. The 259 exclusions were not checked by a human.
+- **PROSPERO CRD420261398553:** registered 2026-05-18, before the searches of 2026-05-22.
+- **Embase, Web of Science, CENTRAL strings:** each block was a separate search row combined with AND;
+  the appendix now shows the blocks in brackets.
+- **Model used in May 2026** (abstract adjudication, full-text assessment, extraction, verification): Claude Opus 4.7.
+- Non-English reports were excluded at full-text retrieval; now stated in the Methods and appendix.
+- Appendix Table 3 caption now gives 780 unique tier 1-2 reports (was 814); the note on earlier draft counts was removed.
+
+Still inconsistent: the manuscript and appendix Table 5 give 144 tier 1-2 reports among the 355 sent to
+full text; stage 4 of the appendix gives 154. The two counts use different de-duplication rules.
+
+**Tier 1-2 reports in the full-text pool (R.E.L., 2026-12-11):** report 144, the count made when the
+pool was assembled (manuscript, appendix Table 5). Stage 4 no longer states 154; it gives 780 unique
+reports and 626 deferred, with a note that the two counts use different merging and do not sum exactly.
+Also confirmed by R.E.L.: Claude Opus 4.7 for all May 2026 steps; the AI declaration as drafted;
+"two authors (R.E.L., F.P.)" checked the 43 included reports.
+
+**Source of the 57 baseline studies (R.E.L., 2026-12-11):** the preliminary screen combined the studies
+in the previous meta-analysis (Hsieh2022) with a preliminary semantic search on elicit.com; two were
+hand-searched (Alvarez2012, Peri2026). Now stated in the Methods and appendix Table 1.
+
+## 2026-12-14 — Human verification samples returned
+
+R.E.L. states that he and F.P. each completed their verification worksheet separately
+(`verification/TTP_verification_Lewis.xlsx`, `_Pangallo.xlsx`; merged in `TTP_verification_merged.xlsx`).
+
+- Full text: 60 sampled exclusions, 59 valid (FT033 void: worksheet showed the wrong title; Ben-Ami 2008
+  still to be assessed). No exclusion overturned to strict inclusion by either reviewer. The 9 reports
+  marked inclusive-only are already in the sensitivity pool. Both assessed 52; agreement 88.5%, kappa 0.45.
+- Title/abstract: 250 sampled rejections (148 title only). Agreement 96.8%, kappa 0.62. Fifteen taken
+  forward by either reviewer; two already read in the December rescreen. Of the other 13, ten were
+  checked against their PubMed abstracts by the assistant (not a human check) and appear ineligible;
+  TA245, TA225, TA032 and TA080 have no abstract available and remain to be read.
+
+**Ben-Ami 2008 added to the sensitivity pool (R.E.L., 2026-12-14).** Full text read: mortality (35/64) and
+duration of candidemia are compared by TTP (30 h cutoff) in the text, null, with no counts or estimate.
+The May 2026 exclusion reason ("no clinical outcome") was wrong. Inclusive criterion only; no effect size;
+sensitivity pool 137 -> 138. Chen 2011 (letter, differential TTP, outcome catheter removal) and Kahraman
+2025 (culture positivity at any site within 48 h of ICU admission, not TTP; full text in Turkish) confirmed
+ineligible. The remaining 22 "no outcome" full-text exclusions are to be checked by both investigators
+(`verification/TTP_no_outcome_check_*.xlsx`), because that category was never rescreened for the inclusive pool.
+
+**No-outcome check returned (2026-12-14).** R.E.L. and F.P. each excluded all 22 remaining "no clinical
+outcome" full-text exclusions (22/22 agreement on the decision). Verification is described in the Methods,
+the limitations and appendix section 1.8 (stage 6). Not done: TA225 (Barnes 1988) and TA080 (meeting
+abstract) were not retrieved; the 494 deferred records remain unscreened. The eleven title/abstract
+follow-ups were read by the assistant (PubMed abstracts; full text for Kahraman 2025 and Chen 2011) and
+have not been separately confirmed by an author.
+
+## 2026-12-14 — Zouggari2022 direction corrected; reported estimates need a direction and scale check
+
+- **Zouggari2022** (R.E.L. confirmed against the PDF): the paper reports 0.24 (0.07-0.84) for TTP >= 30 h
+  versus < 30 h. The workbook row now stores the reciprocal, 4.17 (1.19-14.29). Refit: pooled OR 2.13 -> 2.19
+  (1.79-2.72); Gram-negative 2.93 -> 3.17 (2.33-4.38); sensitivity pool 1.97 -> 2.02.
+- **Nunes2013** checked against the PDF: entered correctly (longer TTP associated with death in C. albicans).
+- **Open, not yet fixed.** `verification/TTP_reported_estimates_direction_check.xlsx` lists all 32 pooled rows
+  that come from a reported estimate. From the extraction notes: 8 studies (10 rows) are per-hour or per-day
+  estimates entered as dichotomous, several for longer TTP (direction inverted): Tsai2025, Chavez2022,
+  Recio2020, Taur2010, Willmann2013, Balaji2024, and probably Hamilton2021 and Paquette2021. Others are not
+  a TTP exposure or not a review outcome (Cheng2022 septic shock; Thorburn2025 days of positive cultures;
+  Wong2016_a/b treatment contrasts; Barr2022 ordinal bacillary load). Nine rows record no comparison.
+  The Methods sentence "No estimates expressed per hour of TTP were pooled" is therefore false as it stands.
+- **Render mechanics.** `freeze: auto` ignored the workbook change, so the first rebuild showed stale numbers.
+  `joi-submission/run_refit.sh` now writes a data-stamp comment (hash of workbook and R code) at the end of each
+  .qmd so that a data change forces re-execution in every output format.
+
+**Reported estimates checked against the PDFs (assistant, 2026-12-14; awaiting author confirmation).**
+`verification/TTP_reported_estimates_checked.xlsx` lists 26 studies. Proposed, not yet applied: remove Ji2020
+(OR is for BSI vs no BSI; no TTP) and Cheng2022 (pediatric; septic shock); remove the Barr2022 effect size
+(ordinal composite); Rolo2022 value was taken from the wrong table row (TTP <=16 h is aOR 2.27, 1.21-4.25;
+2x2 80/195 vs 26/133); Willmann2013 entered as per-hour HR although a dichotomous result exists (TTP <=18 h,
+2x2 22/53 vs 3/21); per-hour or per-day estimates in Hamilton2021, Recio2020, Chavez2022, Taur2010, Balaji2024,
+Tsai2025 to be taken out of the dichotomous pool; Peri2026 out of the persistent-bacteremia pool; Hou2023 one
+contrast entered twice; Bae2021 is an E. coli subgroup result. PDFs not found: Tsai2025, Paquette2021, Laupland2024.
+
+**Reported estimates: author decisions applied (2026-12-14, evening).** R.E.L. returned
+`TTP_reported_estimates_checked.xlsx` with "agree" on all rows except Paquette2021 and Laupland2024
+(PDFs supplied instead) and Wong2016_b (left blank; treated like Wong2016_a, to be confirmed).
+- Laupland2024 PDF: OR 1.43 is TTP <10 h (first quartile) versus quartiles 2-4, adjusted. Kept as entered.
+  Crude counts exist (2606/17879 vs 7964/67062, OR 1.27) but were not substituted; open question.
+- Paquette2021 PDF: OR 1.01 (0.93-1.09) is per hour of TTP (linear term). Not pooled.
+- Excluded studies (tbl_study notes `[EXCLUDED: ...]`): Ji2020, Cheng2022, SantosPatarroyo2025.
+- New outcome-row flag `[NOT_POOLED: reason]` (handled in R/01_prepare_data.R): Barr2022, Peri2026,
+  Thorburn2025 (days-positive row), Hou2023 (adjusted duplicate), Balaji2024 (per day), Wong2016_a/b.
+- Per-hour rows: values moved from effect_estimate to or_per_hour fields (Hamilton2021, Recio2020 x2,
+  Chavez2022 x2, Taur2010, Tsai2025, Paquette2021, Willmann2013 per-hour row). es_for_outcome() now holds
+  per-unit effect sizes out of every pooled set (they had been pooled in fit_base as "continuous_per_hour").
+- Rolo2022: events 80/195 and 26/133 entered (derived from reported percentages); estimate corrected to 2.27.
+- Result: primary pool 93 studies; mortality 56 effect sizes from 44 studies; sensitivity pool 135.
+  Pooled OR 2.44 (1.98-3.04), I2 45%, PI 0.81-7.49; GN 3.36 (2.63-4.48); GP 1.89 (1.31-2.77);
+  GP/GN ratio 0.58 (0.40-0.87); trim-and-fill 1.86; sensitivity 2.23 (1.83-2.77).
+- Persistent bacteremia: only Ok2013 and Khatib2005 remain as short-vs-long contrasts; no pooled model.
+  fit_pb caches moved to _brms_cache/_retired/. Figure 6 (PB forest) removed from the manuscript.
+- Open: Ok2013 persistent-bacteremia row is internally inconsistent (2x2 9/31 vs 22/36 gives OR 0.26;
+  reported OR 14.57). Not checked against the PDF. 2x2-derived rows have not been audited.
+
+**2x2 rows checked against the PDFs (assistant, 2026-12-14, evening; awaiting author confirmation).**
+`verification/TTP_2x2_rows_checked.xlsx`. Of the 47 2x2-derived mortality effect sizes in the primary pool:
+26 match the paper; 10 are not a TTP contrast or not mortality (Ok2013, Turkeltaub2024, Kahn2021 x2, Rojas2013,
+IrigoyenSierakowski2024, Fenoll2022, Chen2018 composite row, Jayabalakrishnan2022 septic-shock row,
+PerezRodriguez2024); 4 have wrong counts (Zhang2021, Blackberg2022, Blackberg2023, Alvarez2012); Keighley2023
+compares day 1 with day 5 only; 6 could not be checked (no PDF: Liao2009, Deguchi2024, Kim2010, Savithri2011,
+Chen2023, Peralta2007). Also: Laupland2022 row is single vs multiple culture sets, not TTP; Ok2013 persistent
+bacteremia 2x2 is entered by outcome group (should be 9/12 vs 22/55); the clearance rows (Melling2019,
+Irigoyen, Mandolfo2020) do not support a pooled estimate; sensitivity-pool surrogate rows (Steuber2021, Xu2026,
+Zhang2017, Zhang2024) are not TTP groups. Nothing applied yet.
+Appendix layout: Supplementary_material.docx converted with LibreOffice; tables 5 and 6 fit the portrait page.
+
+**2x2 audit applied (2026-12-15).** R.E.L. returned `TTP_2x2_rows_checked.xlsx` with "agree" on every row and
+supplied PDFs for Kim2010, Deguchi2024, Peralta2007, Chen2023 and Tsai2025.
+- Not pooled (`[NOT_POOLED]`): Ok2013 mortality, Turkeltaub2024, Kahn2021 x2, Rojas2013, IrigoyenSierakowski2024 x2,
+  Fenoll2022, Chen2018 composite row, Jayabalakrishnan2022 septic-shock row, PerezRodriguez2024, Keighley2023
+  (assistant's choice between the two options offered: per-day estimate, extremes only), Melling2019 x2,
+  Steuber2021 x2, Xu2026, Zhang2017, Zhang2024.
+- Counts corrected: Zhang2021 25/63 vs 48/252; Blackberg2022 17/93 vs 11/193; Blackberg2023 16/71 vs 14/216;
+  Alvarez2012 23/98 vs 16/128; Peralta2007 19/144 vs 10/315; Deguchi2024 27/172 vs 13/49 (reported OR inverted to
+  short vs long); Chen2023 7/24 vs 5/77 at 11 h, derived from Figure 2 (n and % per TTP group); Ok2013 persistent
+  bacteremia 9/12 vs 22/55.
+- Kim2010: counts correct for TTP <=12 h; arm_id "TTP>48h" changed to "all"; reported OR (for >48 h) removed.
+- Laupland2022 row replaced by the S. aureus rows of Laupland 2024 Table 1 (834/3614 vs 1789/12015), cutpoint 11 h.
+- Tsai2025 PDF: per-hour only; per-hour fields now hold TTP (0.97, 0.94-0.99) and not modified TTP.
+- Liao2009 and Savithri2011 confirmed from PubMed abstracts only.
+- R/01_prepare_data.R: outcome arms without their own population row now take the study's only arm for the
+  population/TTP join (pathogen class and cutpoint had been missing for these).
+- Clearance: only Mandolfo2020 remains; no pooled model (fit_clr cache moved to _brms_cache/_retired/).
+- Result: mortality 45 effect sizes from 36 studies. Pooled OR 2.53 (2.03-3.22), I2 48%, PI 0.85-7.82;
+  GN 3.21 (2.55-4.19); GP 1.98 (1.34-3.03); ratio 0.64 (0.44-0.94); trim-and-fill 1.99 (1.59-2.48);
+  sensitivity 2.43 (1.96-3.04); cutpoint slope -0.049 (-0.083 to -0.015), similar at <=24 h.
+- Open: studies that now contribute no effect size are still counted among the 93 (see reply of this date).
+
+**Studies without a pooled effect size (assistant, 2026-12-15; awaiting author confirmation).**
+53 of the 93 primary-pool studies contribute no effect size to any pooled model. Proposed grouping in
+`verification/TTP_studies_without_effect_size.xlsx`: 9 probably extractable (Martinez2006 confirmed from PDF:
+11/40 vs 9/145), 9 per-hour or per-day only, 10 association reported without an estimate, 25 with no review
+outcome analysed against TTP or outside the population (would leave 68 primary studies). Based mostly on
+extraction notes. Nothing applied. Status document: https://claude.ai/artifact/5vzAnKi6vaA9Rh2x3VqX81
+
+**Studies without an effect size: decisions applied (2026-12-15).** R.E.L. returned
+`TTP_studies_without_effect_size.xlsx` (agree on all rows marked; seven "read PDF" rows left blank) with PDFs for
+Ljungquist2025, Michelson2021, MartinGutierrez2017, Maillart2012, Hsu2014 and Cubuk2026.
+- Effect sizes added: Martinez2006 11/40 vs 9/145; Hsu2014 22/54 vs 13/33 (first TTP <12 h; persistent SAB cohort);
+  Michelson2021 three arms (E. faecalis 6/18 vs 3/36 at 4.35 h; VSEfm 20/53 vs 16/82 at 10.05 h; VREfm 11/26 vs 10/29
+  at 11.55 h; population and TTP rows added per arm); MartinGutierrez2017 HR 2.10 (1.01-4.36, CI from SE 0.373).
+- Not extractable on reading: Ljungquist2025 (non-linear model only; kept in primary pool), Maillart2012 (ROC table
+  internally inconsistent; mortality p-value only), Cubuk2026, Fenoll2022, Lambregts2017, Comba2024, Gavronski2020.
+- `[EXCLUDED]` (24): Deas2025, Simos2022, Berge2023, Stromdahl2025, Tonizzo2026, Kahn2021, PerezRodriguez2024, Lin2018,
+  Kassis2009, Osaki2020, Jerwood2012, Lambregts2019, Melling2019, Peri2026, Thorburn2025, IrigoyenSierakowski2024,
+  Choi2012, Turkeltaub2024, Huang2013, Yang2024, Barr2022, Sossen2026, Thornley2024, MartinGutierrez2016.
+- `[INCLUSIVE_ONLY]` (15): Maillart2012, Krus2021, Ishikawa2025, Oldberg2021, Aldemir2026, He2024, Sunnerhagen2026,
+  Rojas2013, Peralta2006, and, without an explicit author decision, Fenoll2022, Lambregts2017, Comba2024,
+  Gavronski2020, Cubuk2026, Ning2016 (Ning moved here from "not eligible": it reports ROC analysis for mortality).
+- Result: primary pool 54 studies (44 with a pooled effect size, 10 per-hour/per-day/non-linear only); sensitivity
+  pool 111. Mortality 51 effect sizes from 40 studies: OR 2.49 (2.03-3.13), I2 46%, PI 0.86-7.42; GN 3.27
+  (2.59-4.24); GP 1.94 (1.40-2.79); ratio 0.62 (0.43-0.89); trim-and-fill 2.02 (1.65-2.48); sensitivity 2.41 (1.98-2.97).
+- 2026-12-15 10:40: R.E.L. confirmed in chat the six studies moved to the sensitivity pool without a marked decision
+  (Fenoll2022, Lambregts2017, Comba2024, Gavronski2020, Cubuk2026, Ning2016) and Hsu2014 in the mortality pool.
+- 2026-12-15 10:42: R.E.L.: Laupland2024 uses the crude 2x2 (2606/17879 vs 7964/67062); cutpoint 10 h entered.
+- 2026-12-15 10:52: R.E.L.: Savithri2011 removed (population criterion). Primary pool 53, sensitivity pool 110.
+- 2026-12-15 11:01: R.E.L. agreed to revise the Methods sentence on author verification and to the limitations wording.
+  index.qmd (Data extraction paragraph, limitations, AI declaration) and appendix.qmd (Full-text assessment paragraph,
+  PRISMA checklist item 9) revised accordingly.

@@ -275,9 +275,9 @@
         <a xlink:title="Total studies included in review">
           <polygon fill="#dcdcdc" stroke="#dcdcdc" points="590.5,-108 338.5,-108 338.5,-36 590.5,-36 590.5,-108"/>
           <text text-anchor="middle" x="464.5" y="-87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Total studies included in review</text>
-          <text text-anchor="middle" x="464.5" y="-75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">(n = 100)</text>
+          <text text-anchor="middle" x="464.5" y="-75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">(n = 53)</text>
           <text text-anchor="middle" x="464.5" y="-63" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">Reports of total included studies</text>
-          <text text-anchor="middle" x="464.5" y="-51" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">(n = 100)</text>
+          <text text-anchor="middle" x="464.5" y="-51" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#000000">(n = 53)</text>
         </a>
       </g>
     </g>
