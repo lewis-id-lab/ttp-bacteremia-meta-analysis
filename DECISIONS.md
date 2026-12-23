@@ -461,3 +461,25 @@ Full table: `verification/results_before_after_2026-12-23.csv`. No model had div
 **Outdated numbers found.** The dose-response captions and labels in `notebooks/mortality-analysis.qmd` were typed by hand and were already out of date before this change (Gram-negative 0.44 per doubling of TTP, 11 studies; the data before this change gave 0.43 and 15 studies). They are now computed: Gram-negative 0.42 (0.37 to 0.48), Gram-positive 0.67 (0.63 to 0.72).
 
 **Not verified / not done.** The new values were entered by Claude and await checking by R.E.L.; those for Chen 2018 were supplied by the full-text review and its PDF was not opened. Figure 1 and its captions still show 53 and 109 and wait for the PRISMA counts. The Discussion still says that sample checks found no study wrongly excluded from the primary pool; Yang 2024 was added to the primary pool only at full-text adjudication, so the authors should check that sentence. `joi-submission/` was not rebuilt. The previous fits and workbook are kept locally in `_brms_cache/_archive_before_2026-12-23/`.
+
+## 2026-12-23 (evening) — Escudero 2022 added; three studies reinstated as inclusive only; Figure 1 redrawn
+
+**Decisions (R. E. Lewis, 2026-12-23, "Yes I agree with the recommendations for 1-4").** Escudero 2022 enters the primary pool. Both Lai 2011 letters stay out (they were never in the workbook). Strömdahl 2025, Kahn 2021 and Pérez-Rodríguez 2024 move from excluded to inclusive only. Turkeltaub 2024 stays excluded. Pools: 55 primary, 24 inclusive only, 79 in all, identical study by study to `TTP_PRISMA_2020_flow_v6.xlsx`.
+
+**What was done.** Escudero 2022 was entered from the PDF: in-hospital deaths 71/297 (TTP ≤19.1 h) and 18/108 (>19.1 h); adjusted HR 1.81 (1.08 to 3.05) is in the notes, and the 2×2 counts are pooled, as for the other studies. The pathogens are not reported, so it does not enter the Gram-specific models. Chen 2018 persistent bacteremia (5/37, 7/169, p = 0.043) was confirmed against the PDF. Savithri 2011 is now recorded as not retrieved. The three reinstated studies add no poolable effect size: their estimates concern endocarditis or a composite outcome.
+
+**Results, all models refitted.**
+
+| Result | 53 / 109 studies (start of day) | 54 / 75 | 55 / 79 (now) |
+|---|---|---|---|
+| Mortality effect sizes (studies) | 50 (39) | 51 (40) | 52 (41) |
+| Pooled OR (95% CrI) | 2.48 (2.01 to 3.11) | 2.51 (2.03 to 3.16) | 2.48 (2.02 to 3.10) |
+| 95% prediction interval | 0.84 to 7.58 | 0.85 to 7.67 | 0.85 to 7.67 |
+| Gram-negative OR | 3.27 (2.59 to 4.24) | 3.35 (2.67 to 4.29) | 3.35 (2.67 to 4.29) |
+| Gram-positive OR | 1.88 (1.33 to 2.73) | 1.88 (1.33 to 2.73) | 1.88 (1.33 to 2.73) |
+
+`verification/results_before_after_2026-12-23.csv` compares the start of the day with now; the file ending in `_escudero` compares the last two columns. No divergent transitions; no Rhat above 1.01.
+
+**Figure 1.** `R/04_prisma_flow.R` was rewritten to draw the flow from `data/prisma_counts.csv` (the Counts sheet of the v6 workbook) and stops if the counts do not add up or disagree with `data/study_selection.csv`. Items still open are drawn in orange, including 64 reports with no full-text assessment on file.
+
+**Not done.** The study-selection text in `index.qmd` (Methods, limitations), `notebooks/methods.qmd` and appendix section 1.8 still describes the earlier flow (4,605 records screened, 3,254 unique, 355 reports sought, no dual human screening) and does not match Figure 1. `joi-submission/` was not rebuilt.

@@ -102,7 +102,7 @@ cat(sprintf("Adding the %d studies that met only the inclusive criterion: **OR =
 
 Bloodstream infections are associated with significant morbidity and mortality. Time-to-positivity (TTP) — the interval between blood culture incubation start and detection of bacterial growth — has been proposed as a prognostic marker. Faster growth (shorter TTP) reflects higher bacterial burden or pathogen virulence, hypothesised to predict worse clinical outcomes.
 
-The primary pool was assembled from 57 studies identified in a preliminary feasibility screen and 43 reports from the May 2026 search that met the strict criterion (a quantitative association between TTP and a review outcome). Verification of these 100 studies against their source reports removed 32 and moved 15 to the sensitivity pool. The final full-text adjudication of December 23, 2026 added one (Yang 2024), leaving `{r} n_studies` in the primary pool. The sensitivity pool (`{r} n_studies_i` studies) adds the studies that met only the inclusive criterion (TTP and an outcome reported in the same cohort, even without an extractable effect estimate).
+The primary pool was assembled from 57 studies identified in a preliminary feasibility screen and 43 reports from the May 2026 search that met the strict criterion (a quantitative association between TTP and a review outcome). Verification of these 100 studies against their source reports removed 32 and moved 15 to the sensitivity pool. The final full-text adjudication of December 23, 2026 added two (Yang 2024 and Escudero 2022), leaving `{r} n_studies` in the primary pool. The sensitivity pool (`{r} n_studies_i` studies) adds the studies that met only the inclusive criterion (TTP and an outcome reported in the same cohort, even without an extractable effect estimate).
 
 # Methods
 
@@ -1280,4 +1280,4 @@ All analyses are reproducible from this Quarto project:
 sessionInfo()
 ```
 
-<!-- data-stamp: 657a6759bb86 -->
+<!-- data-stamp: 8bc60235b4f6 -->

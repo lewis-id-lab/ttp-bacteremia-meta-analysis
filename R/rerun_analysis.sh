@@ -7,7 +7,8 @@
 #
 # The committed workbook and the current fits are first archived under
 # _brms_cache/_archive_<date-time>/ (not in the repository).
-# Not rebuilt here: Figure 1 (R/04_prisma_flow.R) and the journal package (submit_joi.sh).
+# Figure 1 is redrawn from data/prisma_counts.csv, which must agree with the selection.
+# Not rebuilt here: the journal package (submit_joi.sh).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 WB=data/TTP_MetaAnalysis_Extraction_Complete_v4.xlsx
@@ -19,6 +20,7 @@ cp -a _brms_cache/primary _brms_cache/sensitivity "$ARCHIVE/"
 git show "HEAD:$WB" > "$ARCHIVE/$(basename "$WB")"
 
 uv run --quiet --with openpyxl python R/apply_selection.py
+MAKE_PRISMA=1 Rscript R/04_prisma_flow.R
 
 # Quarto re-executes a document only when its source changes, so stamp each one with a hash of
 # the data and code (same rule as joi-submission/run_refit.sh).

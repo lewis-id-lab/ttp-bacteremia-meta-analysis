@@ -53,6 +53,7 @@ Yang2024,R0181,primary,,2026-12-23,Confirmed by R.E.L. 2026-12-23 after the PDF 
 Zhang2016,R0907,primary,,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
 Zhang2021,R0793,primary,,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
 Zouggari2022,R0335,primary,,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
+Escudero2022,R0724,primary,,2026-12-23,Agreed by R.E.L. 2026-12-23 (items 1-4); TTP_PRISMA_2020_flow_v6.xlsx
 Aldemir2026,R0169,inclusive,,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
 BenAmi2008,R1075,inclusive,,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
 Comba2024,R0152,inclusive,,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
@@ -74,6 +75,9 @@ Ratzinger2016,R0837,inclusive,,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study p
 Rojas2013,R1072,inclusive,,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
 Sunnerhagen2026,R0481,inclusive,,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
 Wang2023,R0039,inclusive,,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
+Stromdahl2025,R0172,inclusive,,2026-12-23,Agreed by R.E.L. 2026-12-23 (items 1-4); TTP_PRISMA_2020_flow_v6.xlsx
+Kahn2021,R0785,inclusive,,2026-12-23,Agreed by R.E.L. 2026-12-23 (items 1-4); TTP_PRISMA_2020_flow_v6.xlsx
+PerezRodriguez2024,R0165,inclusive,,2026-12-23,Agreed by R.E.L. 2026-12-23 (items 1-4); TTP_PRISMA_2020_flow_v6.xlsx
 Ahn2023,R0386,excluded,Not bloodstream infection,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
 Ali2026,R0269,excluded,"Paediatric only, or adult data not separable",2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
 Arendrup2011,R1005,excluded,"Paediatric only, or adult data not separable",2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
@@ -113,3 +117,4 @@ Yanai2018,R0847,excluded,TTP used only for a case definition or to tell contamin
 YangE2024,,excluded,no TTP analysis in the paper (PDF checked) (author decision 2026-12-15),2026-12-15,"DECISIONS.md, 2026-12-15"
 Zhang2017,R0740,excluded,Overlapping cohort or duplicate report,2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
 Zhang2024,R1825,excluded,"TTP not from start of incubation, or system not continuously monitored",2026-12-23,"TTP_PRISMA_2020_flow_v2.xlsx, Study pools"
+Savithri2011,R1155,excluded,full text could not be retrieved,2026-12-23,"TTP_PRISMA_2020_flow_v6.xlsx, not retrieved after a direct attempt by R.E.L."

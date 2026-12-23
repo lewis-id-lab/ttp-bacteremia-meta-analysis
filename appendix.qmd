@@ -442,14 +442,19 @@ This left 53 studies in the primary pool and 109 in the sensitivity pool, after 
 adjudicated and the pools were changed as follows. The complete list, with the reason for each
 exclusion, is in `data/study_selection.csv`.
 
-- *Added to the primary pool (1).* Yang 2024 (Yong-Ye Yang, *Virulence* [@Yang2024]): 196 adults with
+- *Added to the primary pool (2).* Yang 2024 (Yong-Ye Yang, *Virulence* [@Yang2024]): 196 adults with
   *Klebsiella pneumoniae* bacteremia and intra-abdominal infection; 30-day deaths 19/87 with TTP ≤12 h
   and 5/109 with TTP >12 h. The cut-off was chosen from the same data. This is a different report from
-  the Yang 2024 removed at stage 8; the two had been recorded under one name.
-- *Added to the inclusive-only studies (3).* Huang 2013 [@Huang2013], removed at stage 8 because
+  the Yang 2024 removed at stage 8; the two had been recorded under one name. Escudero 2022
+  [@Escudero2022]: 405 adults with sepsis and a positive blood culture; in-hospital deaths 71/297 with
+  TTP ≤19.1 h and 18/108 with TTP >19.1 h. This cut-off was also chosen from the same data.
+- *Added to the inclusive-only studies (6).* Huang 2013 [@Huang2013], removed at stage 8 because
   mortality was given by *Candida* species, also states that TTP was not associated with 30-day
   mortality (p > 0.05), without an estimate. Wang 2023 [@Wang2023] and Ratzinger 2016 [@Ratzinger2016]
-  report TTP and mortality in the same cohort without relating them.
+  report TTP and mortality in the same cohort without relating them. Strömdahl 2025 [@Stromdahl2025],
+  Kahn 2021 [@Kahn2021] and Pérez-Rodríguez 2024 [@PerezRodriguez2024], removed at stage 8, were
+  reinstated: they relate TTP to endocarditis, or to a composite of death and recurrence, and report
+  mortality, but give no effect estimate of TTP for a review outcome.
 - *Removed from the inclusive-only studies (38).* TTP not measured from the start of incubation, or
   system not continuously monitored (13); pediatric patients only, or adult data not separable (11);
   not bloodstream infection (4); TTP not measured (3); TTP used only for a case definition or to
@@ -459,7 +464,10 @@ exclusion, is in `data/study_selection.csv`.
 One outcome was also added for a study already in the primary pool: persistent bacteremia in Chen 2018
 [@Chen2018], 5/37 with TTP <10 h and 7/169 with TTP ≥10 h.
 
-This left 54 studies in the primary pool and 75 in the sensitivity pool. None of the 21
+Savithri 2011, removed at stage 8, is now recorded as not retrieved, because its full text could not be
+obtained and the reason given at stage 8 could not be confirmed.
+
+This left 55 studies in the primary pool and 79 in the sensitivity pool. None of the 24
 inclusive-only studies has an effect size that can be pooled, so the primary and sensitivity models of
 mortality use the same data.
 

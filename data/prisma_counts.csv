@@ -1,0 +1,51 @@
+item,n
+identified_total,6014
+identified_Embase,2877
+identified_Scopus,1649
+identified_PubMed_MEDLINE_,1250
+identified_Web_of_Science_Core_Collection,237
+identified_register,1
+duplicates_covidence,1409
+covidence_export,4605
+duplicates_ledger,1563
+unique_reports,3042
+excluded_automation,1903
+screened_two_human,624
+screened_elicit_llm,350
+screened_earlier_lists,49
+screened_116,116
+screened,1139
+excluded_title_abstract,647
+sought,492
+not_retrieved_download_failed,12
+not_retrieved_no_assessment,64
+decision_pending,0
+assessed,416
+excluded_full_text,339
+"excluded_full_text: Ineligible design (review, case series <10, editorial, letter without data, protocol, conference abstract)",106
+"excluded_full_text: TTP not measured (duration of bacteraemia, time to antibiotics, transport or reporting time)",72
+"excluded_full_text: No review outcome (mortality, persistent bacteraemia, clearance, relapse)",57
+"excluded_full_text: Paediatric only, or adult data not separable",29
+excluded_full_text: Not bloodstream infection,20
+"excluded_full_text: TTP not from start of incubation, or system not continuously monitored",13
+excluded_full_text: Two reviewers gave different reasons,12
+"excluded_full_text: Follow-up or differential TTP only, no baseline TTP",8
+"excluded_full_text: Other, recorded individually",7
+excluded_full_text: TTP used only for a case definition or to tell contamination from infection,5
+excluded_full_text: Overlapping cohort or duplicate report,3
+excluded_full_text: Mycobacterial,3
+excluded_full_text: Laboratory or simulated-culture study,2
+excluded_full_text: TTP and outcome not reported in the same cohort,1
+excluded_full_text: Not English,1
+included_reports_databases,77
+other_assessed,7
+other_from_elicit,6
+other_source_unknown,1
+other_excluded,5
+"other_excluded: TTP not measured (duration of bacteraemia, time to antibiotics, transport or reporting time)",2
+other_excluded: Overlapping cohort or duplicate report,2
+"other_excluded: No review outcome (mortality, persistent bacteraemia, clearance, relapse)",1
+other_included,2
+studies_strict,55
+studies_inclusive,24
+studies_total,79
