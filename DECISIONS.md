@@ -433,3 +433,31 @@ Ljungquist2025, Michelson2021, MartinGutierrez2017, Maillart2012, Hsu2014 and Cu
 **What changed.** In `tbl_study` of the extraction workbook the notes of `Cabello2010` now begin `[EXCLUDED: duplicate entry of Sabatier2015; ...]`; this is the only cell changed (checked sheet by sheet against the previous file). Table 2.1 has 109 rows. The primary pool (53 studies, 70 effect sizes) and the sensitivity-pool effect sizes (80; 42 studies reporting mortality) are unchanged, so no model was refitted. `R/04_prisma_flow.R` now has `inclusive_rescreen = 39` and `sensitivity_pool = 109` and Figure 1 was redrawn; the figure captions in `index.qmd` and `notebooks/methods.qmd` and appendix section 1.8 (stage 5 table and the closing count) were updated.
 
 **Not verified / not done.** The extraction report gives the title filed under Cabello2010 as "Optimización en la técnica de medida de la presión ...", which is a different article from the PDF that was read; that report was therefore never assessed on its own text (assistant inference from the report, moderate confidence; the title suggests it is not about TTP). Nothing was rendered. `notebooks/mortality-analysis.qmd` still says "Including the 40 inclusive-pool studies" and "a previously-published meta-analysis that included 57 studies". The submission files under `joi-submission/` were not rebuilt.
+
+## 2026-12-23 — Final study selection applied; Chen 2018 persistent bacteremia added; full refit
+
+**Decisions (R. E. Lewis, 2026-12-23).** The adjudicated full-text selection defines the pools: 54 primary and 21 inclusive-only studies (75 in the sensitivity pool). Yang 2024 (Yong-Ye Yang, *Virulence*) enters the primary pool, Huang 2013 returns as inclusive only, Khatib 2006 stays out (overlaps Khatib 2005), Wang 2023 and Ratzinger 2016 enter as inclusive only, and 38 inclusive-only studies leave. The persistent bacteremia comparison in Chen 2018 (5/37 with TTP <10 h, 7/169 with TTP ≥10 h) is added. The selection is not final: Escudero 2022 is undecided.
+
+**Correction to 2026-12-15.** The `Yang2024` excluded on that date is a different report (Eunmi Yang, *Sci Rep* 2024, 10.1038/s41598-024-66520-0). Its rows in all four tables and its reference are renamed `YangE2024`; it stays excluded. `Yang2024` now means the *Virulence* paper.
+
+**What was done.** `data/study_selection.csv` is the list of pools; `R/apply_selection.py` writes it to the workbook flags; `R/rerun_analysis.sh` repeats the whole analysis after a change to either. New extractions are listed for checking in `verification/TTP_new_extractions_2026-12-23.xlsx`. The reference `Wong2016_b` had the title and DOI of `Wong2016_a` and was corrected; `Tonizzo2026` was added (both excluded studies).
+
+| Result | Before | After |
+|---|---|---|
+| Primary / sensitivity pool | 53 / 109 | 54 / 75 |
+| Mortality effect sizes (studies), primary | 50 (39) | 51 (40) |
+| Pooled OR (95% CrI) | 2.48 (2.01 to 3.11) | 2.51 (2.03 to 3.16) |
+| 95% prediction interval | 0.84 to 7.58 | 0.85 to 7.67 |
+| Gram-negative OR | 3.27 (2.59 to 4.24) | 3.35 (2.67 to 4.29) |
+| Gram-positive OR | 1.88 (1.33 to 2.73) | 1.88 (1.33 to 2.73) |
+| Pooled OR, sensitivity pool | 2.38 (1.95 to 2.96) | 2.51 (2.03 to 3.16) |
+
+Full table: `verification/results_before_after_2026-12-23.csv`. No model had divergent transitions or an Rhat above 1.01.
+
+**Consequence.** The four effect sizes that came only from inclusive-only studies (Chen 2015, Ahn 2023, Deliberato 2012 ×2) all left. The sensitivity pool now has the same mortality data as the primary pool, so that sensitivity analysis is no longer an independent check. The text says so; whether to keep the analysis is for the authors.
+
+**Persistent bacteremia stays unpooled (assistant's choice; to be confirmed).** Three effect sizes are now available, and `notebooks/clinical_failure.qmd` would have pooled them automatically. It no longer does: the definitions (≥7 days; ≥3 days; >3 days of appropriate antibiotics), organisms and effect measures (one risk ratio) differ.
+
+**Outdated numbers found.** The dose-response captions and labels in `notebooks/mortality-analysis.qmd` were typed by hand and were already out of date before this change (Gram-negative 0.44 per doubling of TTP, 11 studies; the data before this change gave 0.43 and 15 studies). They are now computed: Gram-negative 0.42 (0.37 to 0.48), Gram-positive 0.67 (0.63 to 0.72).
+
+**Not verified / not done.** The new values were entered by Claude and await checking by R.E.L.; those for Chen 2018 were supplied by the full-text review and its PDF was not opened. Figure 1 and its captions still show 53 and 109 and wait for the PRISMA counts. The Discussion still says that sample checks found no study wrongly excluded from the primary pool; Yang 2024 was added to the primary pool only at full-text adjudication, so the authors should check that sentence. `joi-submission/` was not rebuilt. The previous fits and workbook are kept locally in `_brms_cache/_archive_before_2026-12-23/`.

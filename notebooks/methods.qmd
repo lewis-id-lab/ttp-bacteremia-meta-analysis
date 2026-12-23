@@ -125,4 +125,4 @@ $$y_i \mid \text{SE}_i \sim \mathcal{N}(\mu + u_s,\, \text{SE}_i^2), \quad u_s \
 | `tidyverse` + `gt` + `patchwork` | Data wrangling, tables, layout |
 | `readxl` | Read workbook sheets |
 
-<!-- data-stamp: 6c0c7e9a12b8 -->
+<!-- data-stamp: 657a6759bb86 -->

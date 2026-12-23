@@ -102,7 +102,7 @@ cat(sprintf("Adding the %d studies that met only the inclusive criterion: **OR =
 
 Bloodstream infections are associated with significant morbidity and mortality. Time-to-positivity (TTP) — the interval between blood culture incubation start and detection of bacterial growth — has been proposed as a prognostic marker. Faster growth (shorter TTP) reflects higher bacterial burden or pathogen virulence, hypothesised to predict worse clinical outcomes.
 
-The primary pool was assembled from 57 studies identified in a preliminary feasibility screen and 43 reports from the May 2026 search that met the strict criterion (a quantitative association between TTP and a review outcome). Verification of these 100 studies against their source reports removed 32 and moved 15 to the sensitivity pool, leaving `{r} n_studies` in the primary pool. The sensitivity pool (`{r} n_studies_i` studies) adds the studies that met only the inclusive criterion (TTP and an outcome reported in the same cohort, even without an extractable effect estimate).
+The primary pool was assembled from 57 studies identified in a preliminary feasibility screen and 43 reports from the May 2026 search that met the strict criterion (a quantitative association between TTP and a review outcome). Verification of these 100 studies against their source reports removed 32 and moved 15 to the sensitivity pool. The final full-text adjudication of December 23, 2026 added one (Yang 2024), leaving `{r} n_studies` in the primary pool. The sensitivity pool (`{r} n_studies_i` studies) adds the studies that met only the inclusive criterion (TTP and an outcome reported in the same cohort, even without an extractable effect estimate).
 
 # Methods
 
@@ -761,6 +761,24 @@ calc_anchor <- function(dose_df_in) {
 anc_gneg <- calc_anchor(dose_df_gneg)
 anc_gpos <- calc_anchor(dose_df_gpos)
 
+# Numbers quoted in the dose-response captions and labels
+dr_txt <- function(b1, vc) {
+  s  <- sqrt(vc[2, 2])
+  or <- 2^b1
+  list(or  = sprintf("%.2f", or), pct = sprintf("%.0f%%", 100 * (1 - or)),
+       ci  = sprintf("%.2f–%.2f", 2^(b1 - 1.96 * s), 2^(b1 + 1.96 * s)))
+}
+dr_gneg <- dr_txt(b1_gneg, vc_gneg)
+dr_gpos <- dr_txt(b1_gpos, vc_gpos)
+cap_slope <- sprintf("Each doubling of TTP was associated with a %s reduction in mortality odds in Gram-negative bacteremia (OR per 2× TTP = %s, 95%% CI %s) and a %s reduction in Gram-positive bacteremia (OR per 2× TTP = %s, 95%% CI %s).",
+                     dr_gneg$pct, dr_gneg$or, dr_gneg$ci, dr_gpos$pct, dr_gpos$or, dr_gpos$ci)
+anc_txt <- function(a, lead = "") {
+  sprintf("%.1f%% at %s%.1f h, %s deaths/%s patients, %d studies", a$mort * 100, lead, a$ref_ttp,
+          format(a$n_deaths, big.mark = ","), format(a$n_pts, big.mark = ","), a$n_studies)
+}
+cap_anchor <- paste0("Gram-negative: ", anc_txt(anc_gneg, "patient-weighted mean TTP "),
+                     "; Gram-positive: ", anc_txt(anc_gpos))
+
 # ---- Absolute mortality curves ----
 make_abs_curve <- function(sims, anchor) {
   map_dfr(ttp_seq, function(t) {
@@ -855,7 +873,7 @@ p_prob_gpos <- make_prob_panel(
 ```{r}
 #| label: fig-dr-overlay
 #| fig-height: 5
-#| fig-cap: "Continuous TTP dose-response for mortality: Gram-negative (dark navy) vs Gram-positive (light blue-grey) bacteremia. OR expressed relative to TTP = 24 h (dashed reference line). Shaded bands are 95% confidence intervals on the dose-response slope. Each doubling of TTP was associated with a 56% reduction in mortality odds in Gram-negative bacteremia (OR per 2× TTP = 0.44, 95% CI 0.38–0.51) and a 36% reduction in Gram-positive bacteremia (OR per 2× TTP = 0.64, 95% CI 0.51–0.80). Model: simulation-assisted mixed-effects logistic regression; representative TTP estimated from truncated log-normal distributions. Gram-negative: Prinsloo2023 excluded (anomalous group composition at 24 h cutpoint)."
+#| fig-cap: "Continuous TTP dose-response for mortality: Gram-negative (dark navy) vs Gram-positive (light blue-grey) bacteremia. OR expressed relative to TTP = 24 h (dashed reference line). Shaded bands are 95% confidence intervals on the dose-response slope. Model: simulation-assisted mixed-effects logistic regression; representative TTP estimated from truncated log-normal distributions. Gram-negative: Prinsloo2023 excluded (anomalous group composition at 24 h cutpoint)."
 
 bind_rows(curve_gneg, curve_gpos) |>
   ggplot(aes(x = ttp, y = median_OR, color = gram, fill = gram)) +
@@ -864,10 +882,10 @@ bind_rows(curve_gneg, curve_gpos) |>
   geom_hline(yintercept = 1, linetype = "dashed",
              color = "gray40", linewidth = 0.7) +
   annotate("text", x = 35.5, y = 7.2,
-           label = "Gram-negative\nOR×0.44 per 2× TTP\n(56% lower odds)",
+           label = sprintf("Gram-negative\nOR×%s per 2× TTP\n(%s lower odds)", dr_gneg$or, dr_gneg$pct),
            size = 2.9, color = "#1F3447", hjust = 1, fontface = "italic") +
   annotate("text", x = 35.5, y = 4.5,
-           label = "Gram-positive\nOR×0.64 per 2× TTP\n(36% lower odds)",
+           label = sprintf("Gram-positive\nOR×%s per 2× TTP\n(%s lower odds)", dr_gpos$or, dr_gpos$pct),
            size = 2.9, color = "#7F9DB9", hjust = 1, fontface = "italic") +
   scale_color_manual(values = c("Gram-negative" = "#1F3447",
                                 "Gram-positive" = "#7F9DB9")) +
@@ -885,12 +903,14 @@ bind_rows(curve_gneg, curve_gpos) |>
         legend.key.width = unit(1.5, "cm"))
 ```
 
+`{r} cap_slope`
+
 ## Gram-specific dose-response: OR and absolute mortality
 
 ```{r}
 #| label: fig-dr-fourpanel
 #| fig-height: 9
-#| fig-cap: "Continuous TTP dose-response for bacteremia mortality, stratified by pathogen class. Curves estimated using a simulation-assisted mixed-effects logistic regression applied to 2×2-table study data; representative TTP values for each study's short and long groups derived from truncated log-normal distributions (Gram-negative: median 13 h; Gram-positive: median 15 h). **Panels A and C** show the predicted odds ratio for mortality relative to TTP = 24 h (dashed reference line) for Gram-negative and Gram-positive bacteremia, respectively. **Panels B and D** show predicted absolute mortality probability anchored to observed crude mortality rates from the 2×2 studies (Gram-negative: 18.6% at patient-weighted mean TTP 15.6 h, 534 deaths/2,866 patients, 11 studies; Gram-positive: 20.2% at 19.3 h, 373 deaths/1,851 patients, 6 studies); the diamond marks the anchor point and the dashed line the baseline mortality. Scatter points are observed group-level mortality rates from individual studies. Shaded bands are 95% confidence intervals reflecting uncertainty in the dose-response slope. Each doubling of TTP was associated with a 56% reduction in mortality odds in Gram-negative bacteremia (OR per 2× TTP = 0.44, 95% CI 0.38–0.51) and a 36% reduction in Gram-positive bacteremia (OR per 2× TTP = 0.64, 95% CI 0.51–0.80). TTP, time-to-positivity; OR, odds ratio; CI, confidence interval."
+#| fig-cap: "Continuous TTP dose-response for bacteremia mortality, stratified by pathogen class. Curves estimated using a simulation-assisted mixed-effects logistic regression applied to 2×2-table study data; representative TTP values for each study's short and long groups derived from truncated log-normal distributions (Gram-negative: median 13 h; Gram-positive: median 15 h). **Panels A and C** show the predicted odds ratio for mortality relative to TTP = 24 h (dashed reference line) for Gram-negative and Gram-positive bacteremia, respectively. **Panels B and D** show predicted absolute mortality probability anchored to observed crude mortality rates from the 2×2 studies (values in the text below); the diamond marks the anchor point and the dashed line the baseline mortality. Scatter points are observed group-level mortality rates from individual studies. Shaded bands are 95% confidence intervals reflecting uncertainty in the dose-response slope. TTP, time-to-positivity; OR, odds ratio; CI, confidence interval."
 
 library(patchwork)
 (p_or_gneg | p_prob_gneg) /
@@ -908,6 +928,8 @@ library(patchwork)
     )
   )
 ```
+
+`{r} cap_slope` Observed crude mortality used as the anchor: `{r} cap_anchor`.
 
 ```{r}
 #| label: tbl-dr-summary
@@ -1258,4 +1280,4 @@ All analyses are reproducible from this Quarto project:
 sessionInfo()
 ```
 
-<!-- data-stamp: 6c0c7e9a12b8 -->
+<!-- data-stamp: 657a6759bb86 -->

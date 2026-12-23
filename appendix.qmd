@@ -288,7 +288,7 @@ in the data deposit (`screening_deferred/`).
 included studies were checked for duplicate reports, overlapping cohorts and eligibility of the
 exposure, and the reported effect estimates were checked against the source reports (stage 7).
 Nine were removed or reclassified (@tbl-removed). The counts in the remainder of this
-appendix and in the main text are those after this step.
+appendix and in the main text are those after stage 9.
 
 | Report | Action | Reason |
 |:--|:--|:--------|
@@ -427,7 +427,8 @@ was proposed by the language model and confirmed by one author (R.E.L.).
   Deas 2025, Simos 2022, Berge 2023, Strömdahl 2025, Tonizzo 2026, Kahn 2021 and Pérez-Rodríguez
   2024. Other outcome or exposure that is not a review outcome or not TTP: Lin 2018, Kassis 2009,
   Osaki 2020, Jerwood 2012, Lambregts 2019, Melling 2019, Peri 2026, Thorburn 2025,
-  Irigoyen-von-Sierakowski 2024, Choi 2012, Turkeltaub 2024, Huang 2013 and Yang 2024.
+  Irigoyen-von-Sierakowski 2024, Choi 2012, Turkeltaub 2024, Huang 2013 (later reinstated, stage 9)
+  and Yang 2024 (Eunmi Yang, *Sci Rep*, on persistent *S. aureus* bacteremia [@YangE2024]).
   *Mycobacterium tuberculosis* bloodstream infection: Barr 2022 and Sossen 2026. Pediatric cohort:
   Thornley 2024. Duplicate report: Martín-Gutiérrez 2016.
 
@@ -436,6 +437,31 @@ cohort of 54 intensive care patients with coagulase-negative staphylococci in bl
 which bloodstream infection was not established.
 
 This left 53 studies in the primary pool and 109 in the sensitivity pool, after one duplicate entry in the sensitivity pool was removed (@tbl-removed).
+
+**Stage 9 — final selection (December 23, 2026).** The full-text decisions of both reviewers were
+adjudicated and the pools were changed as follows. The complete list, with the reason for each
+exclusion, is in `data/study_selection.csv`.
+
+- *Added to the primary pool (1).* Yang 2024 (Yong-Ye Yang, *Virulence* [@Yang2024]): 196 adults with
+  *Klebsiella pneumoniae* bacteremia and intra-abdominal infection; 30-day deaths 19/87 with TTP ≤12 h
+  and 5/109 with TTP >12 h. The cut-off was chosen from the same data. This is a different report from
+  the Yang 2024 removed at stage 8; the two had been recorded under one name.
+- *Added to the inclusive-only studies (3).* Huang 2013 [@Huang2013], removed at stage 8 because
+  mortality was given by *Candida* species, also states that TTP was not associated with 30-day
+  mortality (p > 0.05), without an estimate. Wang 2023 [@Wang2023] and Ratzinger 2016 [@Ratzinger2016]
+  report TTP and mortality in the same cohort without relating them.
+- *Removed from the inclusive-only studies (38).* TTP not measured from the start of incubation, or
+  system not continuously monitored (13); pediatric patients only, or adult data not separable (11);
+  not bloodstream infection (4); TTP not measured (3); TTP used only for a case definition or to
+  identify contamination (3); follow-up or differential TTP only (2); overlapping cohort (1); not in
+  English (1).
+
+One outcome was also added for a study already in the primary pool: persistent bacteremia in Chen 2018
+[@Chen2018], 5/37 with TTP <10 h and 7/169 with TTP ≥10 h.
+
+This left 54 studies in the primary pool and 75 in the sensitivity pool. None of the 21
+inclusive-only studies has an effect size that can be pooled, so the primary and sensitivity models of
+mortality use the same data.
 
 **Composition of the 355 reports sought for full text.** The two routes overlap, and most of the
 reports that reached full text had no time-to-positivity signal detectable by the keyword rule
@@ -664,7 +690,7 @@ bind_rows(
 ) |> tab()
 ```
 
-Persistent bacteremia and microbiological clearance were not pooled, because after the checks described in section 1.8 fewer than three effect sizes remained for each.
+Persistent bacteremia and microbiological clearance were not pooled. After the checks described in section 1.8, fewer than three effect sizes remained for microbiological clearance. Three remained for persistent bacteremia, but they differed in definition (7 days or more, 3 days or more, and more than 3 days of appropriate antibiotics), organism (*S. aureus* in two, nontyphoidal *Salmonella* in one) and effect measure (one is a risk ratio).
 
 ## 4.2 Primary pool: forest plot and pooled posterior
 

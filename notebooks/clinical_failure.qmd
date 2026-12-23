@@ -60,43 +60,22 @@ counts |> gt() |>
 
 ```{r}
 #| label: fig-pb
-#| fig-cap: "Forest plot of OR (short vs long TTP) for persistent bacteremia. Only effect sizes defined by duration of positive blood cultures are pooled; endocarditis and other non-duration outcomes are excluded."
+#| fig-cap: "Effect of short vs long TTP on persistent bacteremia in individual studies (odds ratios; Khatib 2005 is a risk ratio). Only effect sizes defined by duration of positive blood cultures are shown; they are not pooled because the definitions differ."
 
-if (nrow(es_pb) >= 3) {
-  fit_pb <- brm(
-    bf(yi | se(sei) ~ 1 + (1 | study_id)),
-    data = es_pb,
-    prior = c(prior(normal(0, 1),   class = "Intercept"),
-              prior(cauchy(0, 0.5), class = "sd")),
-    chains = 4, iter = 4000, warmup = 1000, cores = 4, backend = "cmdstanr",
-    control = list(adapt_delta = 0.99),
-    seed = 6382,
-    file = "_brms_cache/primary/fit_pb", file_refit = "on_change",
-    silent = 2, refresh = 0
-  )
-  pb_post <- pooled_summary(fit_pb)
+# Not pooled (decision of 2026-12-23, DECISIONS.md): the definitions of persistence, the organisms
+# and the effect measures (Khatib2005 is a risk ratio) differ between the studies.
+forest_pb <- es_pb |>
+  mutate(or = exp(yi), ci_low = exp(yi - 1.96*sei), ci_high = exp(yi + 1.96*sei))
 
-  forest_pb <- es_pb |>
-    mutate(or = exp(yi), ci_low = exp(yi - 1.96*sei), ci_high = exp(yi + 1.96*sei),
-           lbl = paste0(study_id, ifelse(is.na(arm_id) | arm_id == "all", "", paste0(" [", arm_id, "]"))),
-           type = "Study") |>
-    bind_rows(tibble(lbl = "POOLED", or = pb_post$median_OR,
-                     ci_low = pb_post$ci_OR[1], ci_high = pb_post$ci_OR[2], type = "Pooled"))
-
-  ggplot(forest_pb, aes(x = or, y = reorder(lbl, or), color = type)) +
-    geom_vline(xintercept = 1, linetype = "dashed", color = jama_ref_line) +
-    geom_point(size = 2.5) +
-    geom_errorbar(aes(xmin = pmax(ci_low, 0.05), xmax = pmin(ci_high, 50)),
-                  width = 0.25, orientation = "y") +
-    scale_color_manual(values = c("Study" = "#7F9DB9", "Pooled" = "#1F3447")) +
-    scale_x_log10(breaks = c(0.1, 0.5, 1, 2, 5, 10, 25), limits = c(0.05, 50)) +
-    labs(x = "OR (short vs long TTP)", y = NULL, color = NULL,
-         title = sprintf("Persistent bacteremia / IE — pooled OR %.2f [%.2f, %.2f]",
-                         pb_post$median_OR, pb_post$ci_OR[1], pb_post$ci_OR[2])) +
-    theme_jama(base_size = 10) + theme(legend.position = "bottom")
-} else {
-  cat("Fewer than 3 effect sizes available — cannot fit pooled model.")
-}
+ggplot(forest_pb, aes(x = or, y = reorder(study_id, or))) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = jama_ref_line) +
+  geom_point(size = 2.5, color = "#7F9DB9") +
+  geom_errorbar(aes(xmin = pmax(ci_low, 0.05), xmax = pmin(ci_high, 50)),
+                width = 0.25, color = "#7F9DB9", orientation = "y") +
+  scale_x_log10(breaks = c(0.1, 0.5, 1, 2, 5, 10, 25), limits = c(0.05, 50)) +
+  labs(x = "Effect estimate (short vs long TTP)", y = NULL,
+       title = "Persistent bacteremia, individual studies (not pooled)") +
+  theme_jama(base_size = 10)
 ```
 
 ## Subset analysis: persistent bacteremia by outcome definition
@@ -234,4 +213,4 @@ bind_rows(
   tab_options(table.font.size = px(11))
 ```
 
-<!-- data-stamp: 6c0c7e9a12b8 -->
+<!-- data-stamp: 657a6759bb86 -->
