@@ -495,3 +495,25 @@ Full table: `verification/results_before_after_2026-12-23.csv`. No model had div
 **Not done.** Figure 1, its two captions and `data/prisma_counts.csv` still say 79 and 24. They wait for the final PRISMA counts, because 64 reports are under review; until then `R/04_prisma_flow.R` and `R/rerun_analysis.sh` stop at the count check. Nothing was rendered. The R library must be restored first: the system version changed, and renv now looks in an empty folder.
 
 **Open: Takahashi 2022.** This primary-pool study (10.4058/jsei.37.48) is recorded as Japanese by its journal (J-STAGE), so the same rule would exclude it. It contributes 11/84 versus 1/161 deaths. Refitted without it, the pooled OR is 2.44 (1.99 to 3.02) instead of 2.48 (2.02 to 3.10), and the Gram-negative OR 3.26 (2.62 to 4.17) instead of 3.35 (2.67 to 4.29). It was not changed; the authors decide. Gavronski 2020 and Martín-Gutiérrez 2017 are listed in PubMed with an English version.
+
+## 2026-12-27 (evening) — Takahashi 2022 excluded; Church 2022 added to the Discussion; full refit
+
+**Decisions (R. E. Lewis, 2026-12-27).** Takahashi 2022 is excluded because it is published in Japanese. Church 2022 (10.2217/fmb-2021-0004) is excluded and, at the author's request, named in the Discussion with the reason.
+
+**Results, all models refitted.** Pools: 54 primary, 23 inclusive only, 77 in all.
+
+| Result | 55 / 78 studies | 54 / 77 (now) |
+|---|---|---|
+| Mortality effect sizes (studies) | 52 (41) | 51 (40) |
+| Pooled OR (95% CrI) | 2.48 (2.02 to 3.10) | 2.43 (1.99 to 3.01) |
+| 95% prediction interval | 0.85 to 7.67 | 0.86 to 7.22 |
+| Gram-negative OR | 3.35 (2.67 to 4.29) | 3.26 (2.62 to 4.20) |
+| Gram-positive OR | 1.88 (1.33 to 2.73) | 1.88 (1.33 to 2.73) |
+
+Full table: `verification/results_before_after_2026-12-27_takahashi.csv`.
+
+**Church 2022.** Excluded because TTP ran from culture start to a verified Gram stain report, not to the instrument's signal. The Discussion gives the null continuous result (adjusted HR 1.00 per hour), the crude 30-day mortality by TTP category and the adjusted categories, all checked against Tables 3 and 4 of the PDF. The non-linear explanation in that paragraph is the assistant's interpretation, for the authors to accept or change. No data were extracted to the workbook.
+
+**Not done.** Figure 1 and its captions still say 79 and 24; they wait for the final PRISMA counts and for the age rule (several primary studies include patients under 18). `SKIP_FIGURE1=1 R/rerun_analysis.sh` repeats the analysis without redrawing it.
+
+**R packages.** The user cache (`~/.cache`) was emptied at 18:34, after the build had finished, which removed the packages that renv links to. They are to be reinstalled inside the project library (`RENV_CONFIG_CACHE_ENABLED=FALSE`), so that this cannot recur.

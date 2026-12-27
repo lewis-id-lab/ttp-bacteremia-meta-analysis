@@ -8,6 +8,7 @@
 # The committed workbook and the current fits are first archived under
 # _brms_cache/_archive_<date-time>/ (not in the repository).
 # Figure 1 is redrawn from data/prisma_counts.csv, which must agree with the selection.
+# While the final counts are awaited, SKIP_FIGURE1=1 R/rerun_analysis.sh leaves the figure as it is.
 # Not rebuilt here: the journal package (submit_joi.sh).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -20,7 +21,11 @@ cp -a _brms_cache/primary _brms_cache/sensitivity "$ARCHIVE/"
 git show "HEAD:$WB" > "$ARCHIVE/$(basename "$WB")"
 
 uv run --quiet --with openpyxl python R/apply_selection.py
-MAKE_PRISMA=1 Rscript R/04_prisma_flow.R
+if [ "${SKIP_FIGURE1:-0}" = 1 ]; then
+  echo "Figure 1 not redrawn (SKIP_FIGURE1=1)."
+else
+  MAKE_PRISMA=1 Rscript R/04_prisma_flow.R
+fi
 
 # Quarto re-executes a document only when its source changes, so stamp each one with a hash of
 # the data and code (same rule as joi-submission/run_refit.sh).
