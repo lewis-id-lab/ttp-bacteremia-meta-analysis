@@ -517,3 +517,16 @@ Full table: `verification/results_before_after_2026-12-27_takahashi.csv`.
 **Not done.** Figure 1 and its captions still say 79 and 24; they wait for the final PRISMA counts and for the age rule (several primary studies include patients under 18). `SKIP_FIGURE1=1 R/rerun_analysis.sh` repeats the analysis without redrawing it.
 
 **R packages.** The user cache (`~/.cache`) was emptied at 18:34, after the build had finished, which removed the packages that renv links to. They are to be reinstalled inside the project library (`RENV_CONFIG_CACHE_ENABLED=FALSE`), so that this cannot recur.
+
+## 2026-12-27 (night) — Registered analyses that had not been reported
+
+**What was done.** `R/07_registered_analyses.R` runs the analyses registered in PROSPERO but absent from the manuscript, on the current primary pool (51 effect sizes, 40 studies; pooled OR 2.43, 1.99 to 3.01). Results: `verification/registered_*.csv`. Nothing in the manuscript, appendix or pools was changed.
+
+- **Leave one study out:** pooled OR 2.35 to 2.51 over 40 refits; lowest lower limit 1.92.
+- **Cumulative by year:** 4.47 (1.83 to 8.47) to 2007 (3 studies; 1 divergent transition), 2.38 to 2.64 from 2016 onwards.
+- **Outliers:** the metafor influence diagnostics flag no effect size. Without the three with a studentized residual beyond 1.96 (Deguchi 2024, Prinsloo 2023, Puerta-Alcalde 2019): 2.44 (2.04 to 2.95).
+- **Selection models:** 1.55 (1.13 to 2.13) with one cutpoint, 1.36 (0.81 to 2.29) with two, 1.62 (1.17 to 2.16) Bayesian with Uniform(0, 1), 1.61 (1.18 to 2.09) with Beta(2, 5).
+
+**Choices made by the assistant, for the authors to confirm.** The record names no p-value cutpoints: one-sided 0.025, and 0.025 with 0.5, were used. The residual rule was added because no effect size met the influence rule. The selection models treat effect sizes as independent; with one effect size per study (the most precise) the estimates are 1.45, 1.22, 1.53 and 1.56.
+
+**Not done.** GRADE (needs two reviewers).
