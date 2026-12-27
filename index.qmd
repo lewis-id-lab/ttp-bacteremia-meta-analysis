@@ -179,7 +179,7 @@ Short TTP was associated with higher mortality (pooled OR `{r} fmt_or(base_post)
 
 {{< embed notebooks/mortality-analysis.qmd#tbl-overall >}}
 
-Ten studies in the primary pool reported TTP only as a continuous variable (per hour or per day) or with a non-linear model, and were not pooled. Shorter TTP was associated with higher mortality in five of them, including a population-based cohort of 12,585 episodes in which the relation was non-linear; longer TTP was associated with higher mortality in one study of candidemia; and four found no association. Twenty-four further studies reported on TTP and outcome without an effect estimate for mortality or another review outcome and are in the sensitivity pool only; twelve of these reported no association with mortality (supplementary appendix, section 1.8).
+Ten studies in the primary pool reported TTP only as a continuous variable (per hour or per day) or with a non-linear model, and were not pooled. Shorter TTP was associated with higher mortality in five of them, including a population-based cohort of 12,585 episodes in which the relation was non-linear; longer TTP was associated with higher mortality in one study of candidemia; and four found no association. Twenty-three further studies reported on TTP and outcome without an effect estimate for mortality or another review outcome and are in the sensitivity pool only; twelve of these reported no association with mortality (supplementary appendix, section 1.8).
 
 ## Pathogen class
 

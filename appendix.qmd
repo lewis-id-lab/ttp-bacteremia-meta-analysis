@@ -467,7 +467,10 @@ One outcome was also added for a study already in the primary pool: persistent b
 Savithri 2011, removed at stage 8, is now recorded as not retrieved, because its full text could not be
 obtained and the reason given at stage 8 could not be confirmed.
 
-This left 55 studies in the primary pool and 79 in the sensitivity pool. None of the 24
+Fenoll 2022 [@Fenoll2022], kept as inclusive only at stage 8, was excluded on December 27, 2026 because
+its full text is in Spanish.
+
+This left 55 studies in the primary pool and 78 in the sensitivity pool. None of the 23
 inclusive-only studies has an effect size that can be pooled, so the primary and sensitivity models of
 mortality use the same data.
 

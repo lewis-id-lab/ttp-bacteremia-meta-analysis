@@ -483,3 +483,15 @@ Full table: `verification/results_before_after_2026-12-23.csv`. No model had div
 **Figure 1.** `R/04_prisma_flow.R` was rewritten to draw the flow from `data/prisma_counts.csv` (the Counts sheet of the v6 workbook) and stops if the counts do not add up or disagree with `data/study_selection.csv`. Items still open are drawn in orange, including 64 reports with no full-text assessment on file.
 
 **Not done.** The study-selection text in `index.qmd` (Methods, limitations), `notebooks/methods.qmd` and appendix section 1.8 still describes the earlier flow (4,605 records screened, 3,254 unique, 355 reports sought, no dual human screening) and does not match Figure 1. `joi-submission/` was not rebuilt.
+
+## 2026-12-27 — Fenoll 2022 excluded (full text in Spanish)
+
+**Decision (R. E. Lewis, 2026-12-27).** Fenoll 2022 moves from inclusive only to excluded, reason "Not English". Pools: 55 primary, 23 inclusive only, 78 in all.
+
+**Effect on results.** None. Fenoll 2022 had no poolable effect size; the mortality data are still 52 effect sizes from 41 studies in both pools, so no model was refitted.
+
+**What was done.** `data/study_selection.csv`, the workbook flag, the count in the Results of `index.qmd` and appendix section 1.8 (stage 9) were updated. "Twelve of these reported no association with mortality" stays: Fenoll 2022 (p = 0.07) was not one of the twelve.
+
+**Not done.** Figure 1, its two captions and `data/prisma_counts.csv` still say 79 and 24. They wait for the final PRISMA counts, because 64 reports are under review; until then `R/04_prisma_flow.R` and `R/rerun_analysis.sh` stop at the count check. Nothing was rendered. The R library must be restored first: the system version changed, and renv now looks in an empty folder.
+
+**Open: Takahashi 2022.** This primary-pool study (10.4058/jsei.37.48) is recorded as Japanese by its journal (J-STAGE), so the same rule would exclude it. It contributes 11/84 versus 1/161 deaths. Refitted without it, the pooled OR is 2.44 (1.99 to 3.02) instead of 2.48 (2.02 to 3.10), and the Gram-negative OR 3.26 (2.62 to 4.17) instead of 3.35 (2.67 to 4.29). It was not changed; the authors decide. Gavronski 2020 and Martín-Gutiérrez 2017 are listed in PubMed with an English version.
