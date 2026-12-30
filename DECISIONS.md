@@ -530,3 +530,32 @@ Full table: `verification/results_before_after_2026-12-27_takahashi.csv`.
 **Choices made by the assistant, for the authors to confirm.** The record names no p-value cutpoints: one-sided 0.025, and 0.025 with 0.5, were used. The residual rule was added because no effect size met the influence rule. The selection models treat effect sizes as independent; with one effect size per study (the most precise) the estimates are 1.45, 1.22, 1.53 and 1.56.
 
 **Not done.** GRADE (needs two reviewers).
+
+## 2026-12-30 — Twelve studies excluded on the start of timing; approved manuscript changes; refit in the cloud
+
+**Decision (R. E. Lewis, 2026-12-30).** The 12 primary studies that do not show that TTP was timed from the start of incubation are excluded from the primary and the sensitivity pool. Agreement of the second reviewer (F. P.) is not on record. Timing starts earlier: Hamilton 2021, Keighley 2023, Laupland 2022, Laupland 2024, Paquette 2021, Sowden 2008, Taur 2010. Start not stated: Blackberg 2023, Deguchi 2024, Mandolfo 2020, Papadimitriou-Olivgeris 2023, Zhang 2021. Pools: 42 primary, 23 inclusive only, 65 in the workbook.
+
+**Results, all models refitted.** The 54-study models were first refitted in the same environment and reproduced the results of 27 December.
+
+| Result | 54 primary | 42 primary (now) |
+|---|---|---|
+| Mortality effect sizes (studies) | 51 (40) | 45 (34) |
+| Pooled OR (95% CrI) | 2.43 (1.99 to 3.01) | 2.54 (2.07 to 3.19) |
+| 95% prediction interval | 0.86 to 7.23 | 0.96 to 6.97 |
+| Gram-negative OR | 3.26 (2.62 to 4.20) | 3.31 (2.61 to 4.28) |
+| Gram-positive OR | 1.88 (1.33 to 2.73) | 1.90 (1.27 to 2.84) |
+| Trim-and-fill OR | 1.98 (1.62 to 2.41) | 2.03 (1.65 to 2.51) |
+| Selection model, one cutpoint | 1.55 (1.13 to 2.13) | 1.73 (1.25 to 2.40) |
+| Selection model, two cutpoints | 1.36 (0.81 to 2.29) | 1.56 (0.92 to 2.63) |
+
+Full table: `verification/results_54_vs_42_2026-12-30.csv`. The 54-study pool and its registered analyses are in `verification/pool_54_2026-12-27/`; commit a3379a4 holds everything else. No primary study reports microbiological clearance any more (Mandolfo 2020 was the only one).
+
+**Manuscript changes approved by R. E. Lewis (28 December).** Registration date June 5, 2026, after the searches and screening, with extraction already started; 624 reports screened separately by R. E. L. and F. P.; no study authors contacted; selection models in the abstract, Methods, Results and limitations, with the full table in appendix section 5.8; conclusion that the size of the association is probably overestimated; Laupland 2024 corrected to 88,314 patients and a median TTP of 14 h (checked against the PDF; 109,772 is the number of episodes).
+
+**Proposed, to be confirmed.** The leave-one-out, cumulative and outlier analyses and the result with the 12 studies restored, in the Results and appendix section 5.8.
+
+**Tsai 2025.** No change. The workbook already holds plain TTP (adjusted OR 0.97 per hour, 0.94 to 0.99); 0.95 is the modified TTP and stands only in the note. It is per hour and not pooled.
+
+**Environment.** Cloud container, R 4.5.3, brms 2.23.0, cmdstanr 0.9.0, CmdStan 2.40.0, metafor 5.0-1, Quarto 1.9.35. `renv.lock` records other versions (R 4.6.2, metafor 5.2-1) and was not changed.
+
+**Not done.** Figure 1, its captions and the flow counts still describe earlier numbers and wait for the final counts. The five studies accepted for the inclusive pool on 28 December (Arendrup 2011, Davies 2023, Ingram 2021, Bouza 2013, Gaifer 2022) have no extraction rows yet. GRADE is drafted outside the manuscript. The LaTeX version (`_freeze/index/execute-results/tex.json`) is out of date because no LaTeX was available. `joi-submission/` was not rebuilt.

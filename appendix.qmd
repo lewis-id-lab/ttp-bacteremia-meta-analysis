@@ -257,13 +257,13 @@ The 132 reports were screened on title and abstract against the eligibility crit
 language models, each working from the same written criteria and without access to the others'
 decisions: Claude Fable 5.2 and Claude Opus 4.8 (Anthropic) and GPT 5.6 (OpenAI). The latter
 two completed identical structured forms; they agreed on 130 of 132 decisions (Cohen's kappa 0.90
-across include, exclude and unsure) and on all 121 exclusions. No human reviewer screened titles
-and abstracts. Every report marked include or unsure on either form went to full text (11 reports;
+across include, exclude and unsure) and on all 121 exclusions. Every report marked include or unsure on either form went to full text (11 reports;
 @tbl-rescreen). Full texts were read by Claude Fable 5.2 and the decisions were confirmed by two
 authors (R.E.L., F.P.). The rescreen identified one additional study, which reported no association
 between TTP and mortality and entered the sensitivity pool only [@Huang2014]. Two further reports, found by scanning the titles of the 292 adult deferred
-reports that had no outcome term, were also read. The other 494 deferred reports were not screened
-individually. The screening forms, the merged decisions and the list of all 626 deferred reports are
+reports that had no outcome term, were also read. The language models did not screen the other 494 deferred reports individually. Two authors (R.E.L., F.P.) also separately
+screened the titles and abstracts of 624 reports, with 94.2% agreement (Cohen's kappa 0.70 for pass
+versus exclude). The screening forms, the merged decisions and the list of all 626 deferred reports are
 in the data deposit (`screening_deferred/`).
 
 | Report | Route | Full-text decision | Reason |
@@ -288,7 +288,7 @@ in the data deposit (`screening_deferred/`).
 included studies were checked for duplicate reports, overlapping cohorts and eligibility of the
 exposure, and the reported effect estimates were checked against the source reports (stage 7).
 Nine were removed or reclassified (@tbl-removed). The counts in the remainder of this
-appendix and in the main text are those after stage 9.
+appendix and in the main text are those after stage 10.
 
 | Report | Action | Reason |
 |:--|:--|:--------|
@@ -471,7 +471,33 @@ Two studies were excluded on December 27, 2026 because their full text is not in
 [@Fenoll2022] (Spanish; inclusive only at stage 8) and Takahashi 2022 [@Takahashi2022] (Japanese; in the
 primary pool until then, with 14-day deaths of 11/84 with TTP <11 h and 1/161 with longer TTP).
 
-This left 54 studies in the primary pool and 77 in the sensitivity pool. None of the 23
+This left 54 studies in the primary pool and 77 in the sensitivity pool.
+
+**Stage 10 — start of timing (December 30, 2026).** TTP had to be measured from the start of incubation
+in the automated system. The full texts of the 54 primary studies were checked against this rule after the
+results were known. Forty-two met it. The other 12 were excluded from both pools:
+
+| Study | Starting point of TTP in the report |
+|:--|:--------|
+| Hamilton 2021 [@Hamilton2021] | Collection of the culture (main analysis) |
+| Keighley 2023 [@Keighley2023] | Blood culture sampling |
+| Laupland 2022 [@Laupland2022] | Culture draw |
+| Laupland 2024 [@Laupland2024] | Receipt of the sample |
+| Paquette 2021 [@Paquette2021] | Blood draw |
+| Sowden 2008 [@Sowden2008] | Blood culture collection |
+| Taur 2010 [@Taur2010] | Blood collection |
+| Bläckberg 2023 [@Blackberg2023] | Not stated |
+| Deguchi 2024 [@Deguchi2024] | Not stated |
+| Mandolfo 2020 [@Mandolfo2020] | Not stated; bottles were incubated within 1 hour of collection |
+| Papadimitriou-Olivgeris 2023 [@PapadimitriouOlivgeris2023] | Not stated |
+| Zhang 2021 [@Zhang2021] | "Blood culture inoculation", which may mean the bedside or the instrument |
+
+: Studies excluded because TTP was not shown to run from the start of incubation. {#tbl-timing}
+
+Mandolfo 2020 was the only primary study of microbiological clearance, so no study of that outcome remains.
+The primary analysis with these 12 studies restored is in section 5.8.
+
+This left 42 studies in the primary pool and 65 in the sensitivity pool. None of the 23
 inclusive-only studies has an effect size that can be pooled, so the primary and sensitivity models of
 mortality use the same data.
 
@@ -507,12 +533,12 @@ eligibility criteria, with a decision and a specific reason recorded for every r
 This review, and a field-by-field verification by a second agent, did not detect the errors later
 found when every effect size was checked against its source report (stages 7 and 8 of section
 1.8). The 259 exclusions were checked by a human reviewer only in the samples described in stage 6. The complete record is provided in the
-data deposit. No dual independent human screening was performed and inter-rater agreement was not
-assessed.
+data deposit. Apart from the 624 reports described at stage 4 and the samples described
+at stage 6, titles and abstracts were not screened by two people.
 
 ## 1.9 Strategies specified in the protocol but not run
 
-CINAHL Complete (EBSCOhost), ClinicalTrials.gov, WHO ICTRP, medRxiv and bioRxiv were listed in the protocol but not searched, and forward citation tracking and reference-list searching were not performed. The CINAHL strategy that had been prepared is given for transparency.
+CINAHL Complete (EBSCOhost), ClinicalTrials.gov, WHO ICTRP, medRxiv and bioRxiv were listed in the protocol but not searched, and forward citation tracking and reference-list searching were not performed. The authors of the included studies were not contacted. The CINAHL strategy that had been prepared is given for transparency.
 
 ```
 (((MH "Outcome Assessment") OR (MH "Fatal Outcome") OR (MH "Treatment Outcomes"))
@@ -622,7 +648,7 @@ bind_rows(
 
 ```{r}
 #| label: tbl-es-mortality
-#| tbl-cap: "Mortality effect sizes in the primary pool (short versus long TTP). Source: 2x2, computed from event counts; Rep-adj and Rep-unadj, back-calculated from a reported adjusted or unadjusted OR, HR, or RR with 95% CI. Time is the outcome time point in days. OR is exp(yi) with a Wald 95% CI. Laupland 2022 is the *S. aureus* subset of the Laupland 2024 cohort and enters the Gram-positive models only, not the overall model."
+#| tbl-cap: "Mortality effect sizes in the primary pool (short versus long TTP). Source: 2x2, computed from event counts; Rep-adj and Rep-unadj, back-calculated from a reported adjusted or unadjusted OR, HR, or RR with 95% CI. Time is the outcome time point in days. OR is exp(yi) with a Wald 95% CI."
 src_abbr <- c(two_by_two = "2x2", reported_adjusted = "Rep-adj", reported_unadjusted = "Rep-unadj",
               continuous_per_hour = "Per-hour")
 es_strata(es_mort) |>
@@ -1127,6 +1153,43 @@ tab(subset_tbl, w = c(4, .6, .9, 2, 1.6, .7, .7, 1.1))
 
 These subsets are small, especially the low-risk-of-bias and adjusted-only subsets, so their credible intervals are wider than the primary interval. The adjusted-only subset is the closest available approximation to the independent prognostic association of TTP, but its estimates were adjusted for different covariate sets.
 
+## 5.8 Registered analyses and restored studies
+
+The leave-one-out, cumulative, outlier and selection-model analyses were specified in the PROSPERO record but were first run on December 27, 2026, after the main results were known. They were repeated here on the final primary pool. All use the mortality effect sizes and, except for the selection models, the primary model and priors.
+
+```{r}
+#| label: tbl-registered
+#| tbl-cap: "Pooled odds ratio for mortality when studies are left out, added by publication year, or restored. The outlier rule removes effect sizes with an absolute studentized residual above 1.96; the influence diagnostics flagged no effect size."
+reg   <- read.csv("verification/registered_refits.csv")
+reg54 <- read.csv("verification/pool_54_2026-12-27/registered_refits.csv")
+infl  <- read.csv("verification/registered_influence_flags.csv")
+stopifnot(subset(reg, analysis == "primary")$k == nrow(es_mort), !any(as.logical(infl$infl)))
+rr <- function(d, label) tibble(Analysis = label, k = d$k, Studies = d$studies,
+                                `OR (95% CrI)` = sprintf("%.2f (%.2f to %.2f)", d$or, d$lo, d$hi))
+loo <- subset(reg, analysis == "leave_one_out"); loo <- loo[order(loo$or), ]
+cum <- subset(reg, analysis == "cumulative")
+bind_rows(
+  rr(subset(reg, analysis == "primary"), "Primary analysis"),
+  rr(head(loo, 1), sprintf("Leave one study out, smallest (without %s)", sub("([0-9]{4})$", " \\1", head(loo$label, 1)))),
+  rr(tail(loo, 1), sprintf("Leave one study out, largest (without %s)", sub("([0-9]{4})$", " \\1", tail(loo$label, 1)))),
+  rr(subset(reg, analysis == "outliers"), "Without outlying effect sizes"),
+  rr(cum, sub("Up to", "Cumulative, up to", cum$label)),
+  rr(subset(reg54, analysis == "primary"), "With the 12 studies excluded at stage 10 restored")) |>
+  tab(w = c(4, .6, .9, 2))
+```
+
+```{r}
+#| label: tbl-selmodels
+#| tbl-cap: "Step-function selection models for publication bias. Delta is the probability of publication of results above each one-sided p value cutpoint (0.025; 0.025 and 0.5), relative to significant results. With one effect size per study, the most precise was used. Intervals are 95% confidence intervals for the frequentist models and 95% credible intervals for the Bayesian models."
+sel <- read.csv("verification/registered_selection_models.csv")
+sel |> transmute(Data = data, Model = model, k,
+                 `OR (95% interval)` = sprintf("%.2f (%.2f to %.2f)", or, lo, hi),
+                 `Delta (95% interval)` = coalesce(delta, "")) |>
+  tab(w = c(2, 2.4, .5, 2, 2.6))
+```
+
+The registration did not give the cutpoints, so commonly used ones were chosen. The models assume that selection depends only on the p value and treat effect sizes as independent, and they cannot separate selective publication from real differences between small and large studies.
+
 # 6. Reproducibility
 
 Model fits are cached in `_brms_cache/` (not in the repository) and are regenerated by rendering the analysis notebooks or by `fit_all_models()` in `R/02_fit_models.R`; see the project README for CmdStan setup. This appendix can be rendered on its own with `quarto render appendix.qmd --to docx`.
@@ -1232,7 +1295,7 @@ Location refers to the main manuscript (MS) section or to this appendix (App.). 
 | | 23c | Discuss any limitations of the review processes used. | MS, Discussion (strengths and limitations paragraph) |
 | | 23d | Discuss implications of the results for practice, policy, and future research. | MS, Discussion (implications paragraph) |
 | **OTHER INFORMATION** | | | |
-| Registration and protocol | 24a | Provide registration information for the review, including register name and registration number, or state that the review was not registered. | MS, Protocol and registration (PROSPERO CRD420261398553); registered May 18, 2026 |
+| Registration and protocol | 24a | Provide registration information for the review, including register name and registration number, or state that the review was not registered. | MS, Protocol and registration (PROSPERO CRD420261398553); registered June 5, 2026, after the searches and screening |
 | | 24b | Indicate where the review protocol can be accessed, or state that a protocol was not prepared. | MS, Protocol and registration; PROSPERO record CRD420261398553 |
 | | 24c | Describe and explain any amendments to information provided at registration or in the protocol. | MS, Search strategy and study selection, Discussion (limitations); App. sections 1.1, 1.9 |
 | Support | 25 | Describe sources of financial or non-financial support for the review, and the role of the funders or sponsors in the review. | MS, Funding |

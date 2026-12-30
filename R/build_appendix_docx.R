@@ -23,7 +23,7 @@ dir.create(work)
 files <- c("appendix.qmd", "appendix-reference.docx", "references.bib",
            "packages.bib", "asm.csl", "renv.lock", ".Rprofile")
 stopifnot(all(file.copy(file.path(root, files), work)))
-file.copy(file.path(root, c("R", "data")), work, recursive = TRUE)
+file.copy(file.path(root, c("R", "data", "verification")), work, recursive = TRUE)
 # Large directories are linked, not copied
 file.symlink(file.path(root, c("_brms_cache", "renv")), file.path(work, c("_brms_cache", "renv")))
 

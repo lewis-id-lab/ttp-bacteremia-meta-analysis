@@ -42,7 +42,7 @@ The search strings are in the supplementary appendix (section 1).
 
 # Eligibility criteria
 
-## Strict (primary pool, n=96 studies after verification)
+## Strict (primary pool)
 
 A study qualifies if **all** of the following hold:
 
@@ -53,7 +53,7 @@ A study qualifies if **all** of the following hold:
 
 Studies that report TTP and outcomes only descriptively (without a quantitative TTP↔outcome model) are excluded under the strict criterion.
 
-## Inclusive (sensitivity pool, n=138 studies)
+## Inclusive (sensitivity pool)
 
 Loosens criterion (4): a paper qualifies if TTP and a clinical outcome are both reported in the same cohort, **even if not cross-tabulated**. Inclusive-only studies are flagged with `[INCLUSIVE_ONLY]` in `tbl_study.notes` and are used only in sensitivity analyses.
 
@@ -106,7 +106,7 @@ $$y_i \mid \text{SE}_i \sim \mathcal{N}(\mu + u_s,\, \text{SE}_i^2), \quad u_s \
 
 ## Sensitivity analyses
 
-1. **Inclusive pool** (n=138) added to test robustness to lower-quality studies
+1. **Inclusive pool** added to test robustness to lower-quality studies
 2. **Pathogen subgroups** (gram+ / gram−) via meta-regression
 3. **TTP cutpoint** as a meta-regression moderator (per-hour log-OR change)
 4. **Data source** — 2×2 vs back-calculated vs continuous
@@ -125,4 +125,4 @@ $$y_i \mid \text{SE}_i \sim \mathcal{N}(\mu + u_s,\, \text{SE}_i^2), \quad u_s \
 | `tidyverse` + `gt` + `patchwork` | Data wrangling, tables, layout |
 | `readxl` | Read workbook sheets |
 
-<!-- data-stamp: 4bf0a730b58f -->
+<!-- data-stamp: 91510e15ed7b -->

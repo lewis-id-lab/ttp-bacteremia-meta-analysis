@@ -22,10 +22,17 @@ if (!exists("pooled_summary", mode = "function")) source("R/02_fit_models.R")
   rma_mort <- metafor::rma(yi = yi, sei = sei, data = es_mort, method = "REML")
   tf <- metafor::trimfill(rma_mort)
 
+  # Selection models for publication bias (R/07_registered_analyses.R)
+  sel <- read.csv("verification/registered_selection_models.csv")
+  sel <- sel[sel$data == "All effect sizes" & !grepl("no selection", sel$model), ]
+  stopifnot(nrow(sel) == 4, sel$k == nrow(es_mort))
+
   ci <- function(p) sprintf("%.2f to %.2f", p$ci_OR[1], p$ci_OR[2])
   or_cri <- function(p) sprintf("OR %.2f; 95%% CrI, %s", p$median_OR, ci(p))
 
   list(
+    sel_lo         = sprintf("%.2f", min(sel$or)),
+    sel_hi         = sprintf("%.2f", max(sel$or)),
     n_studies      = attr(es_all, "n_studies"),
     n_mort_studies = dplyr::n_distinct(es_mort$study_id),
     n_es           = nrow(es_mort),

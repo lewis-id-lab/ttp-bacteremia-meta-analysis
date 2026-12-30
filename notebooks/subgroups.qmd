@@ -71,7 +71,7 @@ es_mort |>
 
 ```{r}
 #| label: tbl-pathogen-pooled
-#| tbl-cap: "Pooled OR (short vs long TTP) by pathogen class. Each class fitted as a separate Bayesian RE model. Note: the fungal pool (n=6) carries substantial uncertainty."
+#| tbl-cap: "Pooled OR (short vs long TTP) by pathogen class. Each class fitted as a separate Bayesian RE model. Note: the fungal pool (n=3) carries substantial uncertainty."
 
 post_gpos <- if (!is.null(fits$fit_gram_pos)) pooled_summary(fits$fit_gram_pos) else NULL
 post_gneg <- if (!is.null(fits$fit_gram_neg)) pooled_summary(fits$fit_gram_neg) else NULL
@@ -99,7 +99,7 @@ bind_rows(
   gt() |>
   tab_style(style = cell_text(style = "italic", color = "gray40"),
             locations = cells_body(rows = Class == "Fungal")) |>
-  tab_footnote("Fungal pool contains only 6 effect sizes; estimates are highly uncertain.",
+  tab_footnote("Fungal pool contains only 3 effect sizes; estimates are highly uncertain.",
                locations = cells_body(columns = Class, rows = Class == "Fungal"))
 ```
 
@@ -193,7 +193,7 @@ ggplot(study_df,
 
 ::: {.callout-warning}
 ## Fungal pool caveat
-Only 6 effect sizes contribute to the fungal estimate. The posterior is very wide and the result should be treated as hypothesis-generating only. A dedicated systematic review of TTP and mortality in candidaemia would be more informative.
+Only 3 effect sizes contribute to the fungal estimate. The posterior is very wide and the result should be treated as hypothesis-generating only. A dedicated systematic review of TTP and mortality in candidaemia would be more informative.
 :::
 
 ---
@@ -327,4 +327,4 @@ if (n_distinct(es_src_bin$is_mixed) == 2 && nrow(es_src_bin) >= 8) {
 }
 ```
 
-<!-- data-stamp: 4bf0a730b58f -->
+<!-- data-stamp: 91510e15ed7b -->
