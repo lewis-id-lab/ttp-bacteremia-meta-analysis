@@ -252,7 +252,7 @@ The certainty that short TTP is associated with higher mortality was low overall
 #| label: tbl-grade
 #| tbl-cap: "Summary of findings: short versus long time to positivity (TTP). Certainty was rated with GRADE for prognostic factors. Patients and deaths are from studies with 2×2 data, each cohort counted once. The risk with long TTP is the median across those studies, and the difference applies the pooled odds ratio (OR) to it. CrI, credible interval. For persistent bacteremia the three study estimates are shown."
 sof <- as.character(knitr::kable(grade_table(grade, es_pb), format = "pipe", align = "lcccccl"))
-sof[2] <- "|:------------------|:----------:|:----------:|:-------------:|:------------:|:----------------:|:-----------|"  # column widths
+sof[2] <- "|:-----------------|:-----------:|:-------------:|:-------------:|:-----------:|:---------------:|:-------------|"  # column widths
 knitr::asis_output(paste(c("", sof, ""), collapse = "\n"))
 ```
 

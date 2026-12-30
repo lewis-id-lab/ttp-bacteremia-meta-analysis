@@ -578,4 +578,8 @@ Full table: `verification/results_54_vs_42_2026-12-30.csv`. The 54-study pool an
 
 **Wording changed by the assistant, for the authors to check.** The eligibility sentence now states the 80% rule for adults and timing from the start of incubation; the paragraph on the 355 reports was replaced by the final flow (the detail stays in appendix section 1.8); the AI declaration names Claude Opus 5.6.
 
+**Registered criteria.** `R/09_registered_criteria.R` repeats the primary analysis under the registered eligibility criteria: 2.68 (2.15 to 3.42). It is for the deviations text, which is not approved and not in the manuscript.
+
+**Journal build.** Quarto 1.9 read the caption delimiter "." in the extension as a path and printed "_extensions/joi" in every table caption; it is now set in `_quarto-joi.yml`. Figures 2 to 5 are exported at 600 dpi by `R/export_joi_figures.R`.
+
 **Open.** Start of timing in Huang 2014 (no PDF); risk of bias for Ingram 2021; 12 reports for which the reviewers gave different reasons; totals of the first Elicit search; repository DOI.
