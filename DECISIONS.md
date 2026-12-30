@@ -556,6 +556,6 @@ Full table: `verification/results_54_vs_42_2026-12-30.csv`. The 54-study pool an
 
 **Tsai 2025.** No change. The workbook already holds plain TTP (adjusted OR 0.97 per hour, 0.94 to 0.99); 0.95 is the modified TTP and stands only in the note. It is per hour and not pooled.
 
-**Environment.** Cloud container, R 4.5.3, brms 2.23.0, cmdstanr 0.9.0, CmdStan 2.40.0, metafor 5.0-1, Quarto 1.9.35. `renv.lock` records other versions (R 4.6.2, metafor 5.2-1) and was not changed.
+**Environment.** Cloud container, R 4.5.3, brms 2.23.0, cmdstanr 0.9.0, CmdStan 2.40.0, metafor 5.0-1, Quarto 1.9.35. `renv.lock` records other versions (R 4.6.2, metafor 5.2-1) and was not changed. Run with `LC_CTYPE=C.UTF-8 LC_COLLATE=C`: another sort order changes the order of the rows, refits the models and shifts the pooled OR in the second decimal (2.55, 2.06 to 3.18).
 
 **Not done.** Figure 1, its captions and the flow counts still describe earlier numbers and wait for the final counts. The five studies accepted for the inclusive pool on 28 December (Arendrup 2011, Davies 2023, Ingram 2021, Bouza 2013, Gaifer 2022) have no extraction rows yet. GRADE is drafted outside the manuscript. The LaTeX version (`_freeze/index/execute-results/tex.json`) is out of date because no LaTeX was available. `joi-submission/` was not rebuilt.
