@@ -348,9 +348,10 @@ entered from a reported odds ratio, hazard ratio or risk ratio, and not from a 2
 checked against the source report for the contrast, the scale and the outcome it described (26
 studies). The PDFs were read by a large language model (Claude Fable 5.2, Anthropic), which
 recorded what each paper reports and a proposed action; one author (R.E.L.) reviewed and confirmed
-the list. The source report was not found for one study (Tsai 2025), whose estimate was
-reclassified from its extraction note. Seven studies were unchanged. The changes are listed in
-@tbl-estcheck.
+the list. The source report of one study (Tsai 2025) was not available at the time of this check, and
+its estimate was reclassified from its extraction note. The report was read on December 15, 2026, and
+confirmed that the estimate is per hour of TTP (adjusted odds ratio, 0.97; 95% CI, 0.94 to 0.99).
+Seven studies were unchanged. The changes are listed in @tbl-estcheck.
 
 | Study | Problem found | Action |
 |:--|:--------|:------|
