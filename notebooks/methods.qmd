@@ -5,7 +5,7 @@ date: today
 
 # PRISMA 2020 flow
 
-![PRISMA 2020 flow diagram, drawn with ggplot2 by `R/04_prisma_flow.R` from `data/prisma_counts.csv`. The review includes 79 studies: 55 in the primary pool and 24 that met only the inclusive criterion and were added in the sensitivity pool. Lines in orange marked with an asterisk are not final.](PRISMA_v4_prisma2020.svg){#fig-prisma width="100%"}
+![PRISMA 2020 flow diagram, drawn with ggplot2 by `R/04_prisma_flow.R` from `data/prisma_counts.csv`. The review includes 57 studies: 42 in the primary pool and 15 that met only the inclusive criterion and were added in the sensitivity pool. Asterisks mark items for which the project records are incomplete.](PRISMA_v4_prisma2020.svg){#fig-prisma width="100%"}
 
 # Search strategy
 
@@ -17,11 +17,11 @@ Records were identified on May 22, 2026, from inception, from five sources:
 - **Web of Science Core Collection** (237)
 - **Cochrane CENTRAL** (1)
 
-Combined yield: 6,014 records → 1,409 duplicates removed in Covidence → 4,605 records entered screening. A further 1,351 of those were subsequently identified as duplicate records that Covidence had not detected, so 3,254 of the screened records were unique.
+Combined yield: 6,014 records → 1,409 duplicates removed in Covidence → 4,605 records entered screening. Matching on DOI and title identified a further 1,436 duplicates, which left 3,169 unique reports. The keyword rules excluded 1,989 of these, 1,180 were screened on title and abstract, 436 were sought in full text and 425 were assessed.
 
 No title and abstract screening was recorded in Covidence, which was used for de-duplication only. Screening was performed by the staged automated procedure described in appendix section 1.8: a deterministic keyword rule set assigned every record to one of five tiers by whether its title and abstract carried a time-to-positivity concept and a bloodstream-infection concept; tier-3 records (blood-culture concept, no detected time-to-positivity signal) with a retrievable PubMed abstract were re-examined by a large language model, which promoted 146 of 299; and records carrying a signal were triaged for relevance, yielding 45 priority candidates. An AI-assisted semantic search tool (Elicit) ranked the same literature in parallel.
 
-Together these routes sent 355 reports to full-text review. Every one of the 355 is present in the database export (333 matched on DOI and the remaining 22 on normalised title), so the semantic search identified no record that the five database searches had not already retrieved. It did, however, do most of the selecting: only 144 of the 355 carried a time-to-positivity signal that the keyword rule set had identified.
+In May 2026 these routes sent 355 reports to full-text review. Every one of the 355 is present in the database export (333 matched on DOI and the remaining 22 on normalised title), so the semantic search identified no record that the five database searches had not already retrieved. It did, however, do most of the selecting: only 144 of the 355 carried a time-to-positivity signal that the keyword rule set had identified.
 
 | How the record reached full-text review | Reports |
 |:---------------------------------------------------------------|--------:|
@@ -32,7 +32,7 @@ Together these routes sent 355 reports to full-text review. Every one of the 355
 
 : The 355 reports sought for full text, by what the keyword rule set had identified in the title and abstract. The 142 tiered without a signal comprise 125 in tier 3, 5 in tier 4 and 12 in tier 5. By retrieval route the same 355 comprise 311 surfaced only by the semantic ranking, 32 only by keyword tiering and relevance triage, and 12 by both. {#tbl-selection-route}
 
-Relevance triage classified only the records promoted at the abstract stage; it did not individually classify the records already in tier 1. It prioritised 45 reports, of which 44 entered the screening pool; the remaining report (growth in anaerobic bottles as a predictor of mortality in *Pseudomonas aeruginosa* bloodstream infection) was dropped without a recorded reason and was not assessed. The records left without a decision were rescreened in December 2026 (appendix section 1.8, stage 4): of 780 unique reports with a time-to-positivity signal, 154 were in the full-text pool and 626 had received no decision; the 132 that mentioned a clinical outcome in an adult population were screened by three language models (Claude Fable 5.2, Claude Opus 4.8, GPT 5.6 (sol)); 11 went to full text, 3 were not retrieved, 8 were read with decisions confirmed by two authors, 7 were excluded and 1 (Huang2014) was added to the sensitivity pool only. The other 494 deferred reports were not screened individually.
+Relevance triage classified only the records promoted at the abstract stage; it did not individually classify the records already in tier 1. It prioritised 45 reports, of which 44 entered the screening pool; the remaining report (growth in anaerobic bottles as a predictor of mortality in *Pseudomonas aeruginosa* bloodstream infection) was dropped without a recorded reason and was not assessed. The records left without a decision were rescreened in December 2026 (appendix section 1.8, stage 4): of 780 unique reports with a time-to-positivity signal, 154 were in the full-text pool and 626 had received no decision; the 132 that mentioned a clinical outcome in an adult population were screened by three language models (Claude Fable 5.2, Claude Opus 4.8, GPT 5.6 (sol)); 11 went to full text, 3 were not retrieved, 8 were read with decisions confirmed by two authors, 7 were excluded and 1 (Huang2014) was added to the sensitivity pool only. The language models did not screen the other 494 deferred reports individually. Two authors separately screened all the deferred reports on title and abstract (624 reports, after one duplicate and Huang2014 were left out).
 
 Because tiering used whatever title and abstract each record carried, duplicate records of the same report could be tiered differently; a report is treated here as carrying a signal if any of its records did, which makes 814 unique reports across tiers 1 and 2.
 

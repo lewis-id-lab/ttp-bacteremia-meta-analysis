@@ -11,8 +11,6 @@ contributes:
       number-sections: false
       link-citations: false
       fig-dpi: 300
-      crossref:
-        title-delim: "."
       filters:
         - at: pre-quarto
           path: joi-pre.lua

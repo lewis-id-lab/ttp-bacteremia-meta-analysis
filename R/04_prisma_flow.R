@@ -1,13 +1,13 @@
 #' Study flow diagram (Figure 1), drawn with ggplot2 from data/prisma_counts.csv.
 #'
 #' Rewritten 2026-12-23 for the final study selection. The counts are the "Counts" sheet of
-#' TTP_PRISMA_2020_flow_v6.xlsx (project files, prisma_flow/). To update the figure, replace
+#' TTP_PRISMA_2020_flow_v12.xlsx (project files, prisma_flow/). To update the figure, replace
 #' the numbers in data/prisma_counts.csv and run
 #'
 #'   MAKE_PRISMA=1 Rscript R/04_prisma_flow.R
 #'
 #' check_counts() stops if the numbers do not add up, or if the pools differ from
-#' data/study_selection.csv. Lines drawn in orange with an asterisk are open items.
+#' data/study_selection.csv. Lines with an asterisk are items with incomplete records.
 #' The earlier flow (57 + 43 studies, verification step) is in the git history.
 
 read_counts <- function(path = "data/prisma_counts.csv") {
@@ -25,7 +25,7 @@ reason_n <- function(n, start, group = "excluded_full_text: ") {
 ft_reasons <- c(
   "Ineligible design" = "Ineligible design", "TTP not measured" = "TTP not measured",
   "No review outcome" = "No review outcome", "Pediatric, or adults not separable" = "Paediatric",
-  "Not bloodstream infection" = "Not bloodstream", "TTP not from start of incubation" = "TTP not from",
+  "Not bloodstream infection" = "Not bloodstream", "TTP not timed from incubation, or not stated" = "TTP not from",
   "Follow-up or differential TTP only" = "Follow-up",
   "TTP only defined cases or contamination" = "TTP used only", "Mycobacterial" = "Mycobacterial",
   "Laboratory or simulated cultures" = "Laboratory",
@@ -33,7 +33,7 @@ ft_reasons <- c(
   "TTP and outcome in different cohorts" = "TTP and outcome", "Not in English" = "Not English",
   "Other, recorded individually" = "Other", "Two reviewers gave different reasons" = "Two reviewers")
 other_reasons <- c("Overlapping or duplicate" = "Overlapping", "No review outcome" = "No review",
-                   "TTP not measured" = "TTP not")
+                   "TTP not measured" = "TTP not", "Not in English" = "Not English")
 
 check_counts <- function(n, selection = "data/study_selection.csv") {
   sum_of <- function(prefix) sum(unlist(n[startsWith(names(n), prefix)]))
@@ -43,7 +43,8 @@ check_counts <- function(n, selection = "data/study_selection.csv") {
       n$identified_Web_of_Science_Core_Collection + n$identified_register,
     n$unique_reports == n$identified_total - n$duplicates_covidence - n$duplicates_ledger,
     n$screened == n$unique_reports - n$excluded_automation,
-    n$screened == n$screened_two_human + n$screened_elicit_llm + n$screened_earlier_lists + n$screened_116,
+    n$screened == n$screened_two_human + n$screened_elicit_llm + n$screened_earlier_lists + n$screened_116 +
+      n$screened_conference_restored,
     n$sought == n$screened - n$excluded_title_abstract,
     n$decision_pending == 0,
     n$assessed == n$sought - n$not_retrieved_download_failed - n$not_retrieved_no_assessment,
@@ -66,7 +67,7 @@ fmt_n <- function(x) format(x, big.mark = ",", trim = TRUE)
 flow_plot <- function(n = read_counts(), font = "Helvetica") {
   check_counts(n)
   f <- function(k) fmt_n(n[[k]])
-  lh <- 0.135; pad <- 0.07; open <- "#B34700"
+  lh <- 0.135; pad <- 0.07; open <- "black"
   A <- c(0.38, 2.05); B <- c(2.62, 2.5); D <- c(5.36, 1.76)   # left edge, width
   rects <- texts <- segs <- NULL
 
@@ -104,12 +105,13 @@ flow_plot <- function(n = read_counts(), font = "Helvetica") {
     paste(f("screened_two_human"), "by two human reviewers"),
     paste(f("screened_elicit_llm"), "by Elicit and LLM triage"),
     paste(f("screened_earlier_lists"), "from earlier study lists"),
-    paste(f("screened_116"), "by one human reviewer (RL)")))
+    paste(f("screened_116"), "by one human reviewer (RL)"),
+    paste(f("screened_conference_restored"), "conference abstracts, by design")))
   b2 <- box(B, 1.9, paste0("b:Excluded on title or abstract (n = ", f("excluded_title_abstract"), ")"))
   a3 <- box(A, 3.18, paste0("b:Reports sought for retrieval (n = ", f("sought"), ")"))
-  b3 <- box(B, 3.1, c(paste0("b:Not retrieved or not assessed (n = ",
+  b3 <- box(B, 3.18, c(paste0(if (n$not_retrieved_no_assessment > 0) "b:Not retrieved or not assessed (n = " else "b:Not retrieved (n = ",
       fmt_n(n$not_retrieved_download_failed + n$not_retrieved_no_assessment), ")"),
-    paste("Could not be retrieved", f("not_retrieved_download_failed")),
+    if (n$not_retrieved_no_assessment > 0) paste("Could not be retrieved", f("not_retrieved_download_failed")),
     if (n$not_retrieved_no_assessment > 0)
       paste0("o:No full-text assessment on file ", f("not_retrieved_no_assessment"), " *")))
   a4 <- box(A, 4.05, paste0("b:Reports assessed at full text (n = ", f("assessed"), ")"))
@@ -142,8 +144,8 @@ flow_plot <- function(n = read_counts(), font = "Helvetica") {
   label_box(0.08, 0.28, a2$t, b4$b, "Screening", "#D6E4F0", 90)
   label_box(0.08, 0.28, inc$t, inc$b, "Included", "#D6E4F0", 90)
   texts <- rbind(texts, data.frame(x = 0.38, y = inc$b + c(0.16, 0.31),
-    label = c("* Open item: the number or its reason may still change.",
-              "TTP, time to positivity. After removal of duplicates, each report is counted once."),
+    label = c("* The project records are incomplete or the two reviewers' reasons differ.",
+              "LLM, large language model; TTP, time to positivity. After removal of duplicates, each report is counted once."),
     face = "plain", col = c(open, "black"), hjust = 0, angle = 0))
 
   arw <- grid::arrow(length = grid::unit(1.7, "mm"), type = "closed")

@@ -2,8 +2,12 @@
 # Render with:  quarto render --profile joi --to joi-docx
 format:
   joi-docx:
+    notebook-links: false      # no "Source: ..." lines under tables and figures
     joi:
       article-type: review       # original-article | review | letter
       tables: end                # end | inline
       figures: separate          # separate | end | inline
       supplement: separate       # separate | keep
+# Set here and not in the extension: Quarto 1.9 reads a "." there as a path.
+crossref:
+  title-delim: "."

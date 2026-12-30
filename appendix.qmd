@@ -94,9 +94,9 @@ The **primary pool** comprises `{r} attr(es_all, "n_studies")` studies meeting t
 | Date and language limits | None at the search level. Reports not published in English were excluded when full texts were retrieved |
 | Filters | No methodological or publication-type filter was applied in any source. The PubMed strategy excluded animal-only records (`NOT (animals[MeSH Terms] NOT humans[MeSH Terms])`; section 1.3). |
 | Concept blocks | The Embase, Scopus and Web of Science strategies combined a time-to-positivity block with one or more clinical-outcome blocks (shock, mortality, sepsis, prognosis, outcome assessment). The protocol specified no outcome block, so adding one was a deviation that may have reduced sensitivity. The wording of each block differs between sources, as shown below. |
-| Records | 6,014 records identified across the five sources; 1,409 duplicates removed automatically in Covidence (none manually); 4,605 records entered screening. A further 1,351 of those were subsequently identified as duplicate records that Covidence had not detected, leaving 3,254 unique records (table 2) |
-| De-duplication | Covidence (automatic), supplemented after export by exact matching on normalized title |
-| Selection route | Covidence was used for de-duplication only; no title and abstract screening was recorded in it. Screening was performed by the staged automated procedure described in section 1.8, which identified 355 reports sought for full-text review. Every one of those 355 reports is present in the database export, so no record reached full text from a source other than the five databases. |
+| Records | 6,014 records identified across the five sources; 1,409 duplicates removed automatically in Covidence (none manually); 4,605 records entered screening. Matching on DOI and title identified a further 1,436 duplicates that Covidence had not detected, leaving 3,169 unique reports (table 2) |
+| De-duplication | Covidence (automatic), supplemented after export by matching on DOI and normalized title. Conference abstracts that share the DOI of a supplement were kept apart |
+| Selection route | Covidence was used for de-duplication only; no title and abstract screening was recorded in it. Screening was performed by the staged automated procedure described in section 1.8, In total 436 reports from the databases were sought in full text. The May 2026 pool of 355 reports is described in section 1.8; every one of them is present in the database export. Seven other reports were assessed outside the database route: six from an earlier Elicit search and one whose source was not recorded. One of the seven was included [@Maillart2012]. |
 | Baseline studies | The 57 studies carried forward came from a preliminary screen done before registration to establish the feasibility of this meta-analysis. It combined the studies included in the previous meta-analysis (Hsieh 2022) with studies found by a semantic search in Elicit (elicit.com). Two further studies (Alvarez 2012 and Peri 2026) were identified by hand-searching at that time. The 57 were not re-screened in the update. |
 
 : Search parameters. {#tbl-search-params}
@@ -111,8 +111,8 @@ The **primary pool** comprises `{r} attr(es_all, "n_studies")` studies meeting t
 | Web of Science | 237 | 148 | 89 |
 | Cochrane CENTRAL | 1 | 1 | 0 |
 | **Total** | **6,014** | **1,409** | **4,605** |
-| *Residual duplicates identified after export* | | *1,351* | |
-| ***Unique records screened*** | | | ***3,254*** |
+| *Residual duplicates identified after export* | | *1,436* | |
+| ***Unique reports*** | | | ***3,169*** |
 
 : Records retrieved per source, from the Covidence import records. {#tbl-search-counts}
 
@@ -204,8 +204,22 @@ TITLE-ABS-KEY ( "time to positivity" OR "time to blood culture positivity"
 
 ## 1.8 Screening and prioritization methods
 
-Title and abstract screening was performed by a staged automated procedure. Covidence was used
-for de-duplication only; no screening decisions were recorded in it.
+Title and abstract screening was performed by a staged procedure. Covidence was used
+for de-duplication only; no screening decisions were recorded in it. In the final flow (Figure 1 of the
+main text), the keyword rules of stage 1 excluded 1,989 of the 3,169 unique reports. The other 1,180 were screened
+on title and abstract by the routes below. The stages describe the work in the order in which it was done, so the
+counts given at each stage are those of that date.
+
+| Route | Reports |
+|:---------------------------------------------------------------|--------:|
+| Two authors separately (R.E.L., F.P.; stage 4) | 624 |
+| Semantic search tool (Elicit) and large language model triage | 345 |
+| One author (R.E.L.) | 116 |
+| Earlier study lists | 49 |
+| Conference abstracts identified with AI assistance and excluded by design, with one author's agreement | 46 |
+| **Total** | **1,180** |
+
+: Title and abstract screening routes in the final flow. {#tbl-screen-routes}
 
 **Stage 1 — deterministic keyword classification.** Every record was classified by a rule set
 (`scripts/tier_new_papers.py`, reproduced in the data deposit) that matched title and abstract
@@ -262,8 +276,9 @@ across include, exclude and unsure) and on all 121 exclusions. Every report mark
 authors (R.E.L., F.P.). The rescreen identified one additional study, which reported no association
 between TTP and mortality and entered the sensitivity pool only [@Huang2014]. Two further reports, found by scanning the titles of the 292 adult deferred
 reports that had no outcome term, were also read. The language models did not screen the other 494 deferred reports individually. Two authors (R.E.L., F.P.) also separately
-screened the titles and abstracts of 624 reports, with 94.2% agreement (Cohen's kappa 0.70 for pass
-versus exclude). The screening forms, the merged decisions and the list of all 626 deferred reports are
+screened the titles and abstracts of all the deferred reports, with 94.2% agreement (Cohen's kappa 0.70 for pass
+versus exclude). These are the 624 reports counted as screened by two reviewers in the study flow. The list of 626
+holds one report twice and also holds Huang 2014, which had already been read in full. The screening forms, the merged decisions and the list of all 626 deferred reports are
 in the data deposit (`screening_deferred/`).
 
 | Report | Route | Full-text decision | Reason |
@@ -288,7 +303,7 @@ in the data deposit (`screening_deferred/`).
 included studies were checked for duplicate reports, overlapping cohorts and eligibility of the
 exposure, and the reported effect estimates were checked against the source reports (stage 7).
 Nine were removed or reclassified (@tbl-removed). The counts in the remainder of this
-appendix and in the main text are those after stage 10.
+appendix and in the main text are those after stage 11.
 
 | Report | Action | Reason |
 |:--|:--|:--------|
@@ -466,7 +481,7 @@ One outcome was also added for a study already in the primary pool: persistent b
 [@Chen2018], 5/37 with TTP <10 h and 7/169 with TTP ≥10 h.
 
 Savithri 2011, removed at stage 8, is now recorded as not retrieved, because its full text could not be
-obtained and the reason given at stage 8 could not be confirmed.
+obtained and the reason given at stage 8 could not be confirmed. It was obtained later (stage 11).
 
 Two studies were excluded on December 27, 2026 because their full text is not in English: Fenoll 2022
 [@Fenoll2022] (Spanish; inclusive only at stage 8) and Takahashi 2022 [@Takahashi2022] (Japanese; in the
@@ -498,11 +513,28 @@ results were known. Forty-two met it. The other 12 were excluded from both pools
 Mandolfo 2020 was the only primary study of microbiological clearance, so no study of that outcome remains.
 The primary analysis with these 12 studies restored is in section 5.8.
 
-This left 42 studies in the primary pool and 65 in the sensitivity pool. None of the 23
-inclusive-only studies has an effect size that can be pooled, so the primary and sensitivity models of
-mortality use the same data.
+The same check was then applied to the studies that met only the inclusive criterion, and 13 were excluded. One
+timed TTP from collection (Lambregts 2017). Twelve did not state the starting point: Aldemir 2026, Bouza 2013, Comba 2024, Gavronski 2020, He 2024,
+Ishikawa 2025, Kitagawa 2025, Krus 2021, Ning 2016, Oldberg 2021, Ratzinger 2016 and Rojas 2013. The starting
+point in Huang 2014 [@Huang2014] could not be checked because the full text was not available, and the study was kept.
 
-**Composition of the 355 reports sought for full text.** The two routes overlap, and most of the
+**Stage 11 — age rule and remaining reports (December 28 and 30, 2026).** These decisions were also made after the
+results were known, and were agreed by two authors (R.E.L., F.P.).
+
+- *Age.* Many cohorts include a few patients under 18 years without reporting adults separately. On December 28 one rule was
+  set: at least 80% of the patients had to be adults, or adult data had to be reported separately. Of 21 reports
+  excluded earlier for mixed ages, five then met the inclusive criterion: Arendrup 2011 [@Arendrup2011], Davies 2023 [@Davies2023],
+  Gaifer 2022 [@Gaifer2022], Ingram 2021 [@Ingram2021] and Bouza 2013, which was excluded again at stage 10. Four stayed excluded for age, and 12 stayed excluded for another reason.
+  Kim 2010 and Martín-Gutiérrez 2017, in the primary pool, do not give the number of patients under 18.
+- *Savithri 2011.* The full text was obtained. The study was excluded because the start of TTP is not defined.
+- *Reports without a recorded full-text assessment (61).* Five were duplicate records. Fifty-one were excluded on the
+  abstract and are counted as title and abstract exclusions. Five were excluded on the full text.
+
+This left 42 studies in the primary pool and 57 in the sensitivity pool. None of the 15
+inclusive-only studies has an effect size that can be pooled, so the primary and sensitivity models of
+mortality use the same data. Five of the 15 reported no association between TTP and mortality [@BenAmi2008; @Huang2013; @Huang2014; @Maillart2012; @Sunnerhagen2026].
+
+**Composition of the May 2026 pool of 355 reports sought for full text.** The two routes overlap, and most of the
 reports that reached full text had no time-to-positivity signal detectable by the keyword rule
 set:
 
@@ -521,13 +553,13 @@ of the review question. All 355 reports that the combined routes sent to full-te
 present in the database export (333 matched on DOI and the remaining 22 on normalized title), so
 the tool identified no record that the five database searches had not already retrieved. It did,
 however, perform most of the selection: of the 355 reports sent to full text, only 144 carried a
-time-to-positivity signal that the keyword rule set had identified (@tbl-selection-route). It therefore acted as a selection tool and not as an
-information source, which is why it is not shown as a source in the study-flow diagram in the main
+time-to-positivity signal that the keyword rule set had identified (@tbl-selection-route). It therefore acted as a selection tool for these reports and not as an
+information source. The earlier Elicit search, done before registration, is shown under other methods in the study-flow diagram in the main
 text. The question entered was whether time to positivity predicts the risk of antibiotic
 failure in adults with blood-culture-confirmed bloodstream infection, with persistent bacteremia,
 relapse or recurrence, microbiological clearance, and all-cause mortality as outcomes.
 
-**Full-text assessment.** The 302 reports assessed at full text were evaluated by a large language
+**Full-text assessment.** The 302 reports of the May 2026 pool that were assessed at full text at that time were evaluated by a large language
 model agent (Claude Opus 4.7, Anthropic) working from the full-text PDFs against the written
 eligibility criteria, with a decision and a specific reason recorded for every report. Two authors
 (R.E.L., F.P.) reviewed the 43 included reports and their extracted data against the source PDFs.
@@ -556,8 +588,8 @@ CINAHL Complete (EBSCOhost), ClinicalTrials.gov, WHO ICTRP, medRxiv and bioRxiv 
 
 **Strict criterion (primary pool).** A study was eligible if all of the following held:
 
-1. Population: adults with bacteremia, candidemia, or another bloodstream infection confirmed by blood culture.
-2. Exposure: time to blood culture positivity measured by an automated continuous-monitoring system.
+1. Population: bacteremia, candidemia, or another bloodstream infection confirmed by blood culture, in a cohort with at least 80% adults (18 years or older) or with adult data reported separately.
+2. Exposure: time to blood culture positivity measured from the start of incubation by an automated continuous-monitoring system. Studies that timed it from collection or from receipt in the laboratory, or that did not state the start clearly, were excluded.
 3. Outcome: at least one of mortality, persistent bacteremia, microbiological clearance, or relapse.
 4. A quantitative association between TTP and the outcome: a 2×2 table by TTP category, an odds, hazard or risk ratio with a confidence interval, or a per-hour coefficient with its standard error.
 
@@ -617,7 +649,7 @@ studies_tbl |>
     Pathogen,
     Outcomes,
     `Cut-point (h)` = Cutpoint,
-    RoB = str_to_title(rob_overall),
+    RoB = coalesce(str_to_title(rob_overall), "NR"),
     Pool) |>
   tab(w = c(3.4, 1.5, 1.8, .8, 1, 1.3, 1.1, 1.1, 1.1))
 ```
@@ -1191,6 +1223,63 @@ sel |> transmute(Data = data, Model = model, k,
 
 The registration did not give the cutpoints, so commonly used ones were chosen. The models assume that selection depends only on the p value and treat effect sizes as independent, and they cannot separate selective publication from real differences between small and large studies.
 
+## 5.9 GRADE certainty ratings
+
+The question rated is whether adults with bloodstream infection and short TTP have worse outcomes than those with long TTP. The ratings concern whether an association exists, not its size. Each outcome starts at high certainty, as advised for observational evidence on prognostic factors [@Foroutan2020]. The ratings and reasons were drafted by a large language model (Claude Opus 5.6, Anthropic) from the results in this appendix on December 30, 2026, after the results were known, and were accepted by two authors (R.E.L., F.P.). The authors did not rate independently before seeing the draft. The summary of findings is in the main text.
+
+| Domain | Rating | Reason |
+|:-----------|:-----------|:------------------------------------------------|
+| Risk of bias | Serious (−1) | By QUIPS, 15 effect sizes are at low, 25 at moderate and 5 at high risk. Only 21 of 45 are adjusted, so confounding by severity and source is likely |
+| Inconsistency | Not serious | 41 of 45 effect sizes point to higher mortality with short TTP. Median I² is 42%, and the 95% prediction interval (0.96 to 6.97) just includes 1 |
+| Indirectness | Not serious | The patients, TTP and mortality match the question. Cutpoints and the time of death vary between studies |
+| Imprecision | Not serious | 1,427 deaths, and an interval far from 1 |
+| Publication bias | Strongly suspected (−1) | The funnel plot is asymmetric (Egger p = 0.023). Trim-and-fill gives 2.03. Selection models give 1.56 to 1.81, and one of their four intervals includes 1 |
+| Rating up | None | The OR is above 2, but bias could explain part of it. Higher cutpoints give weaker associations, but this compares studies, not patients |
+
+: GRADE domains, mortality, all pathogens (low). {#tbl-grade-all}
+
+| Domain | Rating | Reason |
+|:-----------|:-----------|:------------------------------------------------|
+| Risk of bias | Serious (−1) | 9 effect sizes are at low, 15 at moderate and 2 at high risk; 12 of 26 are adjusted |
+| Inconsistency | Not serious | 25 of 26 effect sizes point the same way. Median I² is 28%, and the prediction interval (1.53 to 7.59) excludes 1 |
+| Indirectness | Not serious | As for all pathogens |
+| Imprecision | Not serious | 555 deaths, and an interval far from 1 |
+| Publication bias | Strongly suspected (−1) | Carried over from the overall analysis; not tested in this group alone |
+| Rating up | None | The OR is above 3, but bias could explain part of it |
+
+: GRADE domains, mortality, Gram-negative (low). {#tbl-grade-gn}
+
+| Domain | Rating | Reason |
+|:-----------|:-----------|:------------------------------------------------|
+| Risk of bias | Serious (−1) | 4 effect sizes are at low, 6 at moderate and 1 at high risk; 6 of 11 are adjusted |
+| Inconsistency | Not serious | 10 of 11 effect sizes point the same way. Median I² is 31%, but the prediction interval is wide (0.65 to 5.57) |
+| Indirectness | Not serious | As for all pathogens |
+| Imprecision | Not serious | 419 deaths, and the interval excludes 1, although its lower limit is a small effect |
+| Publication bias | Strongly suspected (−1) | Carried over from the overall analysis; eight studies are too few to test it here |
+| Rating up | None | The OR is below 2 |
+
+: GRADE domains, mortality, Gram-positive (low). {#tbl-grade-gp}
+
+| Domain | Rating | Reason |
+|:-----------|:-----------|:------------------------------------------------|
+| Risk of bias | Serious (−1) | One effect size each at low, moderate and high risk |
+| Inconsistency | Not serious | One of three studies points the other way, but all intervals are wide. This is counted under imprecision |
+| Indirectness | Not serious | All three are fungemia cohorts with mortality |
+| Imprecision | Very serious (−2) | The interval (0.65 to 2.74) runs from an important reduction to an important increase, with 188 deaths |
+| Publication bias | Not rated | Three studies are too few to judge |
+
+: GRADE domains, mortality, fungal (very low). {#tbl-grade-fungal}
+
+| Domain | Rating | Reason |
+|:-----------|:-----------|:------------------------------------------------|
+| Risk of bias | Serious (−1) | Two of the three studies are at moderate risk, and one gives an unadjusted estimate |
+| Inconsistency | Not serious | All three find more persistence with short TTP |
+| Indirectness | Serious (−1) | Persistence means 7 days or more, 3 days or more, or more than 3 days of appropriate antibiotics |
+| Imprecision | Serious (−1) | Two intervals are very wide (1.09 to 18.5 and 1.08 to 12.1). The third is 1.48 to 2.75 |
+| Publication bias | Not rated | Three studies are too few to judge |
+
+: GRADE domains, persistent bacteremia (very low). {#tbl-grade-pb}
+
 # 6. Reproducibility
 
 Model fits are cached in `_brms_cache/` (not in the repository) and are regenerated by rendering the analysis notebooks or by `fit_all_models()` in `R/02_fit_models.R`; see the project README for CmdStan setup. This appendix can be rendered on its own with `quarto render appendix.qmd --to docx`.
@@ -1202,11 +1291,11 @@ sessionInfo()
 
 # 7. R packages
 
-All analyses were run in R `{r} paste(R.version$major, R.version$minor, sep = ".")` with Quarto `{r} tryCatch(system2("quarto", "--version", stdout = TRUE)[1], error = \(e) "(version not found)")` for rendering. The table below lists the R packages that the analysis code calls directly, plus the Stan interface packages that `brms` uses to fit the models. Versions are those recorded in the project lockfile (`renv.lock`), which also lists every indirect dependency; `renv::restore()` reinstalls them.
+All analyses were run in R `{r} paste(R.version$major, R.version$minor, sep = ".")` with Quarto `{r} tryCatch(system2("quarto", "--version", stdout = TRUE)[1], error = \(e) "(version not found)")` for rendering. The table below lists the R packages that the analysis code calls directly, plus the Stan interface packages that `brms` uses to fit the models. Versions are those installed when the final results and this appendix were built. The project lockfile (`renv.lock`) records the library used earlier in the project, in which some versions differ, and lists every indirect dependency.
 
 ```{r}
 #| label: tbl-packages
-#| tbl-cap: "R packages used in the analysis, with the versions recorded in `renv.lock`."
+#| tbl-cap: "R packages used in the analysis, with the versions installed when this appendix was built."
 pkg_roles <- tribble(
   ~Package,      ~Use,
   "brms",        "Bayesian random-effects models and meta-regressions",
@@ -1236,10 +1325,9 @@ pkg_roles <- tribble(
   "knitr",       "Executing code chunks and formatting tables",
   "rmarkdown",   "Document rendering with knitr"
 )
-lock_pkgs <- jsonlite::read_json("renv.lock")$Packages
 cited <- c("brms", "rstan", "metafor", "posterior", "loo", "lme4", "tidyverse")
 pkg_roles |>
-  mutate(Version = vapply(Package, \(p) lock_pkgs[[p]]$Version %||% NA_character_, ""),
+  mutate(Version = vapply(Package, \(p) tryCatch(as.character(packageVersion(p)), error = \(e) NA_character_), ""),
          .after = Package) |>
   mutate(Reference = ifelse(Package %in% cited, paste0("[@pkg_", Package, "]"), "")) |>
   tab(w = c(2, 1.2, 5, 1.5))
@@ -1275,21 +1363,21 @@ Location refers to the main manuscript (MS) section or to this appendix (App.). 
 | | 13c | Describe any methods used to tabulate or visually display results of individual studies and syntheses. | App. sections 2.1 and 2.3 (tables of studies and effect sizes) and 4.2 (forest plot and pooled posterior) |
 | | 13d | Describe any methods used to synthesize results and provide a rationale for the choice(s). If meta-analysis was performed, describe the model(s), method(s) to identify the presence and extent of statistical heterogeneity, and software package(s) used. | MS, Statistical analysis; App. sections 3, 4, 7 |
 | | 13e | Describe any methods used to explore possible causes of heterogeneity among study results. | MS, Statistical analysis; App. sections 5.3, 5.4 |
-| | 13f | Describe any sensitivity analyses conducted to assess robustness of the synthesized results. | MS, Statistical analysis; App. sections 5.1, 5.2, 5.6, 5.7 |
+| | 13f | Describe any sensitivity analyses conducted to assess robustness of the synthesized results. | MS, Statistical analysis; App. sections 5.1, 5.2, 5.6 to 5.8 |
 | Reporting bias assessment | 14 | Describe any methods used to assess risk of bias due to missing results in a synthesis (arising from reporting biases). | MS, Statistical analysis, Publication bias; App. section 5.5 |
-| Certainty assessment | 15 | Describe any methods used to assess certainty (or confidence) in the body of evidence for an outcome. | Not done; stated in MS, Statistical analysis and Discussion (limitations) |
+| Certainty assessment | 15 | Describe any methods used to assess certainty (or confidence) in the body of evidence for an outcome. | MS, Statistical analysis; App. section 5.9 |
 | **RESULTS** | | | |
 | Study selection | 16a | Describe the results of the search and selection process, from the number of records identified in the search to the number of studies included in the review, ideally using a flow diagram. | MS, Search strategy and study selection, PRISMA flow diagram; App. sections 1.2, 1.8 |
-| | 16b | Cite studies that might appear to meet the inclusion criteria, but which were excluded, and explain why they were excluded. | App. section 1.8: reports read and excluded at the December 2026 rescreen (stage 4), and studies removed after initial inclusion, each with its reason (stages 5, 7 and 8). The decision and reason for every full-text exclusion are in the data deposit. |
+| | 16b | Cite studies that might appear to meet the inclusion criteria, but which were excluded, and explain why they were excluded. | App. section 1.8: reports read and excluded at the December 2026 rescreen (stage 4), and studies removed after initial inclusion, each with its reason (stages 5 and 7 to 11). The decision and reason for every full-text exclusion are in the data deposit. |
 | Study characteristics | 17 | Cite each included study and present its characteristics. | App. sections 2.1, 2.2 |
 | Risk of bias in studies | 18 | Present assessments of risk of bias for each included study. | MS, Study selection and characteristics; App. section 2.1 (overall rating) |
 | Results of individual studies | 19 | For all outcomes, present, for each study: (a) summary statistics for each group (where appropriate) and (b) an effect estimate and its precision, ideally using structured tables or plots. | App. sections 2.3 (effect sizes) and 4.2 (forest plot) |
 | Results of syntheses | 20a | For each synthesis, briefly summarize the characteristics and risk of bias among contributing studies. | MS, Study selection and characteristics; App. section 2.2 |
 | | 20b | Present results of all statistical syntheses conducted. If meta-analysis was done, present for each the summary estimate and its precision and measures of statistical heterogeneity. | MS, Primary analysis, Pathogen class, TTP cutpoint, Clinical failure outcomes; App. section 4.1 |
 | | 20c | Present results of all investigations of possible causes of heterogeneity among study results. | MS, Pathogen class, TTP cutpoint; App. sections 5.3, 5.4 |
-| | 20d | Present results of all sensitivity analyses conducted to assess the robustness of the synthesized results. | MS, Sensitivity analyses; App. sections 5.1, 5.2, 5.6, 5.7 |
+| | 20d | Present results of all sensitivity analyses conducted to assess the robustness of the synthesized results. | MS, Sensitivity analyses; App. sections 5.1, 5.2, 5.6 to 5.8 |
 | Reporting biases | 21 | Present assessments of risk of bias due to missing results (arising from reporting biases) for each synthesis assessed. | MS, Publication bias (mortality only); App. section 5.5 |
-| Certainty of evidence | 22 | Present assessments of certainty (or confidence) in the body of evidence for each outcome assessed. | Not done |
+| Certainty of evidence | 22 | Present assessments of certainty (or confidence) in the body of evidence for each outcome assessed. | MS, Certainty of the evidence (summary of findings table); App. section 5.9 |
 | **DISCUSSION** | | | |
 | Discussion | 23a | Provide a general interpretation of the results in the context of other evidence. | MS, Discussion |
 | | 23b | Discuss any limitations of the evidence included in the review. | MS, Discussion (strengths and limitations paragraph) |

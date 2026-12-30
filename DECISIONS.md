@@ -561,3 +561,21 @@ Full table: `verification/results_54_vs_42_2026-12-30.csv`. The 54-study pool an
 **Not done.** Figure 1, its captions and the flow counts still describe earlier numbers and wait for the final counts. The five studies accepted for the inclusive pool on 28 December (Arendrup 2011, Davies 2023, Ingram 2021, Bouza 2013, Gaifer 2022) are not in the pool yet. Corrected later the same day: only Ingram 2021 lacks extraction rows; the other four have them and only need their pool flag changed. GRADE is drafted outside the manuscript. The LaTeX version (`_freeze/index/execute-results/tex.json`) is out of date because no LaTeX was available. `joi-submission/` was not rebuilt.
 
 **Appendix, stage 7 (30 December, evening).** The sentence saying that the source report of Tsai 2025 was not found was corrected: it was read on 15 December. Not rendered yet; the documents are rebuilt when the final study list is applied.
+
+## 2026-12-30 (evening) — Final study list, GRADE, Figure 1 and flow counts
+
+**Decisions (R. E. Lewis, 2026-12-30; F. Pangallo's agreement reported by R. E. Lewis).** The study decisions, including the 12 timing exclusions, are agreed by both. The timing rule also applies to the inclusive-only studies (13 leave). Savithri 2011 is excluded (start of TTP not defined). The proposals on the 61 May reports and the 12 age-rechecked reports are accepted. Pools: 42 primary, 15 inclusive only, 57 in all. Source: `TTP_PRISMA_2020_flow_v12.xlsx` (project files, `prisma_flow/`); `data/study_selection.csv` and `data/prisma_counts.csv` match it.
+
+**Results.** No model was refitted. None of the changed studies has a poolable effect size, so every pooled estimate stands (mortality OR 2.54, 2.07 to 3.19).
+
+**Ingram 2021** was added to the workbook. Its rows come from the 80% age-recheck sheet (PDF read on 28 December) and the PubMed abstract. Its risk of bias has not been rated.
+
+**GRADE.** Ratings drafted by the assistant (Claude Opus 5.6) and accepted by both authors: low for mortality overall, Gram-negative and Gram-positive; very low for fungal mortality and persistent bacteremia. Summary of findings in the main text (`R/08_grade.R` computes it), reasons in appendix section 5.9. The fungal difference is 88 more (102 fewer to 242 more) and not 89 (103 fewer), as in the draft: the draft used rounded inputs.
+
+**Appendix stage 4.** The 624 reports screened by both authors are the 626 deferred reports; the longer list holds one report twice (Mulholland 1997) and Huang 2014, already read in full.
+
+**Approved text.** Leave-one-out result, result with the 12 studies restored, and the appendix table of registered analyses.
+
+**Wording changed by the assistant, for the authors to check.** The eligibility sentence now states the 80% rule for adults and timing from the start of incubation; the paragraph on the 355 reports was replaced by the final flow (the detail stays in appendix section 1.8); the AI declaration names Claude Opus 5.6.
+
+**Open.** Start of timing in Huang 2014 (no PDF); risk of bias for Ingram 2021; 12 reports for which the reviewers gave different reasons; totals of the first Elicit search; repository DOI.
