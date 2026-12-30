@@ -23,6 +23,8 @@ fi
 if [ -d "$SRC/index-figures" ]; then
   cp "$SRC"/index-figures/* "$OUT"/
 fi
+# Replace the embedded copies of Figures 2 to 5 with 600 dpi versions
+Rscript R/export_joi_figures.R "$OUT"
 
 # Supplementary appendix: built separately by R/build_appendix_docx.R
 if [ -f "downloads/appendix.docx" ]; then
