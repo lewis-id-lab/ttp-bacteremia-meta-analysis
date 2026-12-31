@@ -292,7 +292,7 @@ All authors report no conflicts of interest.
 
 # Data and code availability {.unnumbered}
 
-The extraction workbook, analysis code, and rendered notebooks are included in the manuscript project. \[Insert repository and DOI, for example an OSF project, once deposited.\]
+The extraction workbook, analysis code, and rendered notebooks are available in the public project repository at https://github.com/lewis-id-lab/ttp-bacteremia-meta-analysis.
 
 # Use of artificial intelligence {.unnumbered}
 
