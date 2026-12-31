@@ -597,6 +597,50 @@ CINAHL Complete (EBSCOhost), ClinicalTrials.gov, WHO ICTRP, medRxiv and bioRxiv 
 
 **Exclusions under both criteria.** Narrative reviews, case reports or series of fewer than 10 patients, editorials, conference abstracts, and study protocols; studies in which TTP was not measured (for example, duration of bacteremia in days, time to antibiotic, or transport time); studies that used TTP only as part of a catheter-related bloodstream infection case definition; populations without bloodstream infection; and reports whose full text was not in English.
 
+## 1.11 Deviations from the registered protocol
+
+The table compares the PROSPERO record of June 5, 2026 (CRD420261398553) with what was done. The record is being amended to match.
+
+| Topic | Registered (PROSPERO, June 5, 2026) | Done in this review | Effect |
+|:-------------|:-----------------------|:---------------------------|:---------------------------|
+| Candida-only studies | Excluded | Included, with a separate fungal model | 7 included studies are restricted to candidemia or fungemia: 4 primary (Balaji 2024, Kim 2013, Nunes 2013, Sachu 2024) and 3 inclusive only (Arendrup 2011, Ben-Ami 2008, Huang 2013). The fungal model has 3 effect sizes |
+| Age | Adults, or adult subgroups that can be extracted from mixed cohorts | Cohorts with at least 80% adults, or adult data reported separately. Rule set on December 28, 2026, after the results were known | 3 further primary studies include patients under 18, or do not exclude them: Kim 2010, Martín-Gutiérrez 2017, Prinsloo 2023. Ljungquist 2025 may also include them (see below) |
+| Start of timing | TTP is the time from start of incubation to detection; no rule for reports that leave the start unclear | Studies were excluded if TTP was timed from collection or from receipt in the laboratory, or if the report did not state the start of timing clearly. Applied on December 30, 2026, after the results were known | 25 studies excluded, 12 of them primary. With the 12 restored the pooled OR is 2.43 (1.99 to 3.01) |
+| Language | No restriction; translation where needed | Reports not in English excluded | Language is the recorded reason for 12 reports: 9 at title and abstract, and 3 at full text (Bolukcu 2018, Fenoll 2022, Takahashi 2022) |
+| Conference abstracts | No rule; a search of conference proceedings was planned | Excluded | Not known |
+| Sensitivity pool | Not planned; studies without an extractable estimate excluded | 15 such studies kept in a separate pool | None on the pooled estimate |
+| Outcomes | All-cause mortality; persistent bacteremia (failure of microbiological clearance) as an additional outcome | Clearance named separately, and relapse added | No included primary study reports clearance or relapse by TTP |
+| Mortality time point | In-hospital mortality in the primary analysis, 30-day mortality in a sensitivity analysis | All reported time points pooled, with a study-level random intercept | 3 studies contribute both in-hospital and fixed-time mortality: Chen 2018, Cilloniz 2017, Lin 2016 |
+| Choice of estimate | Adjusted preferred to unadjusted | 2×2 data preferred to reported estimates, which gives crude odds ratios | Many studies with both contribute the crude estimate. The adjusted-only analysis is in section 5.7 |
+| Effect measure | Odds ratios | Hazard ratios and risk ratios pooled with odds ratios without conversion | Not known |
+| Risk of bias | ROBINS-E | QUIPS | Not known |
+| Certainty of evidence | GRADE for prognostic factors | Done after the results were known. Drafted by an AI model and accepted by R.E.L. and F.P. on December 30, 2026 | None on the estimates |
+| Sources | CENTRAL, Embase, MEDLINE and PubMed | Scopus and Web of Science also searched | Broader search |
+| Search strategy | No outcome block | Outcome block in Embase, Scopus and Web of Science | May have reduced sensitivity (section 1.1) |
+| Supplementary searching | Forward and backward citation tracking | Not done (section 1.9) | Not known |
+| Contact with authors | Planned in one field, ruled out in another | No study author was contacted | Not known |
+| Screening | Two independent reviewers (M.B., R.E.L.), with Cohen's kappa at each stage | Several routes, with keyword rules and AI tools; R.E.L. and F.P. separately screened 624 reports, kappa 0.70 (section 1.8) | Not known |
+| Model settings | Target acceptance 0.95; Hartung-Knapp-Sidik-Jonkman adjustment | Target acceptance 0.99; no such adjustment | None expected on the Bayesian estimate |
+| Meta-regression | Pathogen class, cutpoint, risk of bias, year | Source of the effect size added; risk of bias examined by restriction, not as a moderator | None on the primary estimate |
+| Sensitivity analyses | Leave-one-out by study, cumulative by year, outlier exclusion | First run on December 27, 2026, after the main results were known (section 5.8) | None on the primary estimate |
+| Reporting bias | Funnel plot, Egger test, trim-and-fill, two step-function selection models | Selection models first run on December 27, 2026, after the main results were known (section 5.8); Begg test added | None on the primary estimate |
+
+: Deviations from the registered protocol. {#tbl-deviations}
+
+To show the effect of the eligibility changes, we repeated the primary mortality analysis under the registered criteria (@tbl-regcriteria). The four studies restricted to candidemia and the three other cohorts that may include patients younger than 18 years were removed; six of these seven contribute a mortality effect size. Takahashi 2022, excluded for language, was not added back, because its start of timing was not checked. Ljungquist 2025 covers all blood cultures in one region and may also include patients under 18, but it contributes no mortality effect size, so it does not change any row.
+
+```{r}
+#| label: tbl-regcriteria
+#| tbl-cap: "Primary mortality analysis under the criteria of this review and under the registered criteria. Pooled odds ratio (OR) with its 95% credible interval."
+rc <- read.csv("verification/registered_criteria.csv")
+rc$txt <- sprintf("%.2f (%.2f to %.2f)", rc$or, rc$lo, rc$hi)
+rc1 <- function(cr, label) { d <- rc[rc$criteria == cr, ]; g <- function(x) d$txt[d$group == x]
+  tibble(Analysis = label, `Effect sizes (studies)` = sprintf("%d (%d)", d$k[d$group == "all"], d$studies[d$group == "all"]),
+         `All pathogens` = g("all"), `Gram-negative` = g("gram_negative"), `Gram-positive` = g("gram_positive")) }
+stopifnot(rc$k[rc$criteria == "current" & rc$group == "all"] == nrow(es_mort))
+bind_rows(rc1("current", "Current analysis"), rc1("registered", "Registered criteria")) |> tab(w = c(1.6, 1.4, 1.6, 1.6, 1.6))
+```
+
 # 2. Included studies
 
 ## 2.1 Study characteristics
@@ -1386,7 +1430,7 @@ Location refers to the main manuscript (MS) section or to this appendix (App.). 
 | **OTHER INFORMATION** | | | |
 | Registration and protocol | 24a | Provide registration information for the review, including register name and registration number, or state that the review was not registered. | MS, Protocol and registration (PROSPERO CRD420261398553); registered June 5, 2026, after the searches and screening |
 | | 24b | Indicate where the review protocol can be accessed, or state that a protocol was not prepared. | MS, Protocol and registration; PROSPERO record CRD420261398553 |
-| | 24c | Describe and explain any amendments to information provided at registration or in the protocol. | MS, Search strategy and study selection, Discussion (limitations); App. sections 1.1, 1.9 |
+| | 24c | Describe and explain any amendments to information provided at registration or in the protocol. | MS, Search strategy and study selection, Protocol and registration, Discussion (limitations); App. sections 1.1, 1.8, 1.9 and 1.11 |
 | Support | 25 | Describe sources of financial or non-financial support for the review, and the role of the funders or sponsors in the review. | MS, Funding |
 | Competing interests | 26 | Declare any competing interests of review authors. | MS, Declaration of competing interest |
 | Availability of data, code and other materials | 27 | Report which of the following are publicly available and where they can be found: template data collection forms; data extracted from included studies; data used for all analyses; analytic code; any other materials used in the review. | MS, Data availability; App. section 6 |

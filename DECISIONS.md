@@ -583,3 +583,11 @@ Full table: `verification/results_54_vs_42_2026-12-30.csv`. The 54-study pool an
 **Journal build.** Quarto 1.9 read the caption delimiter "." in the extension as a path and printed "_extensions/joi" in every table caption; it is now set in `_quarto-joi.yml`. Figures 2 to 5 are exported at 600 dpi by `R/export_joi_figures.R`.
 
 **Open.** Start of timing in Huang 2014 (no PDF); risk of bias for Ingram 2021; 12 reports for which the reviewers gave different reasons; totals of the first Elicit search; repository DOI.
+
+## 2026-12-31: deviations from the protocol added
+
+R.E.L. approved the wording changed on December 30 and the protocol deviations text. The deviations are in Methods, the limitations and the new appendix section 1.11; the registered-criteria analysis is written to `verification/registered_criteria.csv` by `R/09_registered_criteria.R`.
+
+Changed from the approved draft: the paper says the PROSPERO record "is being amended", because the amendment has no date or version yet; "35 studies and not 42" became "at least seven of the 42 would have been excluded", because Ljungquist 2025 may also include patients under 18.
+
+**Open.** The sentence on who reviewed the full-text decisions is not in the paper: its scope (all reports, or exclusions only) is not confirmed.
