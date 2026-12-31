@@ -29,15 +29,25 @@ suppressPackageStartupMessages({
   library(purrr)
 })
 
+# Read a sheet, forcing the named columns to logical and guessing the rest.
+read_sheet_logical <- function(path, sheet, logical_cols) {
+  nms <- names(readxl::read_excel(path, sheet = sheet, n_max = 0))
+  stopifnot(all(logical_cols %in% nms))
+  readxl::read_excel(path, sheet = sheet,
+                     col_types = ifelse(nms %in% logical_cols, "logical", "guess"))
+}
+
 prepare_effect_sizes <- function(xlsx_path,
                                  include_inclusive_pool = FALSE,
                                  drop_contaminated_ttp = TRUE) {
   stopifnot(file.exists(xlsx_path))
 
-  tbl_study      <- readxl::read_excel(xlsx_path, sheet = "tbl_study")
+  # single_center and adjusted hold TRUE/FALSE cells; reading them as logical avoids one
+  # "Coercing boolean to numeric" warning per cell (readxl otherwise guesses numeric).
+  tbl_study      <- read_sheet_logical(xlsx_path, "tbl_study", "single_center")
   tbl_population <- readxl::read_excel(xlsx_path, sheet = "tbl_population")
   tbl_ttp        <- readxl::read_excel(xlsx_path, sheet = "tbl_ttp")
-  tbl_outcomes   <- readxl::read_excel(xlsx_path, sheet = "tbl_outcomes")
+  tbl_outcomes   <- read_sheet_logical(xlsx_path, "tbl_outcomes", "adjusted")
 
   # ---- Repair missing arm_id ----
   # Outcome (and TTP) rows with a blank arm_id cannot be joined to tbl_population / tbl_ttp, which
