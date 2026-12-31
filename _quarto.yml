@@ -48,6 +48,10 @@ format:
       text: |
         \usepackage{lineno}
         \linenumbers
+        % Latin Modern Roman lacks tau and the proportional-to sign; fall back to Latin Modern Math
+        \usepackage{fontspec}
+        \directlua{luaotfload.add_fallback("symfallback", {"Latin Modern Math:mode=base;"})}
+        \setmainfont{Latin Modern Roman}[RawFeature={fallback=symfallback}]
 
 bibliography:
   - references.bib
