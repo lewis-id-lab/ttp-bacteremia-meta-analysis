@@ -34,6 +34,8 @@ format:
   docx:
     # Word is accepted for initial JCM submission; line numbers help reviewers
     number-sections: false
+    # Line numbers come from the section properties of this reference document
+    reference-doc: index-reference.docx
     fig-dpi: 300
   pdf:
     documentclass: article
