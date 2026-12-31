@@ -15,6 +15,27 @@ format:
     number-sections: false
     fig-dpi: 300
     reference-doc: appendix-reference.docx
+  pdf:
+    documentclass: article
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    fontsize: 10pt
+    geometry: margin=0.9in
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \directlua{luaotfload.add_fallback("symfallback", {"Latin Modern Math:mode=base;"})}
+        \setmainfont{Latin Modern Roman}[RawFeature={fallback=symfallback}]
+        \usepackage{etoolbox}
+        \AtBeginEnvironment{longtable}{\footnotesize\setlength{\tabcolsep}{3pt}}
+crossref:
+  fig-title: eFigure
+  tbl-title: eTable
+  fig-prefix: eFigure
+  tbl-prefix: eTable
+  title-delim: "."
 bibliography:
   - references.bib
   - packages.bib
@@ -35,10 +56,11 @@ suppressPackageStartupMessages({
   library(brms)
   library(posterior)
   library(ggdist)
+  library(patchwork)
 })
 source("R/01_prepare_data.R")
 source("R/02_fit_models.R")
-source("R/theme_jama.R"); source("R/06_sensitivity_models.R")
+source("R/theme_jama.R"); source("R/06_sensitivity_models.R"); source("R/forest_study.R")
 
 xlsx <- "data/TTP_MetaAnalysis_Extraction_Complete_v4.xlsx"
 prim_dir <- "_brms_cache/primary"
@@ -58,8 +80,7 @@ bib_keys <- sub("^@[A-Za-z]+\\{([^,]+),.*", "\\1", grep("^@", readLines("referen
 fit_path <- function(name, dir = prim_dir) file.path(dir, paste0(name, ".rds"))
 read_fit <- function(name, dir = prim_dir) readRDS(fit_path(name, dir))
 fmt_n    <- function(x) format(x, big.mark = ",")
-# Posterior summary of the primary pooled model (used by the forest plot and the
-# pooled posterior density in section 4.2). pooled_summary() is from R/02_fit_models.R.
+# Posterior summary of the primary pooled model. pooled_summary() is from R/02_fit_models.R.
 base_post <- pooled_summary(read_fit("fit_base"))
 # Pipe table with relative column widths (pandoc reads widths from the separator row)
 tab <- function(x, w = NULL, ...) {
@@ -76,6 +97,41 @@ study_label <- function(id, author, year) {
   ifelse(id %in% bib_keys, paste0(author, " ", year, " [@", id, "]"), paste(author, year))
 }
 ```
+
+# Contents of this supplement {.unnumbered}
+
+```{r}
+#| results: asis
+# Contents list in the style of a journal's supplemental online content: every eTable and eFigure in
+# the order Quarto numbers them. Built from this file's own chunk options and table captions.
+src <- readLines("appendix.qmd")
+first_sentence <- function(x) {
+  x <- gsub("^\"|\"$", "", trimws(x)); x <- sub("^!expr.*", "", x)
+  x <- sub("(?<=[a-z0-9\\)])\\. .*$", "", x, perl = TRUE)
+  if (nchar(x) > 110) x <- sub("(?<=\\)): .*$", "", x, perl = TRUE)   # long caption: keep the title before the colon
+  trimws(sub("\\s+\\S*$", "", if (nchar(x) > 160) substr(x, 1, 160) else paste0(x, " ")))
+}
+items <- list(); pending <- NULL
+for (ln in src) {
+  if (grepl("^#\\| label: (tbl|fig)-", ln)) pending <- sub("^#\\| label: ((tbl|fig)-[^ ]+).*", "\\1", ln)
+  else if (!is.null(pending) && grepl("^#\\| (tbl|fig)-cap:", ln)) {
+    items[[length(items) + 1]] <- c(pending, first_sentence(sub("^#\\| (tbl|fig)-cap: *", "", ln))); pending <- NULL
+  } else if (grepl("^: .*\\{#(tbl|fig)-[^}]+\\}\\s*$", ln)) {
+    lab <- sub(".*\\{#((tbl|fig)-[^}]+)\\}\\s*$", "\\1", ln)
+    items[[length(items) + 1]] <- c(lab, first_sentence(sub("^: *(.*?) *\\{#.*$", "\\1", ln)))
+  }
+}
+items <- Filter(function(i) nzchar(i[2]), items)
+kind <- vapply(items, \(i) sub("-.*", "", i[1]), "")
+num <- ave(seq_along(kind), kind, FUN = seq_along)
+name <- ifelse(kind == "tbl", "eTable", "eFigure")
+ord <- order(kind != "tbl", num)   # eTables first, then eFigures, as in the contents of a journal supplement
+cat("\n::: {.contents-list}\n")
+for (i in ord) cat(sprintf("**%s %d.** %s  \n", name[i], num[i], items[[i]][2]))
+cat(":::\n\n")
+```
+
+This supplemental material has been provided by the authors to give readers additional information about their work. Tables and figures are numbered eTable and eFigure; sections are cited by number in the main manuscript.
 
 # Overview
 
@@ -763,109 +819,59 @@ bind_rows(
 
 Persistent bacteremia and microbiological clearance were not pooled. After the checks described in section 1.8, fewer than three effect sizes remained for microbiological clearance. Three remained for persistent bacteremia, but they differed in definition (7 days or more, 3 days or more, and more than 3 days of appropriate antibiotics), organism (*S. aureus* in two, nontyphoidal *Salmonella* in one) and effect measure (one is a risk ratio).
 
-## 4.2 Primary pool: forest plot and pooled posterior
+## 4.2 Primary pool: study-level forest plots
 
-The forest plot below shows every mortality effect size in the primary pool. Individual rows are the extracted study-level effect sizes (odds ratios with Wald 95% confidence intervals); the bottom row is the Bayesian pooled estimate (posterior median; solid bar, 95% credible interval; dashed bar, 95% prediction interval). This figure is in the appendix rather than the main text because the full set of effect sizes does not render legibly at journal column width.
+The forest plots below show every mortality effect size in the primary pool, grouped three ways: by pathogen class, by overall risk of bias (QUIPS), and by how the effect size was derived. Each row is one effect size. Where a 2×2 table was available the events and totals in each TTP group are given; the dash marks an effect size back-calculated from a reported odds ratio or hazard ratio, for which no counts were extracted. Odds ratios are shown with Wald 95% confidence intervals and the size of each square is proportional to the precision of the estimate. Studies with several effect sizes are labelled a, b, and so on. Diamonds are the Bayesian random-effects pooled estimate (posterior median and 95% credible interval) for each group, and the last row is the overall estimate from the primary model. The posterior density of the overall estimate and of each pathogen class is in Figure 2 of the main manuscript.
 
 ```{r}
-#| label: fig-forest
-#| fig-height: !expr max(6, (nrow(es_mort) + 1) * 0.2 + 2)
-#| fig-cap: "Forest plot of the odds ratio (OR) for all-cause mortality, short versus long time to positivity (TTP), primary pool. Each row is one effect size with its Wald 95% confidence interval; studies contributing more than one effect size are labeled by subgroup, outcome time point, adjustment status, or outcome definition. The bottom row is the pooled estimate from the Bayesian random-effects model: solid bar, 95% credible interval; dashed bar, 95% prediction interval for a new study. Dashed vertical line, OR = 1."
-arm_names <- c(in_hospital_mortality = "in-hospital", E_coli = "E. coli",
-               `TTP>48h` = "TTP >48 h", preantimicrobial_BC = "pre-antimicrobial cultures",
-               enterobacteriaceae = "Enterobacteriaceae", nonfermenters = "non-fermenters",
-               staphylococci = "staphylococci")
-clean_tp <- function(x) {
-  x <- gsub("_", "-", tolower(x))
-  ifelse(grepl("composite", x), "composite", sub("^during index hospitalization.*", "in-hospital", x))
+#| label: fit-groups
+# Pooled models for each group. Pathogen class and effect-size source reuse the fits made for the
+# main analysis; risk-of-bias groups are fitted here (same model and priors) and cached with the others.
+grp_fit <- function(es, name) {
+  if (nrow(es) < 3) return(NULL)
+  fit_one(es, bf(yi | se(sei) ~ 1 + (1 | study_id)), c(.prior_intercept, .prior_tau),
+          name = name, cache_dir = prim_dir)
 }
-def_desc <- function(def) {
-  inside <- ifelse(grepl("\\(", def), sub(".*\\((.*)\\).*", "\\1", def), NA)
-  before <- trimws(sub("\\s*\\(.*", "", def))
-  out <- if (anyNA(inside) || n_distinct(inside) < length(def) || n_distinct(before) == length(def)) before else inside
-  sub("^(.)", "\\L\\1", out, perl = TRUE)
-}
-row_desc <- function(arm, tp, es_source, def) {
-  if (length(arm) == 1) arm
-  else if (n_distinct(tp) == length(tp)) tp
-  else if (n_distinct(es_source) == length(es_source)) if_else(es_source == "reported_adjusted", "adjusted", "unadjusted")
-  else def_desc(def)
-}
-
-forest_data <- es_mort |>
-  left_join(select(attr(es_all, "tbl_study"), study_id, first_author), by = "study_id") |>
-  mutate(arm = if_else(is.na(arm_id) | arm_id == "all", NA_character_,
-                       coalesce(arm_names[arm_id], gsub("_", " ", arm_id))),
-         tp = clean_tp(outcome_timepoint_label)) |>
-  group_by(study_id, arm) |>
-  mutate(desc = row_desc(arm, tp, es_source, outcome_definition)) |>
-  ungroup() |>
-  arrange(yi) |>
-  mutate(
-    lbl = paste0(first_author, " ", pub_year, ifelse(is.na(desc), "", paste0(" (", desc, ")"))),
-    lbl = make.unique(lbl, sep = " "),
-    lbl = factor(lbl, levels = lbl),
-    or = exp(yi),
-    ci_low  = exp(yi - 1.96*sei),
-    ci_high = exp(yi + 1.96*sei),
-    type = "Study"
-  )
-
-forest_pooled <- tibble(
-  lbl = "Pooled estimate",
-  or = base_post$median_OR,
-  ci_low  = base_post$ci_OR[1],
-  ci_high = base_post$ci_OR[2],
-  type = "Pooled"
-)
-forest_pi <- tibble(
-  lbl     = "Pooled estimate",
-  pi_low  = base_post$pi_OR[1],
-  pi_high = base_post$pi_OR[2]
-)
-
-forest_data$lbl <- factor(forest_data$lbl,
-                          levels = c("Pooled estimate", levels(forest_data$lbl)))
-forest_pooled$lbl <- factor(forest_pooled$lbl, levels = levels(forest_data$lbl))
-forest_pi$lbl     <- factor(forest_pi$lbl,     levels = levels(forest_data$lbl))
-
-ggplot(bind_rows(forest_data, forest_pooled),
-       aes(x = or, y = lbl, color = type)) +
-  geom_vline(xintercept = 1, linetype = "dashed", color = jama_ref_line) +
-  geom_point(size = 2.5) +
-  geom_errorbar(aes(xmin = pmax(ci_low, 0.05),
-                    xmax = pmin(ci_high, 50)),
-                width = 0.25, linewidth = 0.7, orientation = "y") +
-  geom_errorbar(data = forest_pi,
-                aes(y = lbl,
-                    xmin = pmax(pi_low,  0.05),
-                    xmax = pmin(pi_high, 50)),
-                width = 0.15, linewidth = 0.7, linetype = "dashed",
-                color = "#1F3447", inherit.aes = FALSE) +
-  scale_color_manual(values = c("Study" = "#7F9DB9", "Pooled" = "#1F3447")) +
-  scale_x_log10(breaks = c(0.1, 0.25, 0.5, 1, 2, 4, 8, 16, 32),
-                limits = c(0.05, 50)) +
-  labs(x = "OR, short vs long TTP (log scale)",
-       y = NULL, color = NULL) +
-  theme_jama(base_size = 9) +
-  theme(legend.position = "bottom",
-        axis.text.y = element_text(size = 7, lineheight = 0.85),
-        panel.grid.major.y = element_line(color = "gray92"),
-        panel.grid.minor = element_blank())
+es_g <- es_mort |>
+  mutate(pathogen = coalesce(pathogen_class, "unclassified"),
+         rob = coalesce(rob_overall, "not rated"),
+         source2 = if_else(es_source == "two_by_two", "two_by_two", "reported"))
+path_fits <- list(gram_negative = read_fit("fit_gram_neg"), gram_positive = read_fit("fit_gram_pos"),
+                  fungal = read_fit("fit_fungal"),
+                  mixed = grp_fit(filter(es_g, pathogen == "mixed"), "fit_mixed"))
+rob_fits <- setNames(lapply(c("low", "moderate", "high"),
+                            \(g) grp_fit(filter(es_g, rob == g), paste0("fit_rob_", g))),
+                     c("low", "moderate", "high"))
+src_fits <- list(two_by_two = read_fit("fit_2x2"), reported = read_fit("fit_reported"))
+overall_fit <- read_fit("fit_base")
+n_rows <- function(es, groups) nrow(es) + 2 * length(groups) + 2
 ```
 
-The posterior distribution of the pooled odds ratio is shown below as a density sitting on top of the pooled point estimate and its 95% credible interval.
+```{r}
+#| label: fig-forest-pathogen
+#| fig-cap: "Forest plot of all mortality effect sizes, short versus long time to positivity (TTP), by pathogen class (primary pool). Each row is one effect size with its events and total in each TTP group (a dash where it was back-calculated from a reported estimate) and its odds ratio (OR) with Wald 95% confidence interval. Diamonds are Bayesian pooled estimates with 95% credible intervals. OR >1 indicates higher mortality with short TTP."
+#| fig-width: 7
+#| fig-height: !expr 0.9 + 0.155 * (nrow(es_mort) + 2 * 5 + 2)
+lab <- c(gram_negative = "Gram-negative", gram_positive = "Gram-positive", fungal = "Fungal", mixed = "Mixed or polymicrobial")
+forest_study(es_g, "pathogen", lab, path_fits, overall_fit)
+```
 
 ```{r}
-#| label: fig-posterior-pooled
-#| fig-cap: "Posterior distribution of the pooled odds ratio (OR) for all-cause mortality, short versus long TTP (primary pool). The density (slab) is the full posterior from the Bayesian random-effects model; the point below it is the posterior median and the horizontal bar is the 95% credible interval. The vertical dashed line marks no effect (OR = 1)."
-ggplot(tibble(OR = base_post$OR_draws), aes(x = OR)) +
-  stat_halfeye(fill = "#5B7A99", alpha = 0.6, point_color = "black",
-               interval_color = "black", .width = 0.95) +
-  geom_vline(xintercept = 1, linetype = "dashed", color = jama_ref_line) +
-  scale_x_continuous(limits = c(0.5, 6), breaks = seq(0.5, 6, 0.5)) +
-  labs(x = "Pooled OR (short vs long TTP)", y = "Posterior density") +
-  theme_jama()
+#| label: fig-forest-rob
+#| fig-cap: "Forest plot of all mortality effect sizes, short versus long time to positivity (TTP), by overall risk of bias (QUIPS; primary pool). Layout and symbols as in the previous eFigure."
+#| fig-width: 7
+#| fig-height: !expr 0.9 + 0.155 * (nrow(es_mort) + 2 * 3 + 2)
+forest_study(es_g, "rob", c(low = "Low risk of bias", moderate = "Moderate risk of bias", high = "High risk of bias"),
+             rob_fits, overall_fit)
+```
+
+```{r}
+#| label: fig-forest-source
+#| fig-cap: "Forest plot of all mortality effect sizes, short versus long time to positivity (TTP), by how the effect size was derived (primary pool): computed from a 2×2 table, or back-calculated from a reported adjusted or unadjusted estimate. Layout and symbols as in the previous eFigures."
+#| fig-width: 7
+#| fig-height: !expr 0.9 + 0.155 * (nrow(es_mort) + 2 * 2 + 2)
+forest_study(es_g, "source2", c(two_by_two = "Computed from a 2×2 table", reported = "Back-calculated from a reported estimate"),
+             src_fits, overall_fit)
 ```
 
 ## 4.3 Convergence across all fitted models

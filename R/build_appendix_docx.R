@@ -2,14 +2,15 @@
 #   downloads/appendix.docx  - Word version (portrait, Times New Roman, tables in
 #                              7 pt; layout comes from appendix-reference.docx;
 #                              table of contents filled in by fill_docx_toc())
+#   downloads/appendix.pdf   - PDF version (the same contents, numbered eTable and eFigure)
 #   appendix-preview.html    - HTML preview with a "Contents" table of contents,
 #                              copied to the project root and into _manuscript/
 #                              so the links in the article resolve.
 #
 # Inside this manuscript project Quarto does not reliably render appendix.qmd on
 # its own, so both formats are rendered from a copy in a temporary folder with no
-# _quarto.yml. appendix.qmd declares both `html` and `docx` formats, so a
-# format-less `quarto render` produces both in one pass. Run from the project
+# _quarto.yml. appendix.qmd declares `html`, `docx` and `pdf` formats, so a
+# format-less `quarto render` produces all three in one pass. Run from the project
 # root after the models are fitted (it reads _brms_cache/), and again after any
 # refit so the outputs do not go stale:
 #   source("R/build_appendix_docx.R")
@@ -27,12 +28,13 @@ file.copy(file.path(root, c("R", "data", "verification")), work, recursive = TRU
 # Large directories are linked, not copied
 file.symlink(file.path(root, c("_brms_cache", "renv")), file.path(work, c("_brms_cache", "renv")))
 
-# No --to: render every format declared in appendix.qmd (html + docx).
+# No --to: render every format declared in appendix.qmd (html, docx and pdf).
 status <- system(sprintf("cd %s && quarto render appendix.qmd", shQuote(work)))
 docx <- file.path(work, "appendix.docx")
 html <- file.path(work, "appendix.html")
+pdf  <- file.path(work, "appendix.pdf")
 html_files <- file.path(work, "appendix_files")
-if (status != 0 || !file.exists(docx) || !file.exists(html))
+if (status != 0 || !file.exists(docx) || !file.exists(html) || !file.exists(pdf))
   stop("quarto render failed; see output above")
 
 # --- Word: fill in the table of contents ---
@@ -104,6 +106,8 @@ fill_docx_toc(docx)
 dir.create(file.path(root, "downloads"), showWarnings = FALSE)
 file.copy(docx, file.path(root, "downloads", "appendix.docx"), overwrite = TRUE)
 message("Wrote downloads/appendix.docx")
+file.copy(pdf, file.path(root, "downloads", "appendix.pdf"), overwrite = TRUE)
+message("Wrote downloads/appendix.pdf")
 message("Page numbers in the contents fill in when the file is opened in Word ",
         "(answer Yes to the prompt to update fields, then save).")
 

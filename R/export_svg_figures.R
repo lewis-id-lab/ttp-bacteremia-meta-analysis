@@ -17,10 +17,10 @@ export_svg_figures <- function(out_dir = "figures/manuscript_svg") {
   # Manuscript figure order: label -> source notebook
   figs <- list(
     list(n = 2, label = "fig-forest",              nb = "notebooks/mortality-analysis.qmd", name = "forest_mortality"),
-    list(n = 3, label = "fig-pathogen-posteriors", nb = "notebooks/mortality-analysis.qmd", name = "pathogen_posteriors"),
+    list(n = 3, label = "fig-pathogen",            nb = "notebooks/mortality-analysis.qmd", name = "pathogen_forest"),
     list(n = 4, label = "fig-cutpoint",            nb = "notebooks/mortality-analysis.qmd", name = "cutpoint_metaregression"),
     list(n = 5, label = "fig-funnel",              nb = "notebooks/mortality-analysis.qmd", name = "funnel"),
-    list(n = 6, label = "fig-sens-inc",            nb = "notebooks/mortality-analysis.qmd", name = "sensitivity_pool"),
+    list(n = 6, label = "fig-sensitivity",         nb = "notebooks/mortality-analysis.qmd", name = "sensitivity_forest"),
     list(n = 7, label = "fig-pb",                  nb = "notebooks/clinical_failure.qmd",   name = "persistent_bacteremia")
   )
 

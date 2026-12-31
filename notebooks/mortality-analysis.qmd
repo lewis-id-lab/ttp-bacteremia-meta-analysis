@@ -30,7 +30,9 @@ suppressPackageStartupMessages({
 
 source(file.path(project_root, "R/01_prepare_data.R"))
 source(file.path(project_root, "R/theme_jama.R"))
+source(file.path(project_root, "R/forest_density.R"))
 source(file.path(project_root, "R/02_fit_models.R"))
+source(file.path(project_root, "R/06_sensitivity_models.R"))
 
 # -------- PRIMARY POOL: strict ---------------------------------------
 es_all   <- prepare_effect_sizes(file.path(project_root, "data/TTP_MetaAnalysis_Extraction_Complete_v4.xlsx"),
@@ -389,41 +391,22 @@ if (!is.null(fits$fit_gram_pos) && !is.null(fits$fit_gram_neg)) {
 ## Posterior densities by pathogen class
 
 ```{r}
-#| label: fig-pathogen-posteriors
-#| fig-cap: "Posterior distributions of the pooled odds ratio (OR) for all-cause mortality comparing short versus long time-to-positivity (TTP), stratified by pathogen class. Each density represents the full posterior from a Bayesian random-effects meta-analysis. The filled point marks the posterior median; the horizontal bar spans the 95% credible interval (CrI). The vertical dashed line indicates OR = 1 (no effect). 'Short' and 'long' TTP were defined by individual studies using study-specific thresholds. Outcome was predominantly 30-day mortality. OR > 1 indicates higher mortality with shorter TTP."
-#| fig-height: 5
-if (!is.null(fits$fit_gram_pos) && !is.null(fits$fit_gram_neg)) {
-  gpos_post <- pooled_summary(fits$fit_gram_pos)
-  gneg_post <- pooled_summary(fits$fit_gram_neg)
-
-  density_df <- bind_rows(
-    tibble(OR = base_post$OR_draws, group = "Overall"),
-    tibble(OR = gneg_post$OR_draws, group = "Gram-negative"),
-    tibble(OR = gpos_post$OR_draws, group = "Gram-positive")
-  ) |>
-    mutate(group = factor(group,
-                          levels = c("Gram-positive", "Overall", "Gram-negative")))
-
-  ggplot(density_df, aes(x = OR, y = group, fill = group)) +
-    stat_halfeye(alpha = 0.75, point_color = "black", point_size = 3,
-                 interval_color = "black", interval_size = 2,
-                 .width = 0.95, normalize = "xy") +
-    geom_vline(xintercept = 1, linetype = "dashed",
-               color = "gray40", linewidth = 0.8) +
-    scale_fill_manual(
-      values = c("Gram-positive" = "#7F9DB9",
-                 "Overall"       = "#5B7A99",
-                 "Gram-negative" = "#1F3447"),
-      guide = "none") +
-    scale_x_continuous(limits = c(0.5, 6), breaks = 1:6,
-                       name = "Pooled odds ratio (short vs long time-to-positivity)") +
-    labs(y = NULL,
-         subtitle = "Mixed follow-up (predominantly 30-day mortality); short vs long time-to-positivity.\nPoint, posterior median; bar, 95% credible interval. Dashed line, OR = 1 (no effect).") +
-    theme_jama(base_size = 12) +
-    theme(panel.grid.major.y = element_blank(),
-          panel.grid.minor   = element_blank(),
-          axis.text.y        = element_text(size = 12))
-}
+#| label: fig-pathogen
+#| fig-cap: "Posterior distributions of the pooled odds ratio (OR) for all-cause mortality, short versus long time to positivity (TTP), from Bayesian random-effects models. Each density is the full posterior; the point is the posterior median and the bar the 95% credible interval (CrI). Dashed vertical lines mark the 95% CrI of the overall pooled estimate. Mortality was predominantly 30-day mortality. OR >1 indicates higher mortality with short TTP. (A) By pathogen class. (B) By how the effect size was derived."
+#| fig-width: 7.2
+#| fig-height: 3.6
+pan_a <- bind_rows(
+  fd_header("Pathogen class"),
+  fd_row("Overall", fit = fits$fit_base, bold = TRUE),
+  if (!is.null(fits$fit_gram_neg)) fd_row("Gram-negative", fit = fits$fit_gram_neg),
+  if (!is.null(fits$fit_gram_pos)) fd_row("Gram-positive", fit = fits$fit_gram_pos),
+  if (!is.null(fits$fit_fungal))   fd_row("Fungal",        fit = fits$fit_fungal))
+pan_b <- bind_rows(
+  fd_header("Effect-size source"),
+  fd_row("Overall", fit = fits$fit_base, bold = TRUE),
+  fd_row("2\u00d72 table", fit = fits$fit_2x2),
+  fd_row("Reported estimate", fit = fits$fit_reported))
+forest_density(list(pan_a, pan_b), xlim = c(0.4, 10), breaks = c(0.5, 1, 2, 4, 8))
 ```
 
 # TTP cutpoint dose-response
@@ -463,8 +446,9 @@ if (!is.null(fits$fit_cutpoint)) {
     scale_size_continuous(range = c(2, 7), guide = "none") +
     # Log scale with no limits, so no effect size is dropped (ORs run from about 0.5 to 24)
     scale_y_log10(breaks = c(0.25, 0.5, 1, 2, 5, 10, 25)) +
-    labs(title = sprintf("TTP cutpoint meta-regression (slope = %.3f log-OR/h, P<0 = %.1f%%)",
-                         slope_med, slope_p_neg),
+    labs(title = "TTP cutpoint meta-regression",
+         subtitle = sprintf("Slope per additional hour, %.3f log-OR (95%% CrI, %.3f to %.3f); posterior probability of a negative slope, %.1f%%",
+                            slope_med, quantile(draws$b_cutpoint_c, 0.025), quantile(draws$b_cutpoint_c, 0.975), slope_p_neg),
          x = "TTP cutpoint (hours)",
          y = "OR (short vs long TTP), log scale") +
     theme_jama()
@@ -1030,6 +1014,9 @@ ggplot() +
                   name = "Standard error (SE)") +
   scale_x_continuous(limits = c(x_lo, x_hi),
                      name = "Log OR (short vs long TTP)") +
+  labs(subtitle = sprintf("Egger test: t = %.2f, df = %.0f, p %s. Limit estimate as SE approaches 0: OR %.2f (95%% CI, %.2f to %.2f)",
+                          egger$zval, egger$ddf, ifelse(egger$pval < 1e-4, "< 0.0001", sprintf("= %.3f", egger$pval)),
+                          exp(egger$est), exp(egger$ci.lb), exp(egger$ci.ub))) +
   theme_jama(base_size = 11) +
   theme(panel.grid.minor = element_blank())
 ```
@@ -1064,19 +1051,26 @@ Egger's test has known limitations when between-study heterogeneity is high (as 
 ## Including the inclusive-pool studies
 
 ```{r}
-#| label: fig-sens-inc
-#| fig-cap: "Posterior densities of pooled OR — primary pool vs sensitivity pool (with inclusive-only studies added)."
-sens_df <- bind_rows(
-  tibble(OR = base_post$OR_draws, Pool = sprintf("Primary (n=%d)", attr(es_all, "n_studies"))),
-  tibble(OR = inc_post$OR_draws,  Pool = sprintf("Sensitivity (n=%d)", attr(es_all_inc, "n_studies")))
-)
-ggplot(sens_df, aes(x = OR, fill = Pool)) +
-  geom_density(alpha = 0.55) +
-  geom_vline(xintercept = 1, linetype = "dashed", color = jama_ref_line) +
-  scale_x_continuous(limits = c(0.5, 5)) +
-  scale_fill_jama() +
-  labs(x = "OR (short vs long TTP)", y = "Posterior density") +
-  theme_jama() + theme(legend.position = "bottom")
+#| label: fig-sensitivity
+#| fig-cap: "Sensitivity analyses for the pooled odds ratio (OR) of all-cause mortality, short versus long time to positivity (TTP). Each density is the full posterior from the primary model refitted to a subset of the effect sizes (A) or with alternative priors for the effect or the between-study SD (B); the point is the posterior median and the bar the 95% credible interval (CrI). Dashed vertical lines mark the 95% CrI of the primary analysis. Wide densities reflect the small number of effect sizes in a subset. The sensitivity pool (inclusive-only studies added) contributed no mortality effect size and is therefore identical to the primary analysis."
+#| fig-width: 7.2
+#| fig-height: 4.4
+sub_fits <- fit_subset_sensitivity(es_mort, cache_dir = file.path(project_root, "_brms_cache/sensitivity_subsets"))
+pri_fits <- fit_prior_sensitivity(es_mort, cache_dir = file.path(project_root, "_brms_cache/sensitivity_priors"))
+pan_a <- bind_rows(
+  fd_header("Risk of bias and adjustment"),
+  fd_row("All effect sizes (primary)", fit = fits$fit_base, bold = TRUE),
+  imap_dfr(sub_fits, \(f, nm) fd_row(c(rob_low = "Low risk of bias only",
+                                         rob_low_mod = "Low or moderate risk of bias",
+                                         adjusted = "Adjusted estimates only")[[nm]], fit = f)))
+pan_b <- bind_rows(
+  fd_header("Alternative prior (primary: effect Normal(0, 1), SD Half-Cauchy(0, 0.5))"),
+  fd_row("Primary priors", fit = fits$fit_base, bold = TRUE),
+  imap_dfr(pri_fits, \(f, nm) fd_row(c(tau_halfnormal_0.5 = "SD: Half-Normal(0, 0.5)",
+                                         tau_halfcauchy_1 = "SD: Half-Cauchy(0, 1)",
+                                         mu_vague = "Effect: Normal(0, 10)",
+                                         mu_skeptical = "Effect: Normal(0, 0.35)")[[nm]], fit = f)))
+forest_density(list(pan_a, pan_b), xlim = c(0.4, 10), breaks = c(0.5, 1, 2, 4, 8))
 ```
 
 ## Data source (es_source)
