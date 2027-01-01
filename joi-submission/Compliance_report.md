@@ -6,18 +6,15 @@ Source: index.qmd
 
 | Item | Count | Limit | Status |
 |---|---|---|---|
-| Main text words | 4912 | none stated | – |
+| Main text words | 5009 | none stated | – |
 | Abstract words | 249 | 250 | OK |
 | References | 27 | none stated | – |
-| Tables / figures | 6 / 5 | none stated | – |
+| Tables / figures | 1 / 5 | none stated | – |
 
 Word count covers the main text from the first to the last body section, excluding abstract, tables, figures, captions, citations and back matter.
 
-## Needs your attention (2)
+## Needs your attention (0)
 
-- 1 unresolved author notes/placeholders remain in the text:
-    - [Insert repository and DOI, for example an OSF project, once deposited.]
-- 1 reference titles look Title Cased; Vancouver style uses sentence case (remove the protecting braces in the .bib or fix by hand).
 
 ## Applied automatically (9)
 
@@ -27,7 +24,7 @@ Word count covers the main text from the first to the last body section, excludi
 - Heading 'Use of artificial intelligence' renamed to 'Declaration of generative AI and AI-assisted technologies in the manuscript preparation process'.
 - Heading 'Acknowledgments' renamed to 'Acknowledgements'.
 - 5 of 5 figure files copied to 'index-figures/' for separate upload; legends listed after the references.
-- 6 tables moved after the references, one per page.
+- 1 tables moved after the references, one per page.
 - Supplementary material (0 tables/figures) removed from the main file. Submit it as separate supplementary files, each with a concise caption and cited in the text; they are published exactly as received.
 - Highlights written to 'index-highlights.docx' for separate upload.
 - Title page built from the YAML header (title, authors, lettered affiliations, corresponding author with address, e-mail and telephone, running title); Summary and keywords on the next page.
