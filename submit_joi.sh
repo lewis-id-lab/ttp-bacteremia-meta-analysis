@@ -32,6 +32,7 @@ if [ -f "downloads/appendix.docx" ]; then
     echo "WARNING: appendix.qmd is newer than downloads/appendix.docx; rebuild it (Rscript R/build_appendix_docx.R) and run this script again." >&2
   fi
   cp "downloads/appendix.docx" "$OUT/Supplementary_material.docx"
+  [ -f "downloads/appendix.pdf" ] && cp "downloads/appendix.pdf" "$OUT/Supplementary_material.pdf"
 fi
 
 echo
