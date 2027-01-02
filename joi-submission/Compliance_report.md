@@ -6,7 +6,7 @@ Source: index.qmd
 
 | Item | Count | Limit | Status |
 |---|---|---|---|
-| Main text words | 5009 | none stated | – |
+| Main text words | 3685 | none stated | – |
 | Abstract words | 249 | 250 | OK |
 | References | 27 | none stated | – |
 | Tables / figures | 1 / 5 | none stated | – |
